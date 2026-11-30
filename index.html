@@ -624,6 +624,11 @@ html[data-mode=dark] .chip.ok{color:#5fd6a0}
 .rp-ge small{font-size:12px;color:#7a869a}
 .rp-f{border-top:1px solid #e2e6ee;margin:34px 40px 0;padding:18px 0 28px;font-size:12px;color:#7a869a;line-height:1.9}
 
+.rp-rf{display:flex;align-items:center;gap:12px;margin-top:14px;border:1px solid #c9a45c;background:#fbf7ee;border-radius:12px;padding:11px 16px}
+.rp-rf span{flex:1;font-size:14px;font-weight:700;color:#0b2d63}
+.rp-rf b{font-size:24px;color:#7e57a8;font-weight:700}
+.rp-rf small{font-size:12px;color:#7a869a}
+
 html[data-mode] .rp-t td{background:transparent !important}
 html[data-mode] .rp-top{display:flex !important;justify-content:space-between !important;align-items:flex-start !important}
 html[data-mode] .rp-ttl{font-size:33px !important;font-weight:700 !important;line-height:1.4 !important;margin-top:30px !important}
@@ -774,7 +779,7 @@ Object.assign(I18N.ar,{nav_census:'الإحصائية'});Object.assign(I18N.en,{
 
 Object.assign(I18N.ar,{role_golf:'أخصائي جولف',nav_golfnew:'بلاغ جديد',nav_golfmine:'بلاغاتي',nav_golfin:'واردة من الجولف',nav_golf:'الجولف',
 st_golf:'مع الجولف',st_golf_handed:'سُلّمت – بانتظار الاستلام',st_golf_recv:'استُلمت – بانتظار البيانات',st_golf_done:'سُلّمت لمنشأة أخرى',
-g_dest:'الجهة المستلمة',gd_ambulance:'إسعاف الحياة',gd_clinic:'عيادة الحياة',gd_other:'منشأة صحية أخرى',g_facility:'اسم المنشأة (اختياري)',
+g_dest:'الجهة المستلمة',gd_ambulance:'إسعاف الحياة',gd_clinic:'عيادة الحياة',gd_refused:'رفض النقل / العلاج بالموقع',gk_refused:'رفض النقل / عولجت بالموقع',gd_other:'منشأة صحية أخرى',g_facility:'اسم المنشأة (اختياري)',
 g_staff:'موظف الجولف',g_at:'وقت استلام البلاغ',g_handed_at:'وقت التسليم',g_recv_at:'استلام الإسعاف / العيادة',g_recv_by:'استلمها',
 g_submit:'تسجيل البلاغ',g_created:'تم تسجيل البلاغ',g_handover:'تأكيد التسليم',g_handed_ok:'تم تأكيد التسليم',g_confirm_handover:'تأكيد تسليم الحالة إلى: ',
 g_open:'بلاغات معك الآن',g_recent:'آخر البلاغات',g_none_open:'لا توجد بلاغات مفتوحة',g_receive:'استلام الحالة',g_complete:'أكمل بيانات الحالة',
@@ -788,7 +793,7 @@ err_golf_case_exists:'رقم البلاغ مسجّل من الجولف – اس�
 a_golf_create:'تسجيل بلاغ جولف',a_golf_handover:'تسليم من الجولف',a_golf_receive:'استلام حالة جولف'});
 Object.assign(I18N.en,{role_golf:'Golf Specialist',nav_golfnew:'New Report',nav_golfmine:'My Reports',nav_golfin:'From Golf',nav_golf:'Golf',
 st_golf:'With Golf',st_golf_handed:'Handed over – awaiting receipt',st_golf_recv:'Received – data pending',st_golf_done:'Handed to other facility',
-g_dest:'Receiving destination',gd_ambulance:'Al Hayat Ambulance',gd_clinic:'Al Hayat Clinic',gd_other:'Other Healthcare Facility',g_facility:'Facility name (optional)',
+g_dest:'Receiving destination',gd_ambulance:'Al Hayat Ambulance',gd_clinic:'Al Hayat Clinic',gd_refused:'Transfer refused / Treated on site',gk_refused:'Refused transfer / Treated on site',gd_other:'Other Healthcare Facility',g_facility:'Facility name (optional)',
 g_staff:'Golf staff',g_at:'Report received',g_handed_at:'Handover time',g_recv_at:'Ambulance / clinic receipt',g_recv_by:'Received by',
 g_submit:'Register report',g_created:'Report registered',g_handover:'Confirm handover',g_handed_ok:'Handover confirmed',g_confirm_handover:'Confirm handing the case over to: ',
 g_open:'Reports with you now',g_recent:'Recent reports',g_none_open:'No open reports',g_receive:'Receive Case',g_complete:'Complete case data',
@@ -910,7 +915,7 @@ const VISA = ['Umrah', 'Tourist', 'Visit', 'Resident', 'Saudi', 'Unknown', 'Othe
 const STATUSES = ['new', 'received', 'discharged', 'admitted', 'icu', 'picu', 'cathlab', 'deceased'];
 const CLOSED = ['discharged', 'deceased'];
 const ROLES = ['paramedic', 'er', 'admin', 'golf'];
-const GST = ['golf', 'golf_handed', 'golf_recv', 'golf_done'], GDEST = ['ambulance', 'clinic', 'other'];
+const GST = ['golf', 'golf_handed', 'golf_recv', 'golf_done'], GDEST = ['ambulance', 'clinic', 'refused', 'other'], NOHOSP = ['clinic', 'refused'];
 let DB, cur = null, FB = null, authUid = null, READY = null, subs = [], spec = {}, DATA = {}, PEND = [], lastU = 0;
 const shadow = {}, MEM = {};
 const emptyDB = () => ({ users: [], cases: [], atts: [], audit: [], roster: [], settings: { archive_after_days: 30, auto_archive: true }, hist: { records: [], names: [], log: [] }, perf: { evals: {}, stars: {}, log: [] }, golfRoster: [], anns: [], annbox: [] });
@@ -1594,13 +1599,13 @@ add('GET', '/api/golf/daily', ['admin'], (c) => {
   if (mode === 'month') { const m = /^\d{4}-\d{2}$/.test(v) ? v : localDay(nowIso()).slice(0, 7); const [y, mo] = m.split('-').map(Number); from = m + '-01'; to = m + '-' + String(new Date(Date.UTC(y, mo, 0)).getUTCDate()).padStart(2, '0'); }
   else { from = to = isDate(v) ? v : localDay(nowIso()); }
   const rows = DB.cases.filter((x) => x.golf && !x.deleted && !x.ofac && localDay(x.golf_at) >= from && localDay(x.golf_at) <= to);
-  const teams = DB.users.filter((u) => u.role === 'golf').map((u) => ({ id: u.id, name: u.name, total: 0, ambulance: 0, clinic: 0, other: 0 }));
+  const teams = DB.users.filter((u) => u.role === 'golf').map((u) => ({ id: u.id, name: u.name, total: 0, ambulance: 0, clinic: 0, refused: 0, other: 0 }));
   const tm = new Map(teams.map((t) => [t.id, t]));
-  rows.forEach((x) => { let t = tm.get(x.golf_id); if (!t) { t = { id: x.golf_id, name: x.golf_name || '—', total: 0, ambulance: 0, clinic: 0, other: 0 }; tm.set(x.golf_id, t); teams.push(t); } t.total++; if (t[x.golf_dest] !== undefined) t[x.golf_dest]++; if (x.second_golf_id) { let t2 = tm.get(x.second_golf_id); if (!t2) { t2 = { id: x.second_golf_id, name: x.second_golf_name || '—', total: 0, ambulance: 0, clinic: 0, other: 0 }; tm.set(x.second_golf_id, t2); teams.push(t2); } t2.total++; if (t2[x.golf_dest] !== undefined) t2[x.golf_dest]++; } });
+  rows.forEach((x) => { let t = tm.get(x.golf_id); if (!t) { t = { id: x.golf_id, name: x.golf_name || '—', total: 0, ambulance: 0, clinic: 0, refused: 0, other: 0 }; tm.set(x.golf_id, t); teams.push(t); } t.total++; if (t[x.golf_dest] !== undefined) t[x.golf_dest]++; if (x.second_golf_id) { let t2 = tm.get(x.second_golf_id); if (!t2) { t2 = { id: x.second_golf_id, name: x.second_golf_name || '—', total: 0, ambulance: 0, clinic: 0, refused: 0, other: 0 }; tm.set(x.second_golf_id, t2); teams.push(t2); } t2.total++; if (t2[x.golf_dest] !== undefined) t2[x.golf_dest]++; } });
   const days = {}; rows.forEach((x) => { const d = localDay(x.golf_at); (days[d] = days[d] || { total: 0, teams: {} }); days[d].total++; days[d].teams[x.golf_id] = (days[d].teams[x.golf_id] || 0) + 1; if (x.second_golf_id) days[d].teams[x.second_golf_id] = (days[d].teams[x.second_golf_id] || 0) + 1; });
   const list = []; { let d = new Date(from + 'T00:00:00Z'); const e = new Date(to + 'T00:00:00Z'); while (d <= e) { const k = d.toISOString().slice(0, 10); list.push({ day: k, total: (days[k] || { total: 0 }).total, teams: (days[k] || { teams: {} }).teams }); d = new Date(d.getTime() + 86400000); } }
   teams.sort((a, b) => b.total - a.total || String(a.name).localeCompare(String(b.name)));
-  return { mode, from, to, total: rows.length, ambulance: rows.filter((x) => x.golf_dest === 'ambulance').length, clinic: rows.filter((x) => x.golf_dest === 'clinic').length, other: rows.filter((x) => x.golf_dest === 'other').length, teams, days: list };
+  return { mode, from, to, total: rows.length, ambulance: rows.filter((x) => x.golf_dest === 'ambulance').length, clinic: rows.filter((x) => x.golf_dest === 'clinic').length, refused: rows.filter((x) => x.golf_dest === 'refused').length, other: rows.filter((x) => x.golf_dest === 'other').length, teams, days: list };
 });
 
 // ---- engagement & performance (computed from the real records; admin only)
@@ -1651,7 +1656,7 @@ function pfCompute(m, withDetail) {
       g.forEach((x) => bump(x.golf_at)); g2.forEach((x) => bump(x.golf_at));
       const fin = g.filter((x) => x.status !== 'golf' || Date.now() - new Date(x.golf_at).getTime() < 3 * 3600000), handed = g.filter((x) => x.golf_handed_at);
       const mins = handed.map((x) => pfDiff(x.golf_at, x.golf_handed_at)).filter((v) => v !== null && v >= 0), med = pfMed(mins);
-      Object.assign(mt, { registered: g.length, as_second: g2.length, handed: handed.length, to_ambulance: g.filter((x) => x.golf_dest === 'ambulance').length, to_clinic: g.filter((x) => x.golf_dest === 'clinic').length, to_other: g.filter((x) => x.golf_dest === 'other').length, median_handover_min: med, completed_rate: g.length ? Math.round(100 * fin.length / g.length) : null });
+      Object.assign(mt, { registered: g.length, as_second: g2.length, handed: handed.length, to_ambulance: g.filter((x) => x.golf_dest === 'ambulance').length, to_clinic: g.filter((x) => x.golf_dest === 'clinic').length, to_refused: g.filter((x) => x.golf_dest === 'refused').length, to_other: g.filter((x) => x.golf_dest === 'other').length, median_handover_min: med, completed_rate: g.length ? Math.round(100 * fin.length / g.length) : null });
       acts = g.length + g2.length; points = g.length * 3 + g2.length * 2 + handed.length;
       perf = acts >= PF_MIN ? pfAvg([[mt.completed_rate, 50], [pfSpeed(med, 15, 90), 50]]) : null;
     } else {
@@ -1718,7 +1723,7 @@ function resolveGolfSecond(user, sel, other) {
 const GTEAMS = ['D1', 'D2', 'D3', 'E1', 'E2', 'E3'], GHOSP = ['private', 'gov'];
 function gAgg(base, rows, asof) {
   const today = asof || localDay(nowIso()), mon = today.slice(0, 7);
-  const mk = () => ({ total: 0, private: 0, gov: 0, none: 0, teams: Object.fromEntries([...GTEAMS, '-'].map((k) => [k, { total: 0, private: 0, gov: 0, none: 0 }])), dest: { ambulance: 0, clinic: 0, other: 0 } });
+  const mk = () => ({ total: 0, private: 0, gov: 0, none: 0, teams: Object.fromEntries([...GTEAMS, '-'].map((k) => [k, { total: 0, private: 0, gov: 0, none: 0 }])), dest: { ambulance: 0, clinic: 0, refused: 0, other: 0 } });
   const hk = (x) => (x.golf_hosp === 'private' ? 'private' : x.golf_hosp === 'gov' ? 'gov' : 'none');
   const add = (A, x) => { const h = hk(x), tk = GTEAMS.includes(x.golf_team) ? x.golf_team : '-'; A.total++; A[h]++; const T = A.teams[tk]; T.total++; T[h]++; if (A.dest[x.golf_dest] !== undefined) A.dest[x.golf_dest]++; };
   const day = mk(), month = mk(), all = mk(), period = mk(), dd = {};
@@ -1733,9 +1738,9 @@ add('POST', '/api/golf/:id/meta', ['admin'], async (c) => {
   const cs = getCase(intId(c.params.id)); if (!cs || !cs.golf || cs.deleted) throw E(404, 'not_found');
   const team = clip((c.body || {}).team, 4), hosp = clip((c.body || {}).hosp, 8);
   if (!GTEAMS.includes(team)) throw bad('golf_team_required');
-  if (cs.golf_dest !== 'clinic' && !GHOSP.includes(hosp)) throw bad('golf_hosp_required');
+  if (!NOHOSP.includes(cs.golf_dest) && !GHOSP.includes(hosp)) throw bad('golf_hosp_required');
   const prev = { team: cs.golf_team || null, hosp: cs.golf_hosp || null };
-  cs.golf_team = team; cs.golf_hosp = cs.golf_dest === 'clinic' ? null : hosp;
+  cs.golf_team = team; cs.golf_hosp = NOHOSP.includes(cs.golf_dest) ? null : hosp;
   audit(c.user, 'golf_meta', cs, { team, hosp: cs.golf_hosp, prev });
   await commitCase(cs, false); broadcast('updated', cs);
   return { case: gOut(cs) };
@@ -1993,11 +1998,11 @@ add('POST', '/api/golf', ['golf', 'admin'], async (c) => {
   if (DB.cases.some((x) => x.case_number === case_number)) throw E(409, 'duplicate_case_number');
   const team = clip(b.team, 4), hosp = clip(b.hosp, 8);
   if (!GTEAMS.includes(team)) throw bad('golf_team_required');
-  if (dest !== 'clinic' && !GHOSP.includes(hosp)) throw bad('golf_hosp_required');
+  if (!NOHOSP.includes(dest) && !GHOSP.includes(hosp)) throw bad('golf_hosp_required');
   const sg = resolveGolfSecond(c.user, b.second, b.second_other);
   await lockNum(case_number);
   const u = c.user, t0 = nowIso();
-  const cs = { id: uid(), case_number, locked: 1, golf: 1, master_id: newMaster(), golf_uid: u.uid, golf_id: u.id, golf_name: u.name, golf_at: t0, golf_dest: dest, golf_facility: dest === 'other' ? facility : null, golf_team: team, golf_hosp: dest === 'clinic' ? null : hosp, golf_handed_at: null, golf_recv_at: null, golf_recv_by: null, ...sg,
+  const cs = { id: uid(), case_number, locked: 1, golf: 1, master_id: newMaster(), golf_uid: u.uid, golf_id: u.id, golf_name: u.name, golf_at: t0, golf_dest: dest, golf_facility: dest === 'other' ? facility : null, golf_team: team, golf_hosp: NOHOSP.includes(dest) ? null : hosp, golf_handed_at: null, golf_recv_at: null, golf_recv_by: null, ...sg,
     created_at: t0, paramedic_id: null, paramedic_uid: null, paramedic_name: null, second_paramedic_id: null, second_uid: null, second_paramedic_name: null, second_paramedic_other: 0, visa_type: null, chief_complaint: '', notes: null, patient_name: null, patient_id: null, source: null,
     timeline: [{ at: t0, status: 'golf', by: u.name }], status: 'golf', arrived_at: null, status_updated_at: null, status_updated_by: null, closed_at: null, archived: 0, archived_at: null, archived_by: null };
   DB.cases.push(cs); audit(u, 'golf_create', cs, { dest, team, hosp: cs.golf_hosp }); broadcast('created', cs);
@@ -2008,11 +2013,11 @@ add('POST', '/api/golf/:id/handover', ['golf', 'admin'], (c) => {
   if (cs.status !== 'golf') throw E(409, 'golf_already_handed');
   const dest = clip(c.body.dest || cs.golf_dest, 12); if (!GDEST.includes(dest)) throw bad('golf_dest_required');
   const t0 = nowIso(), from = cs.golf_dest;
-  const hb = clip(c.body.hosp, 8), hosp = dest === 'clinic' ? null : (GHOSP.includes(hb) ? hb : (GHOSP.includes(cs.golf_hosp) ? cs.golf_hosp : null));
-  if (dest !== 'clinic' && !hosp) throw bad('golf_hosp_required');
+  const hb = clip(c.body.hosp, 8), hosp = NOHOSP.includes(dest) ? null : (GHOSP.includes(hb) ? hb : (GHOSP.includes(cs.golf_hosp) ? cs.golf_hosp : null));
+  if (!NOHOSP.includes(dest) && !hosp) throw bad('golf_hosp_required');
   cs.golf_hosp = hosp;
   cs.golf_dest = dest; cs.golf_facility = dest === 'other' ? (clip(c.body.facility, 120) || cs.golf_facility || null) : null; cs.golf_handed_at = t0;
-  cs.status = dest === 'other' ? 'golf_done' : 'golf_handed'; if (dest === 'other') cs.closed_at = t0;
+  const gEnd = dest === 'other' || dest === 'refused'; cs.status = gEnd ? 'golf_done' : 'golf_handed'; if (gEnd) cs.closed_at = t0;
   (cs.timeline = cs.timeline || []).push({ at: t0, status: cs.status, by: c.user.name });
   audit(c.user, 'golf_handover', cs, from !== dest ? { dest, from } : { dest }); broadcast('status', cs);
   return { case: gOut(cs) };
@@ -2028,6 +2033,12 @@ add('POST', '/api/cases/:id/receive', ['paramedic', 'admin'], (c) => {
   audit(u, 'golf_receive', cs); broadcast('status', cs);
   return { case: gOut(cs) };
 });
+add('GET', '/api/golf/refused', ['admin', 'er', 'paramedic', 'golf'], (c) => {
+  const q = c.query; let rows = DB.cases.filter((x) => x.golf && !x.deleted && !x.ofac);
+  if (isDate(q.from)) rows = rows.filter((x) => localDay(x.golf_at) >= q.from);
+  if (isDate(q.to)) rows = rows.filter((x) => localDay(x.golf_at) <= q.to);
+  return { total: rows.length, refused: rows.filter((x) => x.golf_dest === 'refused').length };
+});
 add('GET', '/api/golf/cases', ['golf', 'admin'], (c) => {
   const q = c.query, u = c.user;
   let base = DB.cases.filter((x) => x.golf && !x.deleted && (u.role !== 'golf' || x.golf_uid === u.uid || x.second_golf_uid === u.uid));
@@ -2041,12 +2052,12 @@ add('GET', '/api/golf/cases', ['golf', 'admin'], (c) => {
   rows.sort((a, b) => (a.golf_at < b.golf_at ? 1 : -1));
   const items = rows.slice(0, Math.min(Math.max(parseInt(q.limit, 10) || 5000, 1), 5000)).map(gOut);
   if (u.role !== 'admin') return { items };
-  const k = { total: rows.length, ambulance: 0, clinic: 0, other: 0, waiting: 0, awaiting: 0, reached: 0 }, per = {}, ho = [], rv = [], hour = Array(24).fill(0);
+  const k = { total: rows.length, ambulance: 0, clinic: 0, refused: 0, other: 0, waiting: 0, awaiting: 0, reached: 0 }, per = {}, ho = [], rv = [], hour = Array(24).fill(0);
   for (const x of rows) {
     k[x.golf_dest]++; if (x.status === 'golf') k.waiting++; if (x.status === 'golf_handed') k.awaiting++; if (gReached(x)) k.reached++;
-    const p = per[x.golf_id] || (per[x.golf_id] = { name: x.golf_name, total: 0, ambulance: 0, clinic: 0, other: 0, reached: 0, ho: [] });
+    const p = per[x.golf_id] || (per[x.golf_id] = { name: x.golf_name, total: 0, ambulance: 0, clinic: 0, refused: 0, other: 0, reached: 0, ho: [] });
     p.total++; p[x.golf_dest]++; if (gReached(x)) p.reached++;
-    if (x.second_golf_id) { const p2 = per[x.second_golf_id] || (per[x.second_golf_id] = { name: x.second_golf_name, total: 0, ambulance: 0, clinic: 0, other: 0, reached: 0, ho: [] }); p2.total++; p2[x.golf_dest]++; if (gReached(x)) p2.reached++; }
+    if (x.second_golf_id) { const p2 = per[x.second_golf_id] || (per[x.second_golf_id] = { name: x.second_golf_name, total: 0, ambulance: 0, clinic: 0, refused: 0, other: 0, reached: 0, ho: [] }); p2.total++; p2[x.golf_dest]++; if (gReached(x)) p2.reached++; }
     const a = gmin(x.golf_at, x.golf_handed_at); if (a !== null) { ho.push(a); p.ho.push(a); }
     const r = gmin(x.golf_handed_at, x.golf_recv_at); if (r !== null) rv.push(r);
     hour[+localKey(x.golf_at).slice(11, 13)]++;
@@ -3205,7 +3216,7 @@ function renderCase(st, load, draw) {
 
 
 // ───────── golf tracking
-const GDS = ['ambulance', 'clinic', 'other'];
+const GDS = ['ambulance', 'clinic', 'refused', 'other'];
 const gDestL = (d) => (d ? t('gd_' + d) : '—');
 const gDestFull = (c) => gDestL(c.golf_dest) + (c.golf_dest === 'other' && c.golf_facility ? ' – ' + c.golf_facility : '');
 function golfRows(c) {
@@ -3243,13 +3254,13 @@ VIEWS.golfmine = async (main) => {
   const load = async () => {
     const d = await api('GET', '/api/golf/cases?limit=60'); const el = $('#gm'); if (!el) return;
     const open = d.items.filter((c) => c.status === 'golf'), rest = d.items.filter((c) => c.status !== 'golf').slice(0, 40);
-    const ctl = (c) => `<div class="gsel"><select data-gd="${c.id}">${opts(GDS, gDestL, c.golf_dest)}</select><input type="text" data-gfc="${c.id}" maxlength="120" dir="auto" placeholder="${esc(t('g_facility'))}" value="${esc(c.golf_facility || '')}" ${c.golf_dest === 'other' ? '' : 'hidden'}></div>${G15.hospBlock('gh_' + c.id, c.golf_hosp, c.golf_dest === 'clinic')}<button class="btn ok big" data-gh="${c.id}" style="margin-top:8px">✔ ${esc(t('g_handover'))}</button>`;
+    const ctl = (c) => `<div class="gsel"><select data-gd="${c.id}">${opts(GDS, gDestL, c.golf_dest)}</select><input type="text" data-gfc="${c.id}" maxlength="120" dir="auto" placeholder="${esc(t('g_facility'))}" value="${esc(c.golf_facility || '')}" ${c.golf_dest === 'other' ? '' : 'hidden'}></div>${G15.hospBlock('gh_' + c.id, c.golf_hosp, c.golf_dest === 'clinic' || c.golf_dest === 'refused')}<button class="btn ok big" data-gh="${c.id}" style="margin-top:8px">✔ ${esc(t('g_handover'))}</button>`;
     el.innerHTML = `<h2>${esc(t('g_open'))}</h2>${open.length ? `<div class="cases">${open.map((c) => gCard(c, ctl(c))).join('')}</div>` : `<div class="empty">${esc(t('g_none_open'))}</div>`}<h2 style="margin-top:18px">${esc(t('g_recent'))}</h2>${rest.length ? `<div class="cases">${rest.map((c) => gCard(c)).join('')}</div>` : `<div class="empty">${esc(t('none'))}</div>`}`;
     $$('[data-gd]', el).forEach((s) => { s.onchange = () => { $(`[data-gfc="${s.dataset.gd}"]`, el).hidden = s.value !== 'other'; G15.toggleHosp(el, 'gh_' + s.dataset.gd, s.value); }; });
       G15.wireHosp(el);
     $$('[data-gh]', el).forEach((b) => { b.onclick = async () => {
       const id = b.dataset.gh, dest = $(`[data-gd="${id}"]`, el).value, facility = $(`[data-gfc="${id}"]`, el).value, hosp = G15.hospVal(el, 'gh_' + id);
-        if (dest !== 'clinic' && !hosp) return toast(G15.reqHosp(), 'err');
+        if (dest !== 'clinic' && dest !== 'refused' && !hosp) return toast(G15.reqHosp(), 'err');
       if (!(await askConfirm(t('g_confirm_handover') + gDestL(dest)))) return;
       b.disabled = true;
       try { await api('POST', `/api/golf/${id}/handover`, { dest, facility, hosp }); toast(t('g_handed_ok'), 'ok'); load(); } catch (er) { toast(errText(er), 'err'); b.disabled = false; }
@@ -3270,11 +3281,11 @@ VIEWS.golfin = async (main) => {
 function golfSheets(d) {
   const k = d.stats.counts, T = k.total, P = (n) => ({ pct: true, v: T ? n / T : 0 }), tm = d.stats.timing;
   const sum = [[t('m_metric'), t('c_count'), t('c_pct')]];
-  [['gk_total', k.total], ['gk_ambulance', k.ambulance], ['gk_clinic', k.clinic], ['gk_other', k.other], ['gk_reached', k.reached], ['gk_waiting', k.waiting], ['gk_awaiting', k.awaiting]].forEach(([key, n]) => sum.push([t(key), n, P(n)]));
+  [['gk_total', k.total], ['gk_ambulance', k.ambulance], ['gk_clinic', k.clinic], ['gk_refused', k.refused], ['gk_other', k.other], ['gk_reached', k.reached], ['gk_waiting', k.waiting], ['gk_awaiting', k.awaiting]].forEach(([key, n]) => sum.push([t(key), n, P(n)]));
   sum.push(['', '', ''], [t('g_t_handover'), '', ''], [t('t_avg') + ' (' + t('unit_min') + ')', tm.handover.avg, ''], [t('t_median') + ' (' + t('unit_min') + ')', tm.handover.median, ''], [t('t_max') + ' (' + t('unit_min') + ')', tm.handover.max, ''],
     [t('g_t_receive'), '', ''], [t('t_avg') + ' (' + t('unit_min') + ')', tm.receive.avg, ''], [t('t_median') + ' (' + t('unit_min') + ')', tm.receive.median, ''], [t('t_max') + ' (' + t('unit_min') + ')', tm.receive.max, '']);
-  const st = [[t('g_staff'), t('c_count'), t('gd_ambulance'), t('gd_clinic'), t('gd_other'), t('gk_reached'), t('t_avg') + ' – ' + t('g_t_handover') + ' (' + t('unit_min') + ')']];
-  d.stats.staff.forEach((p) => st.push([p.name, p.total, p.ambulance, p.clinic, p.other, p.reached, p.avg_handover]));
+  const st = [[t('g_staff'), t('c_count'), t('gd_ambulance'), t('gd_clinic'), t('gd_refused'), t('gd_other'), t('gk_reached'), t('t_avg') + ' – ' + t('g_t_handover') + ' (' + t('unit_min') + ')']];
+  d.stats.staff.forEach((p) => st.push([p.name, p.total, p.ambulance, p.clinic, p.refused, p.other, p.reached, p.avg_handover]));
   const cs = [[t('f_case_number'), t('g_staff'), t('g_dest'), t('g_at'), t('g_handed_at'), t('g_recv_by'), t('g_recv_at'), t('x_min_receipt'), t('g_stage'), t('f_arrival'), t('f_pname'), G15.X('الفرقة', 'Team'), G15.X('جهة نقل الحالة', 'Transfer destination')]];
   d.items.forEach((c) => cs.push([c.case_number, c.golf_name || '', gDestFull(c), fmtDT(c.golf_at), c.golf_handed_at ? fmtDT(c.golf_handed_at) : '', c.golf_recv_by || '', c.golf_recv_at ? fmtDT(c.golf_recv_at) : '', c.golf_handed_at ? mins(c.golf_at, c.golf_handed_at) : '', t('st_' + c.status), c.arrived_at ? fmtDT(c.arrived_at) : '', c.patient_name || '', c.golf_team || '', c.golf_hosp ? G15.X(c.golf_hosp === 'private' ? 'مستشفى خاص' : 'مستشفى حكومي', c.golf_hosp === 'private' ? 'Private hospital' : 'Government hospital') : '']));
   const hr = [[t('c_name'), t('c_count'), t('c_pct')]]; d.stats.hour.forEach((n, i) => hr.push([String(i).padStart(2, '0') + ':00', n, P(n)]));
@@ -3289,9 +3300,9 @@ VIEWS.golf = async (main) => {
     const d = await api('GET', '/api/golf/cases?' + qs(S.f.golf || {})); last = d; const el = $('#gs'); if (!el) return;
     const gs = $('#ggs'); if (gs && gs.options.length === 1) { gs.insertAdjacentHTML('beforeend', d.golfers.map((g) => `<option value="${g.id}" ${String((S.f.golf || {}).golfer) === String(g.id) ? 'selected' : ''}>${esc(g.name)}</option>`).join('')); }
     const k = d.stats.counts, T = k.total, K = (key, val, cls) => `<div class="kpi ${cls}"><b>${val}</b><span>${esc(t(key))}</span><em>${key === 'gk_total' ? '100%' : pct(val, T)}</em></div>`;
-    const staff = tbl([t('g_staff'), t('c_count'), t('gd_ambulance'), t('gd_clinic'), t('gd_other'), t('gk_reached'), t('t_avg')], d.stats.staff.map((p) => [esc(p.name), p.total, p.ambulance, p.clinic, p.other, p.reached, fmtMin(p.avg_handover)]));
+    const staff = tbl([t('g_staff'), t('c_count'), t('gd_ambulance'), t('gd_clinic'), t('gd_refused'), t('gd_other'), t('gk_reached'), t('t_avg')], d.stats.staff.map((p) => [esc(p.name), p.total, p.ambulance, p.clinic, p.refused, p.other, p.reached, fmtMin(p.avg_handover)]));
     const rows = d.items.slice(0, 300).map((c) => `<tr class="${GST_UI.includes(c.status) ? '' : 'click'}" ${GST_UI.includes(c.status) ? '' : `data-open="${c.id}"`}><td class="nw"><b>#${esc(cnum(c))}</b></td><td>${esc(c.golf_name || '')}</td><td>${esc(gDestFull(c))}</td><td class="nw">${esc(fmtDT(c.golf_at))}</td><td class="nw">${esc(fmtDT(c.golf_handed_at))}</td><td>${esc(c.golf_recv_by || '')}${c.golf_recv_at ? `<br><small>${esc(fmtDT(c.golf_recv_at))}</small>` : ''}</td><td>${stB(c.status)}</td></tr>`).join('');
-    el.innerHTML = `<div class="kpis">${K('gk_total', T, '')}${K('gk_ambulance', k.ambulance, 'c-bad')}${K('gk_clinic', k.clinic, 'c-teal')}${K('gk_other', k.other, 'c-gray')}${K('gk_reached', k.reached, 'c-ok')}${K('gk_waiting', k.waiting, 'c-warn')}${K('gk_awaiting', k.awaiting, 'c-warn')}</div>`
+    el.innerHTML = `<div class="kpis">${K('gk_total', T, '')}${K('gk_ambulance', k.ambulance, 'c-bad')}${K('gk_clinic', k.clinic, 'c-teal')}${K('gk_refused', k.refused, 'c-warn')}${K('gk_other', k.other, 'c-gray')}${K('gk_reached', k.reached, 'c-ok')}${K('gk_waiting', k.waiting, 'c-warn')}${K('gk_awaiting', k.awaiting, 'c-warn')}</div>`
       + `<div class="mini">${timeCard(t('g_t_handover'), d.stats.timing.handover)}${timeCard(t('g_t_receive'), d.stats.timing.receive)}</div>`
       + `<h2>${esc(t('g_per_staff'))}</h2>${staff}`
       + `<div class="card chart" style="margin:14px 0"><h2>${esc(t('g_by_hour'))}</h2><div style="direction:ltr">${barChart(d.stats.hour.map((n, i) => ({ label: String(i).padStart(2, '0'), n })), '#1e9e5a', (l) => l)}</div></div>`
@@ -3418,7 +3429,7 @@ const CEN = (() => {
 
   const eff = (c) => { const g = gOf(c.transport_team) || gOf(c.source); return g === 'carts' ? 'other' : g; };
   function calc(items) {
-    const rs = new Set(), r = { carts: 0, total: 0, src: { haram: 0, quba: 0, clinic: 0, other: 0 }, nosrc: 0, icu: 0, picu: 0, ward: 0, cath: 0, adm: 0, asrc: {}, nsAdm: { icu: 0, picu: 0, ward: 0, cath: 0, n: 0 } };
+    const rs = new Set(), r = { carts: 0, total: 0, src: { haram: 0, quba: 0, clinic: 0, refused: 0, other: 0 }, nosrc: 0, icu: 0, picu: 0, ward: 0, cath: 0, adm: 0, asrc: {}, nsAdm: { icu: 0, picu: 0, ward: 0, cath: 0, n: 0 } };
     [...SK, 'other'].forEach((k) => { r.asrc[k] = { icu: 0, picu: 0, ward: 0, cath: 0, n: 0 }; });
     for (const c of items) {
       r.total++; rs.add(c.report_no || c.case_number);
@@ -3498,7 +3509,7 @@ const CEN = (() => {
       sub: 'قسم الخدمات الطبية الطارئة · EMS Department — ' + (mon ? 'Monthly' : 'Daily') + ' Transfer Census',
       pillS: mon ? 'تقرير شهر' : 'تقرير يوم ' + WDN.ar[D.wd], pillB: mon ? mN + ' ' + D.y : pad(D.d) + '/' + pad(D.m) + '/' + D.y,
       tot: 'إجمالي النقل', cases: 'حالة', calls: 'بلاغ', perday: ' يوميًا', adm: 'حالات التنويم', rate: 'نسبة التنويم', icu: 'العناية المركزة', ward: 'الأجنحة · كاث لاب',
-      bysrc: 'توزيع الحالات حسب الجهة', noadm: 'لا تنويم', admW: 'تنويم', nosrc: 'حالة بدون جهة محددة',
+      bysrc: 'توزيع الحالات حسب الجهة', refl: 'قولف: رفض النقل / العلاج بالموقع', refof: 'من أصل', refc: 'حالة قولف', noadm: 'لا تنويم', admW: 'تنويم', nosrc: 'حالة بدون جهة محددة',
       out: 'نتيجة الحالات المنقولة', oIcu: 'عناية مركزة ICU', oPicu: 'عناية أطفال PICU', oWard: 'أجنحة Ward', oCath: 'كاث لاب Cath Lab', oNo: 'بدون تنويم', cs: 'حالة',
       adms: 'مصدر حالات التنويم', src: 'الجهة', sum: 'المجموع', unspec: 'بدون جهة', totalRow: 'الإجمالي', shareRow: 'النسبة', allRate: 'نسبة التنويم الإجمالية لكل القطاعات', of: 'من',
       cmp: mon ? 'مقارنة المتوسط اليومي بشهر ' + pmN : 'مقارنة اليوم بالمتوسط اليومي لشهر ' + pmN, metric: 'المؤشر', diff: 'الفرق',
@@ -3509,7 +3520,7 @@ const CEN = (() => {
       sub: 'EMS Department — ' + (mon ? 'Monthly' : 'Daily') + ' Transfer Census',
       pillS: mon ? 'Monthly Report' : 'Daily Report — ' + WDN.en[D.wd], pillB: mon ? mN + ' ' + D.y : pad(D.d) + '/' + pad(D.m) + '/' + D.y,
       tot: 'Total Transfers', cases: 'cases', calls: 'calls', perday: '/day', adm: 'Admissions', rate: 'Admission rate', icu: 'Intensive Care', ward: 'Ward · Cath Lab',
-      bysrc: 'Cases by Source', noadm: 'no admissions', admW: 'admitted', nosrc: 'case(s) with no source specified',
+      bysrc: 'Cases by Source', refl: 'Golf: transfer refused / treated on site', refof: 'of', refc: 'golf cases', noadm: 'no admissions', admW: 'admitted', nosrc: 'case(s) with no source specified',
       out: 'Outcome of Transferred Cases', oIcu: 'ICU', oPicu: 'PICU', oWard: 'Ward', oCath: 'Cath Lab', oNo: 'Not admitted', cs: 'cases',
       adms: 'Admissions by Source', src: 'Source', sum: 'Total', unspec: 'Unspecified', totalRow: 'Total', shareRow: 'Share', allRate: 'Overall admission rate (all sources)', of: 'of',
       cmp: mon ? 'Daily Average vs. ' + pmN : 'Today vs. ' + pmN + ' Daily Average', metric: 'Indicator', diff: 'Change',
@@ -3526,6 +3537,7 @@ const CEN = (() => {
       + R.kpi(T.adm, `<span style="color:#b3261e">${N(c.adm)}</span>`, `${T.rate} ${N(f1(c.rate) + '%')}`)
       + R.kpi(T.icu, N(c.intensive), N(`${c.icu} ICU + ${c.picu} PICU · ${pcv(c.intensive)}`))
       + R.kpi(T.ward, wardVal, N(`Ward ${pcv(c.ward)}${c.cath ? ' · Cath ' + pcv(c.cath) : ''}`)) + `</div>`;
+    if (D.ref) h += `<div class="rp-rf"><span>${T.refl}</span><b>${N(D.ref.refused)}</b><small>${T.refof} ${N(D.ref.total)} ${T.refc}</small></div>`;
     // sources
     const SK2 = [...SK, 'other'], barCol = [R.NAVY, R.BLUE, R.GOLD, '#9aa5b6'];
     h += R.sec(T.bysrc);
@@ -3618,7 +3630,8 @@ const CEN = (() => {
       const pi = await fetchStats(pk + '-01', pk + '-' + pad(dim(py, pm)));
       if (pi.length) { const q = calc(pi), n = dim(py, pm); base = { total: q.total / n, haram: q.src.haram / n, quba: q.src.quba / n, clinic: q.src.clinic / n, adm: q.adm / n, icu: q.intensive / n, rate: q.rate }; }
     }
-    return { kind: kind === 'day' ? 'day' : 'month', y, m, d, pm, days, base, cur: calc(items), wd: kind === 'day' ? new Date(Date.UTC(y, m - 1, d)).getUTCDay() : 0 };
+    let ref = null; try { ref = await api('GET', '/api/golf/refused?' + qs({ from, to })); } catch (_) { ref = null; }
+    return { kind: kind === 'day' ? 'day' : 'month', y, m, d, pm, days, base, ref, cur: calc(items), wd: kind === 'day' ? new Date(Date.UTC(y, m - 1, d)).getUTCDay() : 0 };
   }
   async function generate(kind, key, btn) {
     const msg = btn.textContent; btn.disabled = true; btn.textContent = S.lang === 'ar' ? 'جاري إنشاء التقرير…' : 'Creating report…';
@@ -4394,7 +4407,7 @@ const G15 = (() => {
   const hospBlock = (name, val, hidden) => `<div class="g15h" data-hb="${name}" ${hidden ? 'hidden' : ''}><label>${esc(X('جهة نقل الحالة', 'Transfer destination'))} *</label><div class="gdest">`
     + ['private', 'gov'].map((h) => `<label class="gopt g15-${h}"><input type="radio" name="${name}" value="${h}" ${val === h ? 'checked' : ''} ${hidden ? '' : 'required'}> ${hdot(h)} ${esc(hl(h))}</label>`).join('') + '</div></div>';
   const hospVal = (root, name) => { const r = root.querySelector(`input[name="${name}"]:checked`); return r ? r.value : ''; };
-  const toggleHosp = (root, name, dest) => { const b = root.querySelector(`[data-hb="${name}"]`); if (!b) return; const hide = dest === 'clinic'; b.hidden = hide; b.querySelectorAll('input').forEach((i) => { i.required = !hide; if (hide) i.checked = false; }); };
+  const toggleHosp = (root, name, dest) => { const b = root.querySelector(`[data-hb="${name}"]`); if (!b) return; const hide = dest === 'clinic' || dest === 'refused'; b.hidden = hide; b.querySelectorAll('input').forEach((i) => { i.required = !hide; if (hide) i.checked = false; }); };
   const reqHosp = () => X('اختر جهة نقل الحالة (مستشفى خاص أو حكومي)', 'Choose the transfer destination (private or government hospital)');
   const pills = (c) => (c.golf_team || c.golf_hosp ? `<span class="g15p">${c.golf_team ? '🏷 ' + esc(tl(c.golf_team)) : ''}</span>${c.golf_hosp ? `<span class="g15p g15-b-${c.golf_hosp}">${hdot(c.golf_hosp)} ${esc(hl(c.golf_hosp))}</span>` : ''}` : '');
   const bar = (w, max) => { const m = max || 1; const seg = (n, c) => (n ? `<span style="width:${(n * 100 / m).toFixed(2)}%;background:${c}"></span>` : ''); return `<div class="g15bar">${seg(w.private, HC.private)}${seg(w.gov, HC.gov)}${seg(w.none, HC.none)}</div>`; };
@@ -4416,14 +4429,14 @@ const G15 = (() => {
       const gs = $('#ggs'); if (gs && gs.options.length === 1) { gs.insertAdjacentHTML('beforeend', d.golfers.map((g) => `<option value="${g.id}" ${String((S.f.golf || {}).golfer) === String(g.id) ? 'selected' : ''}>${esc(g.name)}</option>`).join('')); }
       const A = d.agg, k = d.stats.counts, T = k.total, filtered = !!((S.f.golf || {}).from || (S.f.golf || {}).to);
       const K = (key, val, cls) => `<div class="kpi ${cls}"><b>${val}</b><span>${esc(t(key))}</span><em>${key === 'gk_total' ? '100%' : pct(val, T)}</em></div>`;
-      const W = (label, w, cls) => `<div class="kpi ${cls}"><b>${w.total}</b><span>${esc(label)}</span><em>🟢 ${w.private} · 🔴 ${w.gov}${w.none ? ' · ⚪ ' + w.none : ''}</em></div>`;
+      const W = (label, w, cls) => `<div class="kpi ${cls}"><b>${w.total}</b><span>${esc(label)}</span><em>🟢 ${w.private} · 🔴 ${w.gov}${w.none - w.dest.refused ? ' · ⚪ ' + (w.none - w.dest.refused) : ''}${w.dest.refused ? ' · 🟣 ' + w.dest.refused : ''}</em></div>`;
       // 1) windows
       let h = `<div class="kpis">${W(X('اليوم', 'Today') + ' ' + A.today, A.day, 'c-ok')}${W(X('هذا الشهر', 'This month') + ' ' + A.mon, A.month, 'c-teal')}${W(X('التراكمي', 'Cumulative'), A.all, '')}${filtered ? W(X('الفترة المحددة', 'Selected period'), A.period, 'c-warn') : ''}</div>`;
       // 2) transport type
       const winCols = [[X('اليوم', 'Today'), A.day], [X('الشهر', 'Month'), A.month], [X('التراكمي', 'Cumulative'), A.all]].concat(filtered ? [[X('الفترة', 'Period'), A.period]] : []);
       const trow = (h2) => [`${hdot(h2)} ${esc(hs(h2))}`, ...winCols.map(([, w]) => `<b>${w[h2]}</b>`)];
-      h += `<h2>${esc(X('إحصائيات جهة نقل الحالة', 'Transfer destination statistics'))}</h2>` + tbl([X('جهة النقل', 'Destination'), ...winCols.map((c) => c[0])], [trow('private'), trow('gov'), trow('none'), [`<b>${esc(X('الإجمالي', 'Total'))}</b>`, ...winCols.map(([, w]) => `<b>${w.total}</b>`)]]);
-      h += `<div class="hint" style="margin:6px 2px 14px">${esc(X('«غير محدد» تشمل حالات العيادة (لا نقل لمستشفى) والحالات القديمة قبل إضافة الخانة.', '“N/A” includes clinic cases (no hospital transfer) and older cases registered before this field existed.'))}</div>`;
+      h += `<h2>${esc(X('إحصائيات جهة نقل الحالة', 'Transfer destination statistics'))}</h2>` + tbl([X('جهة النقل', 'Destination'), ...winCols.map((c) => c[0])], [trow('private'), trow('gov'), [`${hdot('none')} ${esc(hs('none'))}`, ...winCols.map(([, w]) => `<b>${w.none - w.dest.refused}</b>`)], [`🟣 ${esc(t('gd_refused'))}`, ...winCols.map(([, w]) => `<b>${w.dest.refused}</b>`)], [`<b>${esc(X('الإجمالي', 'Total'))}</b>`, ...winCols.map(([, w]) => `<b>${w.total}</b>`)]]);
+      h += `<div class="hint" style="margin:6px 2px 14px">${esc(X('«غير محدد» تشمل حالات العيادة ورفض النقل/العلاج بالموقع (لا نقل لمستشفى) والحالات القديمة قبل إضافة الخانة.', '“N/A” includes clinic and refused/treated-on-site cases (no hospital transfer) and older cases registered before this field existed.'))}</div>`;
       // 3) teams
       const P = A.period, tkeys = [...TEAMS, ...(winCols.some(([, w]) => w.teams['-'].total) ? ['-'] : [])];
       const order = [...tkeys].sort((a, b) => P.teams[b].total - P.teams[a].total || (a < b ? -1 : 1));
@@ -4434,8 +4447,8 @@ const G15 = (() => {
       h += tbl([X('الفرقة', 'Team'), X('اليوم', 'Today'), X('الشهر', 'Month'), X('التراكمي', 'Cumulative'), ...(filtered ? [X('الفترة', 'Period')] : []), '🟢', '🔴'], order.map((q) => [esc(tl(q)), A.day.teams[q].total, A.month.teams[q].total, A.all.teams[q].total, ...(filtered ? [P.teams[q].total] : []), P.teams[q].private, P.teams[q].gov]));
       h += `<div class="hint" style="margin:6px 2px 14px">${esc(X('تُحتسب كل حالة مرة واحدة على مستوى الفرقة، وتبقى إحصائيات الأخصائيين الفردية كما هي (المسعف الثاني يُحتسب له أيضًا).', 'Each case is counted once per team; individual staff statistics are unchanged (the second paramedic is credited too).'))}</div>`;
       // 4) existing blocks
-      const staff = tbl([t('g_staff'), t('c_count'), t('gd_ambulance'), t('gd_clinic'), t('gd_other'), t('gk_reached'), t('t_avg')], d.stats.staff.map((p) => [esc(p.name), p.total, p.ambulance, p.clinic, p.other, p.reached, fmtMin(p.avg_handover)]));
-      h += `<div class="kpis">${K('gk_total', T, '')}${K('gk_ambulance', k.ambulance, 'c-bad')}${K('gk_clinic', k.clinic, 'c-teal')}${K('gk_other', k.other, 'c-gray')}${K('gk_reached', k.reached, 'c-ok')}${K('gk_waiting', k.waiting, 'c-warn')}${K('gk_awaiting', k.awaiting, 'c-warn')}</div>`
+      const staff = tbl([t('g_staff'), t('c_count'), t('gd_ambulance'), t('gd_clinic'), t('gd_refused'), t('gd_other'), t('gk_reached'), t('t_avg')], d.stats.staff.map((p) => [esc(p.name), p.total, p.ambulance, p.clinic, p.refused, p.other, p.reached, fmtMin(p.avg_handover)]));
+      h += `<div class="kpis">${K('gk_total', T, '')}${K('gk_ambulance', k.ambulance, 'c-bad')}${K('gk_clinic', k.clinic, 'c-teal')}${K('gk_refused', k.refused, 'c-warn')}${K('gk_other', k.other, 'c-gray')}${K('gk_reached', k.reached, 'c-ok')}${K('gk_waiting', k.waiting, 'c-warn')}${K('gk_awaiting', k.awaiting, 'c-warn')}</div>`
         + `<div class="mini">${timeCard(t('g_t_handover'), d.stats.timing.handover)}${timeCard(t('g_t_receive'), d.stats.timing.receive)}</div>`
         + `<h2>${esc(t('g_per_staff'))}</h2>${staff}`
         + `<div class="card chart" style="margin:14px 0"><h2>${esc(t('g_by_hour'))}</h2><div style="direction:ltr">${barChart(d.stats.hour.map((n, i) => ({ label: String(i).padStart(2, '0'), n })), '#1e9e5a', (l) => l)}</div></div>`;
@@ -4465,7 +4478,7 @@ const G15 = (() => {
   function metaDialog(c, reload) {
     if (!c) return;
     const m = openModal(esc(X('الفرقة وجهة النقل', 'Team and transfer destination')) + ' #' + esc(c.case_number));
-    m.body.innerHTML = `<form id="gmf">${teamSel(c.golf_team)}${hospBlock('hosp', c.golf_hosp, c.golf_dest === 'clinic')}<div class="err-msg" id="gme"></div><button class="btn big" style="margin-top:12px">${esc(t('save'))}</button></form>`;
+    m.body.innerHTML = `<form id="gmf">${teamSel(c.golf_team)}${hospBlock('hosp', c.golf_hosp, c.golf_dest === 'clinic' || c.golf_dest === 'refused')}<div class="err-msg" id="gme"></div><button class="btn big" style="margin-top:12px">${esc(t('save'))}</button></form>`;
     wireHosp(m.body);
     $('#gmf').onsubmit = async (e) => {
       e.preventDefault(); const f = e.target;
@@ -4534,43 +4547,43 @@ const G15 = (() => {
     const items = D.items || [], tot = items.length, tn = (k) => (ar ? 'فرقة ' : 'Team ') + k;
     const T = ar ? {
       ttl: 'فرق القولف التابعة لمستشفى الحياة للرعاية الصحية', sub: 'الإحصائية اليومية · قطاع المسجد النبوي · Golf Teams Daily Report', pillS: 'تقرير يوم ' + WD.ar[wd],
-      k1: 'إجمالي الحالات', k1s: (n) => `${n} فرق · فرقة D و E`, kA: 'سلّمت لإسعاف الحياة', kC: 'سلّمت لعيادة الحياة', kO: 'سلّمت لجهة أخرى', pctT: 'من الإجمالي',
-      byTeam: 'الحالات حسب الفريق', team: 'الفريق', amb: 'إسعاف الحياة', cli: 'عيادة الحياة', oth: 'جهة أخرى', sum: 'المجموع', share: 'النسبة', totalRow: 'الإجمالي',
+      k1: 'إجمالي الحالات', k1s: (n) => `${n} فرق · فرقة D و E`, kA: 'سلّمت لإسعاف الحياة', kC: 'سلّمت لعيادة الحياة', kO: 'سلّمت لجهة أخرى', kR: 'رفض النقل / علاج بالموقع', ref: 'رفض النقل / العلاج بالموقع', pctT: 'من الإجمالي',
+      byTeam: 'الحالات حسب الفريق', team: 'الفريق', amb: 'إسعاف الحياة', cli: 'عيادة الحياة', rf: 'رفض النقل', oth: 'جهة أخرى', sum: 'المجموع', share: 'النسبة', totalRow: 'الإجمالي',
       hand: 'توزيع الاستلام', fin: 'جهة الاستلام النهائية', priv: 'مستشفى خاص', gov: 'مستشفى حكومي', none: 'عيادة الحياة (بدون نقل)', cs: 'حالة',
       cmp: 'مقارنة D و E', gTeams: (g, n) => `فرقة ${g} (${n} فرق)`, empty: 'لا توجد حالات قولف مسجلة في هذا اليوم'
     } : {
       ttl: 'Hayat Healthcare Hospital Golf Cart Teams', sub: 'Daily Statistics · Prophet\'s Mosque Sector', pillS: 'Daily Report — ' + WD.en[wd],
-      k1: 'Total Cases', k1s: (n) => `${n} teams · D & E`, kA: 'To Hayat Ambulance', kC: 'To Hayat Clinic', kO: 'To Other Facility', pctT: 'of total',
-      byTeam: 'Cases by Team', team: 'Team', amb: 'Hayat Ambulance', cli: 'Hayat Clinic', oth: 'Other facility', sum: 'Total', share: 'Share', totalRow: 'Total',
+      k1: 'Total Cases', k1s: (n) => `${n} teams · D & E`, kA: 'To Hayat Ambulance', kC: 'To Hayat Clinic', kO: 'To Other Facility', kR: 'Refused / Treated on site', ref: 'Transfer refused / Treated on site', pctT: 'of total',
+      byTeam: 'Cases by Team', team: 'Team', amb: 'Hayat Ambulance', cli: 'Hayat Clinic', rf: 'Refused', oth: 'Other facility', sum: 'Total', share: 'Share', totalRow: 'Total',
       hand: 'Handover Distribution', fin: 'Final Receiving Facility', priv: 'Private hospital', gov: 'Government hospital', none: 'Hayat Clinic (no transfer)', cs: 'cases',
       cmp: 'D vs. E', gTeams: (g, n) => `Team ${g} (${n} teams)`, empty: 'No golf cases were registered on this day'
     };
     const pcv = (x) => (tot ? f1(x * 100 / tot) : '0.0') + '%';
-    const per = {}; TEAMS.forEach((k) => { per[k] = { ambulance: 0, clinic: 0, other: 0, total: 0 }; });
-    const sum = { ambulance: 0, clinic: 0, other: 0 }, fin = { private: 0, gov: 0, none: 0 };
+    const per = {}; TEAMS.forEach((k) => { per[k] = { ambulance: 0, clinic: 0, refused: 0, other: 0, total: 0 }; });
+    const sum = { ambulance: 0, clinic: 0, refused: 0, other: 0 }, fin = { private: 0, gov: 0, none: 0, refused: 0 };
     items.forEach((x) => {
       const d = x.golf_dest; if (!(d in sum)) return; sum[d]++;
       const p = per[x.golf_team]; if (p) { p[d]++; p.total++; }
-      if (x.golf_hosp === 'private') fin.private++; else if (x.golf_hosp === 'gov') fin.gov++; else fin.none++;
+      if (x.golf_hosp === 'private') fin.private++; else if (x.golf_hosp === 'gov') fin.gov++; else if (d === 'refused') fin.refused++; else fin.none++;
     });
     const active = TEAMS.filter((k) => per[k].total).length;
     const grp = (g) => { const ks = TEAMS.filter((k) => k[0] === g); return { ks, n: ks.reduce((a, k) => a + per[k].total, 0) }; };
     const gD = grp('D'), gE = grp('E');
     let h = R.head({ pillS: T.pillS, pillB: p2(dd) + '/' + p2(m) + '/' + y, title: T.ttl, sub: T.sub }) + '<div class="rp-b">';
-    h += `<div class="rp-k">` + R.kpi(T.k1, N(tot), T.k1s(N(active)), true)
-      + R.kpi(T.kA, N(sum.ambulance), `${N(pcv(sum.ambulance))} ${T.pctT}`) + R.kpi(T.kC, N(sum.clinic), `${N(pcv(sum.clinic))} ${T.pctT}`) + R.kpi(T.kO, N(sum.other), `${N(pcv(sum.other))} ${T.pctT}`) + `</div>`;
+    h += `<div class="rp-k" style="grid-template-columns:repeat(5,1fr);gap:10px">` + R.kpi(T.k1, N(tot), T.k1s(N(active)), true)
+      + R.kpi(T.kA, N(sum.ambulance), `${N(pcv(sum.ambulance))} ${T.pctT}`) + R.kpi(T.kC, N(sum.clinic), `${N(pcv(sum.clinic))} ${T.pctT}`) + R.kpi(T.kR, N(sum.refused), `${N(pcv(sum.refused))} ${T.pctT}`) + R.kpi(T.kO, N(sum.other), `${N(pcv(sum.other))} ${T.pctT}`) + `</div>`;
     if (!tot) { h += `<div class="rp-c" style="margin-top:30px;text-align:center;color:#7a869a;font-weight:600;padding:40px">${T.empty}</div>${R.foot(ar)}`; return R.wrap(dir, h + '</div>'); }
     // by team
     let rows = '';
-    TEAMS.forEach((k) => { const p = per[k]; rows += `<tr><td><b>${tn(k)}</b></td><td>${N(p.ambulance)}</td><td>${N(p.clinic)}</td><td>${N(p.other)}</td><td><b>${N(p.total)}</b></td><td class="rp-gr">${N(pcv(p.total))}</td></tr>`; });
-    rows += `<tr class="tot"><td>${T.totalRow}</td><td>${N(sum.ambulance)}</td><td>${N(sum.clinic)}</td><td>${N(sum.other)}</td><td><span style="color:#b3261e">${N(tot)}</span></td><td>${N('100%')}</td></tr>`;
-    h += R.sec(T.byTeam) + `<table class="rp-t gt"><thead><tr><th>${T.team}</th><th>${T.amb}</th><th>${T.cli}</th><th>${T.oth}</th><th class="gold">${T.sum}</th><th>${T.share}</th></tr></thead><tbody>${rows}</tbody></table>`;
+    TEAMS.forEach((k) => { const p = per[k]; rows += `<tr><td><b>${tn(k)}</b></td><td>${N(p.ambulance)}</td><td>${N(p.clinic)}</td><td>${N(p.refused)}</td><td>${N(p.other)}</td><td><b>${N(p.total)}</b></td><td class="rp-gr">${N(pcv(p.total))}</td></tr>`; });
+    rows += `<tr class="tot"><td>${T.totalRow}</td><td>${N(sum.ambulance)}</td><td>${N(sum.clinic)}</td><td>${N(sum.refused)}</td><td>${N(sum.other)}</td><td><span style="color:#b3261e">${N(tot)}</span></td><td>${N('100%')}</td></tr>`;
+    h += R.sec(T.byTeam) + `<table class="rp-t gt"><thead><tr><th>${T.team}</th><th>${T.amb}</th><th>${T.cli}</th><th>${T.rf}</th><th>${T.oth}</th><th class="gold">${T.sum}</th><th>${T.share}</th></tr></thead><tbody>${rows}</tbody></table>`;
     // handover + final facility
     const hb = (nm, v, col) => `<div class="rp-hb"><div class="rp-hr"><span>${nm}</span><b>${N(pcv(v) + ' · ' + v)}</b></div><div class="rp-bar"><span style="width:${tot ? (v * 100 / tot).toFixed(1) : 0}%;background:${col}"></span></div></div>`;
-    const fv = [fin.private, fin.gov, fin.none], fc = [R.NAVY, R.GOLD, R.GREY], fl = [T.priv, T.gov, T.none];
+    const fv = [fin.private, fin.gov, fin.none, fin.refused], fc = [R.NAVY, R.GOLD, R.GREY, '#7e57a8'], fl = [T.priv, T.gov, T.none, T.ref];
     const leg = fv.map((v, i) => `<div><i style="background:${fc[i]}"></i><span>${fl[i]}</span><b>${N(v)}</b><em>${N('(' + pcv(v) + ')')}</em></div>`).join('');
     h += `<div class="rp-g2"><div class="rp-c"><h3>${T.fin}</h3><div class="rp-dn"><div class="rp-dw"><img src="${R.donut(fv, fc)}"><div class="rp-dc"><b>${N(tot)}</b><span>${T.cs}</span></div></div><div class="rp-lg">${leg}</div></div></div>`
-      + `<div class="rp-c"><h3>${T.hand}</h3>${hb(T.amb, sum.ambulance, R.NAVY)}${hb(T.cli, sum.clinic, R.BLUE)}${hb(T.oth, sum.other, R.GOLD)}</div></div>`;
+      + `<div class="rp-c"><h3>${T.hand}</h3>${hb(T.amb, sum.ambulance, R.NAVY)}${hb(T.cli, sum.clinic, R.BLUE)}${hb(T.ref, sum.refused, '#7e57a8')}${hb(T.oth, sum.other, R.GOLD)}</div></div>`;
     // D vs E
     const gc = (g, o) => `<div class="rp-ge"><span>${T.gTeams(g, o.ks.length)}</span><div><b>${N(o.n)}</b> <small>${T.cs} · ${N(pcv(o.n))}</small></div></div>`;
     h += R.sec(T.cmp) + `<div class="rp-g2" style="margin-top:0">${gc('D', gD)}${gc('E', gE)}</div></div>${R.foot(ar)}`;

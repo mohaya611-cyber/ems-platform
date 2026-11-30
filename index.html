@@ -475,6 +475,72 @@ html[data-mode=dark] label,html[data-mode=dark] .lbl,html[data-mode=dark] .field
 html[data-mode=dark] .case b,html[data-mode=dark] .case strong,html[data-mode=dark] .case h3,html[data-mode=dark] .case .no,html[data-mode=dark] .case .num{color:var(--text)!important}
 html[data-mode=dark] .nav a:not(.on),html[data-mode=dark] .bnav a{color:#c6d9ee}html[data-mode=dark] .nav a:not(.on):hover{color:#fff}
 
+
+/* ===== executive overview + backup + monthly ===== */
+.btn.danger{background:linear-gradient(135deg,#d64545,#b92f2f)!important;color:#fff!important}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(120,140,165,.18);color:var(--muted)}
+.chip.ok{background:rgba(31,181,111,.16);color:#14804f}
+html[data-mode=dark] .chip.ok{color:#5fd6a0}
+.xo-skel{height:340px;border-radius:26px;background:linear-gradient(110deg,var(--card) 30%,var(--line) 50%,var(--card) 70%);background-size:200% 100%;animation:xsk 1.2s infinite}
+@keyframes xsk{to{background-position:-200% 0}}
+.xo-hero{position:relative;border-radius:28px;padding:26px 28px 24px;color:#fff;overflow:hidden;isolation:isolate;box-shadow:0 24px 60px rgba(4,16,34,.35);background:linear-gradient(105deg,rgba(4,14,30,.92) 0%,rgba(5,20,40,.72) 48%,rgba(6,24,48,.45) 100%),var(--hosp) center 35%/cover no-repeat}
+.xo-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(900px 300px at 85% -10%,color-mix(in srgb,var(--acc) 35%,transparent),transparent 70%)}
+.xo-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.xo-hello{margin:0;color:#fff!important;font-size:30px;font-weight:800;letter-spacing:-.3px}
+.xo-top p{margin:4px 0 0;color:#c6d9ee;font-size:15px}
+.xo-nav{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:5px}
+.xo-nav b{min-width:128px;text-align:center;font-size:15px;padding:0 6px}
+.xo-nav button{width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.xo-nav button:disabled{opacity:.3;cursor:default}
+.xo-nav button:not(:disabled):hover{background:var(--acc);color:#04211d}
+.xo-main{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(0,1.4fr);gap:22px;align-items:end;margin-top:22px}
+.xo-lbl{font-size:15px;color:#c6d9ee;font-weight:600}
+.xo-num{font-size:clamp(64px,10vw,108px);font-weight:800;line-height:1;letter-spacing:-2px;background:linear-gradient(180deg,#fff,#a8e8ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 8px 40px rgba(0,0,0,.25);font-variant-numeric:tabular-nums;margin:6px 0 10px}
+.xo-delta{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 14px;border-radius:16px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2)}
+.xo-delta b{font-size:22px;font-weight:800}.xo-delta small{flex-basis:100%;color:#c6d9ee;font-size:12.5px}
+.xo-delta.up b,.xo-delta.up .xo-ar{color:#53f0a6}.xo-delta.dn b,.xo-delta.dn .xo-ar{color:#ff8a8a}
+.xo-ar{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:xar 1.8s ease-in-out infinite}
+.xo-delta.dn .xo-ar{animation-name:xard}
+@keyframes xar{50%{transform:translateY(-3px)}}@keyframes xard{50%{transform:translateY(3px)}}
+.xo-spark{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:12px 14px 6px;backdrop-filter:blur(8px)}
+.xo-spark h3{margin:0 0 2px;font-size:13px;color:#c6d9ee!important;font-weight:700}
+.xo-svg{width:100%;height:auto;display:block}
+.xo-svg .xg{stroke:rgba(255,255,255,.14)}.xo-svg .xt{fill:#a9c0d8;font-size:10px}
+.xo-svg .xl{fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:xdraw 1.6s .2s ease forwards}
+.xo-svg .xc{fill:#fff;stroke:var(--acc);stroke-width:3}
+@keyframes xdraw{to{stroke-dashoffset:0}}
+.xo-spark.light{background:transparent;border:0;padding:0}.xo-spark.light .xt{fill:var(--muted)}.xo-spark.light .xg{stroke:var(--line)}
+.xo-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}
+.xo-tile{position:relative;border-radius:20px;padding:14px 16px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);display:flex;flex-direction:column;gap:2px;animation:xup .7s both}
+.xo-tile:nth-child(2){animation-delay:.08s}.xo-tile:nth-child(3){animation-delay:.16s}.xo-tile:nth-child(4){animation-delay:.24s}.xo-tile:nth-child(5){animation-delay:.32s}
+@keyframes xup{from{opacity:0;transform:translateY(14px)}}
+.xo-tile i{font-style:normal;font-size:20px;position:absolute;inset-block-start:12px;inset-inline-end:14px;opacity:.9}
+.xo-tile span{font-size:13px;color:#c6d9ee;font-weight:600;padding-inline-end:30px}
+.xo-tile b{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff}
+.xo-tile small{font-size:11.5px;color:#a9c0d8}.xo-tile em{font-style:normal;font-size:12px;font-weight:700}.xo-tile em.up{color:#53f0a6}.xo-tile em.dn{color:#ff8a8a}
+.xo-tile.t1{border-color:color-mix(in srgb,var(--acc) 60%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 35%,transparent),rgba(255,255,255,.08))}
+.xo-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.xo-card h2{margin-top:0;font-size:16px}
+.xo-card .hbar .t i{background:linear-gradient(90deg,var(--blue),var(--acc))!important}
+.xo-al{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:var(--bg);margin-bottom:8px}
+.xo-al small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.xo-al.warn{background:rgba(224,138,0,.14);border:1px solid rgba(224,138,0,.45)}
+.xo-note{color:var(--muted);font-size:13.5px;margin:14px 4px}
+.xo-more{margin-top:14px}.xo-more summary{cursor:pointer;font-weight:700;color:var(--muted);padding:8px 4px}
+.bk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.bk-card h2{margin-top:0;font-size:17px}.bk-card select{width:100%}
+.btn.big{min-height:50px;font-size:17px;width:100%}
+.bk-st{margin-top:10px;font-size:14px}.bk-st .bad{color:var(--bad);font-weight:700}
+.bk-chk{margin-top:10px;display:grid;gap:4px;font-size:14px}.bk-chk .ok{color:var(--ok)}.bk-chk .no{color:var(--bad)}
+.bk-year{margin-top:10px}.bk-year summary{cursor:pointer;font-weight:800;font-size:18px;padding:6px 2px}
+.bk-dl{white-space:nowrap}.bk-dl .btn{margin-inline-end:4px}
+.mo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.mo-card{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:start;padding:16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;box-shadow:var(--shadow);transition:transform .18s,border-color .18s}
+.mo-card:hover{transform:translateY(-3px);border-color:var(--acc)}.mo-card.cur{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}
+.mo-card .mo-n{font-weight:800;font-size:15px}.mo-card b{font-size:34px;color:var(--ink);font-variant-numeric:tabular-nums}.mo-card small{color:var(--muted)}
+@media(max-width:980px){.xo-main{grid-template-columns:1fr}.xo-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.xo-tile:first-child{grid-column:1/-1}.xo-row{grid-template-columns:1fr}.xo-hero{padding:18px 16px;border-radius:22px}.xo-hello{font-size:24px}.xo-nav b{min-width:96px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.xo-svg .xl{animation:none;stroke-dashoffset:0}.xo-tile,.xo-ar{animation:none}}
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>(function(){var K='hayat_theme_v1',st={mode:'light',theme:'ocean'};try{var x=JSON.parse(localStorage.getItem(K)||'{}');if(x.mode)st.mode=x.mode;if(x.theme)st.theme=x.theme}catch(e){}var mq=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');function ap(){var d=st.mode==='dark'||(st.mode==='auto'&&mq&&mq.matches);var h=document.documentElement;h.setAttribute('data-mode',d?'dark':'light');h.setAttribute('data-theme',st.theme);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#0a1320':'#082a4d'}window.__themeState=function(){return{mode:st.mode,theme:st.theme}};window.__applyTheme=function(o){if(o.mode)st.mode=o.mode;if(o.theme)st.theme=o.theme;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}ap()};if(mq&&mq.addEventListener)mq.addEventListener('change',ap);ap()})();</script>
@@ -513,7 +579,7 @@ window.claude=window.claude||{use:async function(n){return n==='downloads'?{save
 // Arabic / English dictionary
 window.I18N = {
   en: {
-    ui_g_reg: 'Registration', ui_g_my: 'My reports', ui_g_comm: 'Announcements', ui_g_work: 'Current work', ui_g_rep: 'Reports', ui_g_home: 'Home', ui_g_ops: 'Ambulance operations', ui_g_stats: 'Statistics center', ui_g_quality: 'Quality & performance', ui_g_admin: 'Administration', ui_g_golf: 'Golf reports', ui_g_more: 'More', ui_menu: 'Menu', ui_theme: 'Appearance', ui_mode: 'Mode', ui_light: 'Light', ui_dark: 'Dark', ui_auto: 'Auto', ui_colors: 'Colors', th_ocean: 'Ocean', th_emerald: 'Emerald', th_royal: 'Royal', th_sunset: 'Sunset', th_rose: 'Rose', th_graphite: 'Graphite', ui_more: 'More',
+    ui_g_reg: 'Registration', ui_g_my: 'My reports', ui_g_comm: 'Announcements', ui_g_work: 'Current work', ui_g_rep: 'Reports', ui_g_home: 'Home', ui_g_ops: 'Ambulance operations', ui_g_stats: 'Statistics center', ui_g_quality: 'Quality & performance', ui_g_admin: 'Administration', ui_g_golf: 'Golf reports', ui_g_more: 'More', ui_menu: 'Menu', ui_theme: 'Appearance', ui_mode: 'Mode', ui_light: 'Light', ui_dark: 'Dark', ui_auto: 'Auto', ui_colors: 'Colors', th_ocean: 'Ocean', th_emerald: 'Emerald', th_royal: 'Royal', th_sunset: 'Sunset', th_rose: 'Rose', th_graphite: 'Graphite', ui_more: 'More', nav_backup: 'Backup', nav_monthly: 'Monthly archive', xo_hello: 'Welcome, ', xo_sub: 'EMS Management Center', xo_total: 'Total cases this month', xo_vs: 'vs same period last month', xo_same: 'No change', xo_new: 'No data to compare', xo_received: 'Transported & received', xo_adm: 'Admissions', xo_icu: 'ICU', xo_golf: 'Golf reports', xo_ytd: 'Year to date', xo_ytd_golf: 'golf', xo_daily: 'Daily cases', xo_status: 'Patient status', xo_ops: 'Alerts & operations', xo_details: 'Details & latest cases', xo_cur_month: 'Current month', xo_note: 'Any past report can be found at any time by case number, even after the month is closed.', xo_m_open: 'Not closed', xo_m_closed: 'Closed', xo_month_status: 'Month status', xo_cycle_auto: 'A new month cycle starts automatically at 12:00 AM Saudi time', xo_bk_last: 'Last backup', xo_bk_none: 'No backup for this month', xo_goto_bk: 'Backup & close month', xo_remind: '{m} is not closed yet — create a backup, then close it.', bk_month: 'Month', bk_created: 'Created', bk_by: 'Responsible', bk_contents: 'Contents', bk_cases: 'cases', bk_audit: 'log entries', bk_verified: 'Verified', bk_none: 'No backups yet', bk_meta_err: 'Could not read the backup register from the database — check database permissions.', bk_create_t: 'Create full backup', bk_create_d: 'Includes all month cases, statuses, statistics, golf and other-facility reports and the audit log. Stored in the platform; download as Excel, PDF or JSON.', bk_create: 'Create backup now', bk_working: 'Creating and verifying…', bk_done: 'Backup created and verified', bk_close_t: 'Close month', bk_close_d: 'Closing requires a verified backup that matches the current month data.', bk_chk_ok: 'Verified backup', bk_chk_no: 'No verified backup for this month', bk_already: 'Closed on', bk_close: 'Close month', bk_closed: 'Month closed', bk_close_q: 'Close {m}? No report is deleted and open cases stay under follow-up.', bk_close_note: 'Closing never deletes data. Monthly counters restart automatically at the start of each month.', bk_full_t: 'Full system backup', bk_full_d: 'A JSON file with all platform data (users, cases, logs, announcements, settings). Keep it outside the platform. Binary attachments are not included.', bk_full: 'Download full backup (JSON)', bk_arch_t: 'Previous backups', bk_ofac: 'Other-facility reports', bk_sh_sum: 'Summary', bk_sh_golf: 'Golf reports', bk_sh_audit: 'Audit log', bk_golf_at: 'Reported at', bk_golf_team: 'Team', bk_golf_dest: 'Destination', bk_pdf_title: 'Monthly backup', bk_sig_name: 'Muhayya Abdulhafith Alharbi', bk_sig_dept: 'EMS Department', bk_sig_hosp: 'Al Hayat Hospital - Madinah', mo_search: 'Find any past report by case number', mo_search_ph: 'Case number…', err_backup_failed: 'Backup failed or could not be verified — nothing was closed', err_backup_required: 'No verified backup for this month — create one first', err_backup_stale: 'Month data changed after the last backup — create a new one, then close', err_month_closed: 'This month is already closed', err_bad_month: 'Invalid month', err_month_future: 'Future months cannot be selected', a_backup_create: 'Backup created', a_backup_failed: 'Backup failed', a_backup_download: 'Backup downloaded', a_month_close: 'Month closed', a_month_close_blocked: 'Month close blocked', a_full_export: 'Full system export',
     hospital: 'Al Hayat Hospital - Al Madinah Al Munawwarah', hospital_sub: 'مستشفى الحياة - المدينة المنورة', system: 'EMS Patient Tracking & Management System',
     login: 'Sign in', email: 'Email', password: 'Password', code: 'Authentication code (6 digits)', logout: 'Sign out', continue: 'Continue',
     mfa_prompt: 'Enter the 6-digit code from your authenticator app.',
@@ -541,7 +607,7 @@ window.I18N = {
     err_invalid_credentials: 'Wrong email or password', err_account_locked: 'Account temporarily locked – try again in 15 minutes', err_rate_limited: 'Too many attempts, try again later', err_unauthenticated: 'Session expired – please sign in again', err_forbidden: 'You do not have permission for this', err_delete_not_allowed: 'Cases cannot be deleted – they are archived instead', err_duplicate_case_number: 'This case number already exists', err_invalid_case_number: 'Invalid case number (letters, digits, - _ / only)', err_invalid_visa_type: 'Choose an ID type', err_complaint_required: 'Chief complaint is required', err_bad_file_type: 'Unsupported file – use JPG, PNG or WEBP', err_file_too_large: 'File is larger than 10 MB', err_too_many_files: 'Maximum 6 documents per case', err_weak_password: 'Password must be at least 10 characters with letters and digits', err_wrong_password: 'Current password is wrong', err_same_password: 'Choose a different password', err_invalid_mfa: 'Wrong authentication code', err_mfa_required_by_policy: '2FA is required for this account', err_case_locked: 'The hospital already received this case – it can no longer be edited', err_case_archived: 'The case is archived', err_only_closed_can_archive: 'Only discharged / deceased cases can be archived', err_arrival_in_future: 'Arrival time is in the future', err_arrival_before_case: 'Arrival time is before the case was sent', err_email_exists: 'Email already exists', err_invalid_email: 'Invalid email', err_name_required: 'Name is required', err_cannot_change_self: 'You cannot deactivate or demote yourself', err_last_admin: 'At least one active admin is required', err_setup_required: 'Finish the account setup first', err_server_error: 'Server error – please try again', err_not_found: 'Not found', err_too_large: 'Upload is too large', err_invalid_setting: 'Invalid value', err_csrf: 'Request blocked', network: 'Network error',
   },
   ar: {
-    ui_g_reg: 'التسجيل', ui_g_my: 'بلاغاتي', ui_g_comm: 'الإعلانات', ui_g_work: 'العمل الحالي', ui_g_rep: 'التقارير', ui_g_home: 'الرئيسية', ui_g_ops: 'العمليات الإسعافية', ui_g_stats: 'المركز الإحصائي', ui_g_quality: 'الجودة والأداء', ui_g_admin: 'الإدارة والإعدادات', ui_g_golf: 'بلاغات القولف', ui_g_more: 'أخرى', ui_menu: 'القائمة', ui_theme: 'المظهر', ui_mode: 'النمط', ui_light: 'فاتح', ui_dark: 'داكن', ui_auto: 'تلقائي', ui_colors: 'الألوان', th_ocean: 'المحيط', th_emerald: 'الزمرد', th_royal: 'الملكي', th_sunset: 'الغروب', th_rose: 'الورد', th_graphite: 'الجرافيت', ui_more: 'المزيد',
+    ui_g_reg: 'التسجيل', ui_g_my: 'بلاغاتي', ui_g_comm: 'الإعلانات', ui_g_work: 'العمل الحالي', ui_g_rep: 'التقارير', ui_g_home: 'الرئيسية', ui_g_ops: 'العمليات الإسعافية', ui_g_stats: 'المركز الإحصائي', ui_g_quality: 'الجودة والأداء', ui_g_admin: 'الإدارة والإعدادات', ui_g_golf: 'بلاغات القولف', ui_g_more: 'أخرى', ui_menu: 'القائمة', ui_theme: 'المظهر', ui_mode: 'النمط', ui_light: 'فاتح', ui_dark: 'داكن', ui_auto: 'تلقائي', ui_colors: 'الألوان', th_ocean: 'المحيط', th_emerald: 'الزمرد', th_royal: 'الملكي', th_sunset: 'الغروب', th_rose: 'الورد', th_graphite: 'الجرافيت', ui_more: 'المزيد', nav_backup: 'النسخ الاحتياطي', nav_monthly: 'الأرشيف الشهري', xo_hello: 'مرحباً بك، ', xo_sub: 'مركز إدارة الخدمات الإسعافية', xo_total: 'إجمالي حالات الشهر', xo_vs: 'مقارنة بنفس الفترة من الشهر السابق', xo_same: 'بدون تغيير', xo_new: 'لا بيانات للمقارنة', xo_received: 'المنقولة والمستقبَلة', xo_adm: 'التنويم', xo_icu: 'العناية المركزة', xo_golf: 'بلاغات القولف', xo_ytd: 'التراكمي منذ بداية العام', xo_ytd_golf: 'قولف', xo_daily: 'مؤشر الحالات اليومي', xo_status: 'توزيع حالات المرضى', xo_ops: 'تنبيهات وتشغيل', xo_details: 'التفاصيل والحالات الأخيرة', xo_cur_month: 'الشهر الحالي', xo_note: 'يمكن الوصول إلى جميع البلاغات السابقة بأي وقت عبر رقم البلاغ، حتى بعد إغلاق الشهر.', xo_m_open: 'لم يُغلق بعد', xo_m_closed: 'مُغلق', xo_month_status: 'حالة الشهر', xo_cycle_auto: 'دورة الشهر الجديد تبدأ تلقائياً الساعة 12:00 منتصف الليل بتوقيت السعودية', xo_bk_last: 'آخر نسخة احتياطية', xo_bk_none: 'لا توجد نسخة لهذا الشهر', xo_goto_bk: 'النسخ الاحتياطي وإغلاق الشهر', xo_remind: 'شهر {m} لم يُغلق بعد — أنشئ نسخة احتياطية ثم أغلقه.', bk_month: 'الشهر', bk_created: 'تاريخ الإنشاء', bk_by: 'المسؤول', bk_contents: 'المحتوى', bk_cases: 'بلاغ', bk_audit: 'سجل', bk_verified: 'موثّقة', bk_none: 'لا توجد نسخ احتياطية بعد', bk_meta_err: 'تعذّر قراءة سجل النسخ الاحتياطي من قاعدة البيانات — راجع صلاحيات قاعدة البيانات.', bk_create_t: 'إنشاء نسخة احتياطية شاملة', bk_create_d: 'تشمل كل بلاغات الشهر وحالاته وإحصائياته وبلاغات القولف وبلاغات المنشآت الأخرى وسجل التدقيق. تُحفظ داخل المنصة ويمكن تنزيلها Excel وPDF وJSON.', bk_create: 'إنشاء النسخة الآن', bk_working: 'جاري إنشاء النسخة والتحقق منها…', bk_done: 'تم إنشاء النسخة والتحقق من اكتمالها', bk_close_t: 'إغلاق الشهر', bk_close_d: 'لا يتم الإغلاق إلا بعد وجود نسخة احتياطية موثّقة ومطابقة لبيانات الشهر الحالية.', bk_chk_ok: 'نسخة موثّقة', bk_chk_no: 'لا توجد نسخة موثّقة لهذا الشهر', bk_already: 'أُغلق في', bk_close: 'إغلاق الشهر', bk_closed: 'تم إغلاق الشهر', bk_close_q: 'إغلاق شهر {m}؟ لن يُحذف أي بلاغ، وتبقى الحالات المفتوحة قيد المتابعة.', bk_close_note: 'الإغلاق لا يحذف أي بيانات. عدّادات الشهر تبدأ من جديد تلقائياً مع بداية كل شهر.', bk_full_t: 'نسخة كاملة للنظام', bk_full_d: 'ملف JSON يحوي كل بيانات المنصة (المستخدمون، البلاغات، السجلات، الإعلانات، الإعدادات). احتفظ به خارج المنصة. المرفقات الثنائية غير مشمولة.', bk_full: 'تنزيل النسخة الكاملة (JSON)', bk_arch_t: 'النسخ السابقة', bk_ofac: 'بلاغات منشآت أخرى', bk_sh_sum: 'ملخص', bk_sh_golf: 'بلاغات القولف', bk_sh_audit: 'سجل التدقيق', bk_golf_at: 'وقت البلاغ', bk_golf_team: 'الفريق', bk_golf_dest: 'الوجهة', bk_pdf_title: 'النسخة الاحتياطية الشهرية', bk_sig_name: 'محيا عبدالحفيظ الحربي', bk_sig_dept: 'قسم الخدمات الطبية الطارئة', bk_sig_hosp: 'مستشفى الحياة - المدينة المنورة', mo_search: 'ابحث عن أي بلاغ سابق برقم البلاغ', mo_search_ph: 'رقم البلاغ…', err_backup_failed: 'فشل إنشاء النسخة الاحتياطية أو التحقق منها — لم يتم أي إغلاق', err_backup_required: 'لا توجد نسخة احتياطية موثّقة لهذا الشهر — أنشئ نسخة أولاً', err_backup_stale: 'تغيّرت بيانات الشهر بعد آخر نسخة — أنشئ نسخة جديدة ثم أغلق', err_month_closed: 'هذا الشهر مُغلق بالفعل', err_bad_month: 'شهر غير صالح', err_month_future: 'لا يمكن اختيار شهر مستقبلي', a_backup_create: 'إنشاء نسخة احتياطية', a_backup_failed: 'فشل نسخة احتياطية', a_backup_download: 'تنزيل نسخة احتياطية', a_month_close: 'إغلاق شهر', a_month_close_blocked: 'منع إغلاق شهر', a_full_export: 'تصدير النظام كاملاً',
     hospital: 'مستشفى الحياة - المدينة المنورة', hospital_sub: 'Al Hayat Hospital - Al Madinah Al Munawwarah', system: 'نظام متابعة وإدارة الحالات الإسعافية',
     login: 'تسجيل الدخول', email: 'البريد الإلكتروني', password: 'كلمة المرور', code: 'رمز المصادقة (6 أرقام)', logout: 'تسجيل الخروج', continue: 'متابعة',
     mfa_prompt: 'أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة.',
@@ -1905,6 +1971,120 @@ window.fetch = async (url, opt = {}) => {
 
 const cj = (o) => JSON.stringify(o, (k, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// ===== monthly cycle / backup / executive overview (admin only) =====
+const pad2 = (n) => String(n).padStart(2, '0');
+const isYm = (s) => /^\d{4}-(0[1-9]|1[0-2])$/.test(String(s || ''));
+const ymAdd = (ym, d) => { const [y, m] = ym.split('-').map(Number); const x = new Date(Date.UTC(y, m - 1 + d, 1)); return x.getUTCFullYear() + '-' + pad2(x.getUTCMonth() + 1); };
+const ymDim = (ym) => { const [y, m] = ym.split('-').map(Number); return new Date(Date.UTC(y, m, 0)).getUTCDate(); };
+const ADMQ = { role: 'admin' };
+const dayOf = (c) => localDay(c.incident_at || c.created_at);
+const golfIn = (x, a, b) => x.golf && !x.deleted && !x.ofac && x.golf_at && localDay(x.golf_at) >= a && localDay(x.golf_at) <= b;
+const MONTHLY_DOC = ['settings', 'monthly'];
+async function getM() { const d = await FB.get('settings', 'monthly'); return { closes: (d && d.closes && typeof d.closes === 'object') ? d.closes : {}, backups: (d && Array.isArray(d.backups)) ? d.backups : [] }; }
+async function putM(M) { await FB.set('settings', 'monthly', JSON.parse(JSON.stringify(M))); }
+const u8b64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+const b64u8 = (s) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+async function pipeU8(u8, stream) { const w = stream.writable.getWriter(); w.write(u8); w.close(); return new Uint8Array(await new Response(stream.readable).arrayBuffer()); }
+const sha256 = async (u8) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', u8))].map((x) => x.toString(16).padStart(2, '0')).join('');
+const BK_CHUNK = 600000;
+
+function monthRange(ym, upto) { return [ym + '-01', ym + '-' + pad2(upto || ymDim(ym))]; }
+function inMonthCases(ym) {
+  const [a, b] = monthRange(ym);
+  return DB.cases.filter((c) => { const d = dayOf(c); return (d >= a && d <= b) || (c.golf_at && localDay(c.golf_at) >= a && localDay(c.golf_at) <= b); });
+}
+async function fingerprint(rows) {
+  const s = cj(rows.map((c) => [c.id, c.status, c.status_updated_at || '', c.updated_at || '', c.closed_at || '', c.archived ? 1 : 0, c.deleted ? 1 : 0]).sort((x, y) => x[0] - y[0]));
+  return sha256(new TextEncoder().encode(s));
+}
+
+function execSummary(ym) {
+  const today = localDay(nowIso()), curYm = today.slice(0, 7), isCur = ym === curYm;
+  const last = isCur ? +today.slice(8, 10) : ymDim(ym), pym = ymAdd(ym, -1);
+  const [from, to] = monthRange(ym, last), [pfrom, pto] = monthRange(pym, Math.min(last, ymDim(pym)));
+  const cur = statsFor({ from, to }, ADMQ), prv = statsFor({ from: pfrom, to: pto }, ADMQ);
+  const y = ym.slice(0, 4), ytd = statsFor({ from: y + '-01-01', to }, ADMQ);
+  const gc = (a, b) => DB.cases.filter((x) => golfIn(x, a, b)).length;
+  const pick = (s) => ({ total: s.counts.total, received: s.counts.received, adm: s.counts.adm, icu: s.counts.icu + s.counts.picu, discharged: s.counts.discharged, deceased: s.counts.deceased, pending: s.counts.pending });
+  const daily = []; for (let d = 1; d <= ymDim(ym); d++) daily.push({ day: d, n: 0, future: isCur && d > last });
+  DB.cases.filter(filt({ from, to }, ADMQ, undefined)).forEach((c) => { const d = +dayOf(c).slice(8, 10); if (daily[d - 1]) daily[d - 1].n++; });
+  const dlt = cur.counts.total - prv.counts.total;
+  return { ym, is_current: isCur, day: last, days_in_month: ymDim(ym), range: [from, to], cur: pick(cur), prev: { ym: pym, range: [pfrom, pto], ...pick(prv) }, delta: { abs: dlt, pct: prv.counts.total ? Math.round(dlt * 1000 / prv.counts.total) / 10 : null }, golf: { cur: gc(from, to), prev: gc(pfrom, pto) }, ytd: { total: ytd.counts.total, golf: gc(y + '-01-01', to) }, daily, byStatus: cur.byStatus };
+}
+add('GET', '/api/exec', ['admin'], async (c) => {
+  const q = c.query.ym, ym = isYm(q) ? q : localDay(nowIso()).slice(0, 7);
+  const r = execSummary(ym);
+  try { const M = await getM(); r.closed = M.closes[ym] || null; r.last_backup = M.backups.filter((b) => b.ym === ym).sort((a, b) => (a.created_at < b.created_at ? 1 : -1))[0] || null; r.prev_closed = M.closes[ymAdd(ym, -1)] || null; r.meta_ok = true; } catch (e) { r.closed = null; r.last_backup = null; r.meta_ok = false; }
+  return r;
+});
+add('GET', '/api/monthly', ['admin'], async (c) => {
+  const today = localDay(nowIso()), curYm = today.slice(0, 7), set = new Set([curYm]);
+  DB.cases.forEach((x) => { if (x.deleted) return; set.add(dayOf(x).slice(0, 7)); if (x.golf_at) set.add(localDay(x.golf_at).slice(0, 7)); });
+  let M = { closes: {}, backups: [] }, ok = true; try { M = await getM(); } catch (e) { ok = false; }
+  Object.keys(M.closes).forEach((k) => set.add(k)); M.backups.forEach((b) => set.add(b.ym));
+  const months = [...set].filter(isYm).sort().reverse().map((ym) => {
+    const [a, b] = monthRange(ym);
+    return { ym, total: DB.cases.filter(filt({ from: a, to: b }, ADMQ, undefined)).length, golf: DB.cases.filter((x) => golfIn(x, a, b)).length, closed: M.closes[ym] || null, backups: M.backups.filter((k) => k.ym === ym).length };
+  });
+  return { today, cur: curYm, months, backups: M.backups.slice().sort((a, b) => (a.created_at < b.created_at ? 1 : -1)), meta_ok: ok };
+});
+
+async function readSnapshot(bk) {
+  let s = '';
+  for (let i = 0; i < bk.chunks; i++) { const d = await FB.get('settings', 'bk_' + bk.id + '_' + i); if (!d || typeof d.d !== 'string') throw new Error('chunk_missing'); s += d.d; }
+  const u8 = b64u8(s);
+  if ((await sha256(u8)) !== bk.hash) throw new Error('hash_mismatch');
+  const raw = bk.enc === 'gzip' ? await pipeU8(u8, new DecompressionStream('gzip')) : u8;
+  return JSON.parse(new TextDecoder().decode(raw));
+}
+add('POST', '/api/backup', ['admin'], async (c) => {
+  const ym = c.body && c.body.ym; if (!isYm(ym)) throw bad('bad_month');
+  const curYm = localDay(nowIso()).slice(0, 7); if (ym > curYm) throw bad('month_future');
+  const fail = (e) => { try { audit(c.user, 'backup_failed', null, { ym, reason: String((e && e.message) || e).slice(0, 80) }); } catch (_) {} throw bad('backup_failed'); };
+  try {
+    const [from, to] = monthRange(ym), rows = inMonthCases(ym);
+    const st = statsFor({ from, to }, ADMQ);
+    const golf = DB.cases.filter((x) => golfIn(x, from, to));
+    const snap = { v: 1, ym, created_at: nowIso(), by: { id: c.user.id, name: c.user.name }, tz: TZ, range: [from, to], counts: { cases: rows.length, golf: golf.length, ofac: rows.filter((x) => x.ofac).length, audit: 0 }, stats: { counts: st.counts, byStatus: st.byStatus, visas: st.visas, paramedics: st.paramedics, sources: st.sources, transport: st.transport, timing: st.timing, hour: st.hour, weekday: st.weekday }, cases: rows, audit: DB.audit.filter((a) => localDay(a.ts) >= from && localDay(a.ts) <= to) };
+    snap.counts.audit = snap.audit.length;
+    const json = new TextEncoder().encode(JSON.stringify(snap));
+    let body = json, enc = 'raw';
+    if (typeof CompressionStream !== 'undefined') { body = await pipeU8(json, new CompressionStream('gzip')); enc = 'gzip'; }
+    const hash = await sha256(body), b64 = u8b64(body), id = uid(), n = Math.ceil(b64.length / BK_CHUNK);
+    for (let i = 0; i < n; i++) await FB.set('settings', 'bk_' + id + '_' + i, { bk: id, i, d: b64.slice(i * BK_CHUNK, (i + 1) * BK_CHUNK) });
+    const meta = { id, ym, created_at: snap.created_at, by_id: c.user.id, by_name: c.user.name, counts: snap.counts, chunks: n, size: body.length, raw_size: json.length, enc, hash, fp: await fingerprint(rows), verified: false };
+    const back = await readSnapshot(meta);
+    if (!back || back.cases.length !== rows.length || back.counts.golf !== golf.length) throw new Error('verify_failed');
+    meta.verified = true; meta.verified_at = nowIso();
+    const M = await getM(); M.backups.push(meta); await putM(M);
+    audit(c.user, 'backup_create', null, { ym, cases: rows.length, golf: golf.length, size: body.length });
+    return { backup: meta };
+  } catch (e) { fail(e); }
+});
+add('GET', '/api/backup/:id', ['admin'], async (c) => {
+  const M = await getM(), bk = M.backups.find((b) => String(b.id) === c.params.id); if (!bk) throw E(404, 'not_found');
+  try { const snap = await readSnapshot(bk); audit(c.user, 'backup_download', null, { ym: bk.ym, id: bk.id }); return { backup: bk, snapshot: snap }; } catch (e) { throw bad('backup_failed'); }
+});
+add('POST', '/api/month/close', ['admin'], async (c) => {
+  const ym = c.body && c.body.ym; if (!isYm(ym)) throw bad('bad_month');
+  const curYm = localDay(nowIso()).slice(0, 7); if (ym > curYm) throw bad('month_future');
+  const block = (code, why) => { audit(c.user, 'month_close_blocked', null, { ym, why }); throw bad(code); };
+  let M; try { M = await getM(); } catch (e) { block('backup_failed', 'meta_read'); }
+  if (M.closes[ym]) throw bad('month_closed');
+  const bk = M.backups.filter((b) => b.ym === ym && b.verified).sort((a, b) => (a.created_at < b.created_at ? 1 : -1))[0];
+  if (!bk) block('backup_required', 'no_backup');
+  try { await readSnapshot(bk); } catch (e) { block('backup_failed', 'verify'); }
+  if ((await fingerprint(inMonthCases(ym))) !== bk.fp) block('backup_stale', 'changed');
+  M.closes[ym] = { closed_at: nowIso(), by_id: c.user.id, by_name: c.user.name, backup_id: bk.id, counts: bk.counts };
+  try { await putM(M); } catch (e) { block('backup_failed', 'write'); }
+  audit(c.user, 'month_close', null, { ym, backup: bk.id, cases: bk.counts.cases });
+  return { closed: M.closes[ym] };
+});
+add('GET', '/api/fullexport', ['admin'], (c) => {
+  audit(c.user, 'full_export', null, { cases: DB.cases.length });
+  return { v: 1, created_at: nowIso(), by: c.user.name, users: DB.users, cases: DB.cases, atts: DB.atts, audit: DB.audit, anns: DB.anns, annbox: DB.annbox, settings: settingsDoc(), hist: DB.hist, perf: DB.perf };
+});
+
 const COLS = ['users', 'cases', 'atts', 'audit', 'anns', 'annbox'];
 const docKey = (col, it) => (col === 'users' ? it.uid : String(it.id));
 const curUser = () => (cur ? DB.users.find((x) => x.id === cur) : null);
@@ -2160,7 +2340,7 @@ async function dataCheck() {
 const srcL = (v) => v ? t('src_' + v) : '—';
 const VIS = ['Umrah', 'Tourist', 'Visit', 'Resident', 'Saudi', 'Unknown', 'Other'];
 const STS = ['new', 'received', 'discharged', 'admitted', 'icu', 'picu', 'cathlab', 'deceased'];
-const NAV = { paramedic: ['new', 'ofac', 'golfin', 'mine', 'status', 'myanns'], er: ['incoming', 'tracking', 'update', 'census', 'myanns'], admin: ['overview', 'cases', 'stats', 'saudit', 'links', 'anns', 'perf', 'deleted', 'annual', 'histarch', 'ofacadm', 'golf', 'reports', 'users', 'archive', 'audit', 'settings'], golf: ['golfnew', 'golfmine', 'myanns'] };
+const NAV = { paramedic: ['new', 'ofac', 'golfin', 'mine', 'status', 'myanns'], er: ['incoming', 'tracking', 'update', 'census', 'myanns'], admin: ['overview', 'cases', 'stats', 'saudit', 'links', 'anns', 'perf', 'deleted', 'annual', 'histarch', 'ofacadm', 'golf', 'reports', 'users', 'archive', 'audit', 'settings', 'backup', 'monthly'], golf: ['golfnew', 'golfmine', 'myanns'] };
 const t = (k) => D[S.lang][k] ?? D.en[k] ?? k;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = (s, r = document) => r.querySelector(s);
@@ -2288,10 +2468,10 @@ function initThemePicker() {
 function renderShell() {
   applyLang();
   const u = S.user, nav = NAV[u.role];
-  const GR = { paramedic: [['g_reg', ['new', 'ofac']], ['g_my', ['mine', 'status', 'golfin']], ['g_comm', ['myanns']]], er: [['g_work', ['incoming', 'tracking', 'update']], ['g_rep', ['census']], ['g_comm', ['myanns']]], admin: [['g_home', ['overview']], ['g_ops', ['cases', 'golf', 'links', 'ofacadm', 'archive']], ['g_stats', ['stats', 'annual', 'histarch', 'reports', 'saudit']], ['g_quality', ['perf', 'deleted', 'audit']], ['g_admin', ['anns', 'users', 'settings']]], golf: [['g_golf', ['golfnew', 'golfmine']], ['g_comm', ['myanns']]] }[u.role] || [];
+  const GR = { paramedic: [['g_reg', ['new', 'ofac']], ['g_my', ['mine', 'status', 'golfin']], ['g_comm', ['myanns']]], er: [['g_work', ['incoming', 'tracking', 'update']], ['g_rep', ['census']], ['g_comm', ['myanns']]], admin: [['g_home', ['overview']], ['g_ops', ['cases', 'golf', 'links', 'ofacadm', 'archive']], ['g_stats', ['stats', 'annual', 'histarch', 'monthly', 'reports', 'saudit']], ['g_quality', ['perf', 'deleted', 'audit']], ['g_admin', ['anns', 'users', 'settings', 'backup']]], golf: [['g_golf', ['golfnew', 'golfmine']], ['g_comm', ['myanns']]] }[u.role] || [];
   const seen = new Set(); GR.forEach((g) => g[1].forEach((n) => seen.add(n)));
   const rest = nav.filter((n) => !seen.has(n)); const groups = GR.map((g) => [g[0], g[1].filter((n) => nav.includes(n))]).filter((g) => g[1].length); if (rest.length) groups.push(['g_more', rest]);
-  const IC = { new: 'M12 5v14M5 12h14', ofac: 'M4 3h16v18H4zM9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4', golfin: 'M5 21V4M5 4h11l-2 4 2 4H5', mine: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6', status: 'M3 12h4l3-8 4 16 3-8h4', myanns: 'M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4', incoming: 'M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4', tracking: 'M3 12h4l3-8 4 16 3-8h4', update: 'M5 12l4.5 4.5L19 7', census: 'M3 3v18h18M7 15v3M12 9v9M17 5v13', overview: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z', cases: 'M3 17V7a2 2 0 0 1 2-2h8v12M13 9h4l4 4v4h-2M9 17h4M8 8v4M6 10h4', stats: 'M3 3v18h18M7 15v3M12 9v9M17 5v13', saudit: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4', links: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1', anns: 'M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12', perf: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z', deleted: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6', annual: 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4', histarch: 'M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4', ofacadm: 'M4 3h16v18H4zM9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4', golf: 'M5 21V4M5 4h11l-2 4 2 4H5', reports: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6', users: 'M9 11a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 12a2.5 2.5 0 1 0 0-5M17 14c2.5 0 4 1.8 4 4.5', archive: 'M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4', audit: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1', golfnew: 'M12 5v14M5 12h14', golfmine: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6' };
+  const IC = { new: 'M12 5v14M5 12h14', ofac: 'M4 3h16v18H4zM9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4', golfin: 'M5 21V4M5 4h11l-2 4 2 4H5', mine: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6', status: 'M3 12h4l3-8 4 16 3-8h4', myanns: 'M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4', incoming: 'M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4', tracking: 'M3 12h4l3-8 4 16 3-8h4', update: 'M5 12l4.5 4.5L19 7', census: 'M3 3v18h18M7 15v3M12 9v9M17 5v13', overview: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z', cases: 'M3 17V7a2 2 0 0 1 2-2h8v12M13 9h4l4 4v4h-2M9 17h4M8 8v4M6 10h4', stats: 'M3 3v18h18M7 15v3M12 9v9M17 5v13', saudit: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4', links: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1', anns: 'M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12', perf: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z', deleted: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6', annual: 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4', histarch: 'M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4', ofacadm: 'M4 3h16v18H4zM9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4', golf: 'M5 21V4M5 4h11l-2 4 2 4H5', reports: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6', users: 'M9 11a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 12a2.5 2.5 0 1 0 0-5M17 14c2.5 0 4 1.8 4 4.5', archive: 'M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4', audit: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', backup: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6', monthly: 'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4M8 14h3M13 14h3', settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1', golfnew: 'M12 5v14M5 12h14', golfmine: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6' };
   const svg = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n] || IC.mine}"/></svg>`;
   const badge = (n, suf) => (n === 'incoming' ? `<span class="badge-n" id="inb${suf}" hidden>0</span>` : n === 'golfin' ? `<span class="badge-n" id="gib${suf}" hidden>0</span>` : '');
   const link = (n) => `<a href="#${n}" data-nav="${n}">${svg(n)}<span>${esc(t('nav_' + n))}</span>${badge(n, '')}</a>`;
@@ -2466,6 +2646,156 @@ VIEWS.overview = async (main) => {
   };
   S.refresh = load; await load();
 };
+// ===== executive overview + monthly cycle + backup (admin) =====
+const xmName = (ym, long) => { const [y, m] = ym.split('-').map(Number); try { return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString(S.lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-US', { month: long === false ? 'short' : 'long', year: 'numeric', timeZone: 'UTC' }); } catch (_) { return ym; } };
+const xmMon = (ym) => { const [y, m] = ym.split('-').map(Number); try { return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString(S.lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-US', { month: 'long', timeZone: 'UTC' }); } catch (_) { return ym; } };
+const xmAdd = (ym, d) => { const [y, m] = ym.split('-').map(Number); const x = new Date(Date.UTC(y, m - 1 + d, 1)); return x.getUTCFullYear() + '-' + String(x.getUTCMonth() + 1).padStart(2, '0'); };
+const xmNow = () => new Date(Date.now() + 180 * 60000).toISOString().slice(0, 10);
+const nf = (n) => Number(n || 0).toLocaleString('en-US');
+function countUp(el, to, ms) {
+  if (!el) return; const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !to) { el.textContent = nf(to); return; }
+  const t0 = performance.now(); const step = (now) => { const p = Math.min(1, (now - t0) / (ms || 1100)), e = 1 - Math.pow(1 - p, 3); el.textContent = nf(Math.round(to * e)); if (p < 1 && document.body.contains(el)) requestAnimationFrame(step); else el.textContent = nf(to); };
+  requestAnimationFrame(step);
+}
+const xoArrow = (up) => `<svg viewBox="0 0 24 24" class="xo-ar"><path d="${up ? 'M5 15l5-5 4 4 6-7M15 7h5v5' : 'M5 9l5 5 4-4 6 7M15 17h5v-5'}"/></svg>`;
+function xoSpark(daily) {
+  const W = 640, H = 150, pl = 8, pr = 8, pt = 14, pb = 22, vis = daily.filter((d) => !d.future), mx = Math.max(4, ...daily.map((d) => d.n)), n = daily.length;
+  const X = (i) => pl + (i * (W - pl - pr)) / Math.max(1, n - 1), Y = (v) => pt + (H - pt - pb) * (1 - v / mx);
+  const pts = vis.map((d, i) => [X(i), Y(d.n)]); if (!pts.length) return '';
+  const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' '), area = line + ` L${pts[pts.length - 1][0].toFixed(1)} ${H - pb} L${pts[0][0].toFixed(1)} ${H - pb} Z`;
+  let g = ''; [0, 0.5, 1].forEach((f) => { const y = pt + (H - pt - pb) * (1 - f); g += `<line x1="${pl}" x2="${W - pr}" y1="${y}" y2="${y}" class="xg"/><text x="${W - pr}" y="${y - 3}" text-anchor="end" class="xt">${Math.round(mx * f)}</text>`; });
+  const lab = [1, 5, 10, 15, 20, 25, n].filter((v, i, a) => a.indexOf(v) === i && v <= n).map((d) => `<text x="${X(d - 1)}" y="${H - 6}" text-anchor="middle" class="xt">${d}</text>`).join('');
+  const last = pts[pts.length - 1];
+  return `<svg viewBox="0 0 ${W} ${H}" class="xo-svg" role="img" style="direction:ltr"><defs><linearGradient id="xga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".55"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs>${g}<path d="${area}" fill="url(#xga)"/><path d="${line}" class="xl" pathLength="1"/>${lab}<circle cx="${last[0]}" cy="${last[1]}" r="4.5" class="xc"/></svg>`;
+}
+const _ovOld = VIEWS.overview;
+let _xoTimer = null;
+VIEWS.overview = async (main) => {
+  const first = String((S.user && S.user.name) || '').split(' ')[0];
+  main.innerHTML = `<div class="xo" id="xo"><div class="xo-skel"></div></div><details class="xo-more" id="xmore"><summary>${esc(t('xo_details'))}</summary><div id="ov"></div></details>`;
+  let ym = xmNow().slice(0, 7), liveYm = ym;
+  const loadOld = async () => { const [st, cs] = await Promise.all([api('GET', '/api/stats'), api('GET', '/api/cases?limit=8')]); if (!$('#ov')) return; $('#ov').innerHTML = kpisHtml(st.counts) + `<h2>${esc(t('ov_recent'))}</h2>` + casesTable(cs.items); };
+  const draw = async () => {
+    let d; try { d = await api('GET', '/api/exec?ym=' + ym); } catch (e) { if ($('#xo')) $('#xo').innerHTML = `<div class="empty">${esc(errText(e))}</div>`; return; }
+    if (!$('#xo')) return;
+    const c = d.cur, pct = d.delta.pct, up = d.delta.abs >= 0, same = d.delta.abs === 0 || pct === null;
+    const dtxt = d.delta.abs === 0 ? t('xo_same') : pct === null ? t('xo_new') : (up ? '+' : '') + pct + '%';
+    const per = `${d.range[0].slice(8)}–${d.range[1].slice(8)}`;
+    const tile = (cls, ic, key, val, sub) => `<div class="xo-tile ${cls}"><i>${ic}</i><span>${esc(t(key))}</span><b data-n="${val}">0</b>${sub || ''}</div>`;
+    const gd = d.golf.cur - d.golf.prev, gs = d.golf.prev ? `<em class="${gd >= 0 ? 'up' : 'dn'}">${gd >= 0 ? '▲' : '▼'} ${Math.abs(Math.round(gd * 100 / d.golf.prev))}%</em>` : '';
+    const st = Object.entries(d.byStatus || {}).sort((a, b) => b[1] - a[1]), mx = Math.max(1, ...st.map((x) => x[1]));
+    const closed = d.closed, lb = d.last_backup, prevOpen = !d.prev_closed && d.is_current && xmNow() >= d.range[0] && d.prev.total > 0;
+    const ops = [];
+    if (d.is_current && prevOpen) ops.push(`<div class="xo-al warn"><b>${esc(t('xo_remind').replace('{m}', xmMon(d.prev.ym)))}</b><button class="btn sm" data-go="backup">${esc(t('xo_goto_bk'))}</button></div>`);
+    ops.push(`<div class="xo-al"><div><b>${esc(t('xo_month_status'))}: ${closed ? `<span class="chip ok">${esc(t('xo_m_closed'))}</span>` : `<span class="chip">${esc(t('xo_m_open'))}</span>`}</b><small>${closed ? esc(fmtDT(closed.closed_at) + ' · ' + closed.by_name) : esc(d.is_current ? t('xo_cycle_auto') : '')}</small></div></div>`);
+    ops.push(`<div class="xo-al"><div><b>${esc(t('xo_bk_last'))}</b><small>${lb ? esc(fmtDT(lb.created_at) + ' · ' + lb.by_name) : esc(t('xo_bk_none'))}</small></div><button class="btn sm sec" data-go="backup">${esc(t('nav_backup'))}</button></div>`);
+    $('#xo').innerHTML = `<section class="xo-hero"><div class="xo-top"><div><h1 class="xo-hello">${esc(t('xo_hello'))}${esc(first)}</h1><p>${esc(t('xo_sub'))}</p></div><div class="xo-nav"><button id="xmp" aria-label="prev">${S.lang === 'ar' ? '›' : '‹'}</button><b>${esc(xmName(ym))}</b><button id="xmn" aria-label="next" ${ym >= liveYm ? 'disabled' : ''}>${S.lang === 'ar' ? '‹' : '›'}</button></div></div>
+      <div class="xo-main"><div class="xo-big"><span class="xo-lbl">${esc(t('xo_total'))}</span><div class="xo-num" id="xnum" data-n="${c.total}">0</div>
+        <div class="xo-delta ${same ? '' : up ? 'up' : 'dn'}">${same ? '' : xoArrow(up)}<b dir="ltr">${esc(dtxt)}</b><small>${esc(t('xo_vs'))} · ${esc(xmMon(d.prev.ym))} ${esc(per)}: <bdi>${nf(d.prev.total)}</bdi></small></div></div>
+        <div class="xo-spark"><h3>${esc(t('xo_daily'))}</h3>${xoSpark(d.daily)}</div></div>
+      <div class="xo-tiles">${tile('t1', '🚑', 'xo_received', c.received)}${tile('t2', '🛏', 'xo_adm', c.adm)}${tile('t3', '❤', 'xo_icu', c.icu)}${tile('t4', '⛳', 'xo_golf', d.golf.cur, gs)}${tile('t5', '∑', 'xo_ytd', d.ytd.total, `<small>${esc(t('xo_ytd_golf'))}: ${nf(d.ytd.golf)}</small>`)}</div></section>
+      <div class="xo-row"><div class="card xo-card"><h2>${esc(t('xo_status'))}</h2>${st.length ? st.map(([k, v]) => `<div class="hbar"><span>${esc(t('st_' + k))}</span><div class="t"><i style="width:${v * 100 / mx}%"></i></div><b>${v}</b></div>`).join('') : `<div class="empty">${esc(t('none'))}</div>`}</div><div class="card xo-card"><h2>${esc(t('xo_ops'))}</h2>${ops.join('')}</div></div>
+      <p class="xo-note">ⓘ ${esc(t('xo_note'))}</p>`;
+    countUp($('#xnum'), c.total, 1300); $$('.xo-tile b').forEach((b, i) => setTimeout(() => countUp(b, +b.dataset.n, 1000), 120 * i));
+    $('#xmp').onclick = () => { ym = xmAdd(ym, -1); draw(); };
+    const nx = $('#xmn'); if (nx) nx.onclick = () => { if (ym < liveYm) { ym = xmAdd(ym, 1); draw(); } };
+    $$('[data-go]', $('#xo')).forEach((b) => { b.onclick = () => { const a = $('.nav a[data-nav="' + b.dataset.go + '"]'); if (a) a.click(); else location.hash = '#' + b.dataset.go; }; });
+  };
+  S.refresh = draw; await draw(); loadOld().catch(() => {});
+  $('#xmore').addEventListener('toggle', () => { if ($('#xmore').open) loadOld().catch(() => {}); });
+  clearInterval(_xoTimer); _xoTimer = setInterval(() => { if (S.view !== 'overview' || !$('#xo')) { clearInterval(_xoTimer); return; } const nm = xmNow().slice(0, 7); if (nm !== liveYm) { const follow = ym === liveYm; liveYm = nm; if (follow) ym = nm; draw(); } }, 30000);
+};
+
+// ---- backup file builders
+function bkSheets(b, snap) {
+  const k = snap.stats.counts, T = k.total, P = (n, d) => ({ pct: true, v: d ? n / d : 0 });
+  const sum = [[t('m_metric'), t('c_count')], [t('bk_month'), xmName(snap.ym)], [t('bk_created'), fmtDT(snap.created_at)], [t('bk_by'), snap.by.name], ['', ''], [t('k_total'), k.total], [t('k_received'), k.received], [t('k_pending'), k.pending], [t('k_discharged'), k.discharged], [t('k_admitted'), k.admitted], [t('k_icu'), k.icu], [t('k_picu'), k.picu], [t('k_cathlab'), k.cathlab], [t('k_deceased'), k.deceased], [t('xo_golf'), snap.counts.golf], [t('bk_ofac'), snap.counts.ofac]];
+  const cases = [[t('f_case_number'), t('f_created'), t('f_paramedic'), t('f_visa'), t('f_pname'), t('f_complaint'), t('f_source'), t('f_transport'), t('f_status'), t('f_arrival'), t('f_updated'), t('f_closed')]];
+  snap.cases.filter((c) => !c.golf || c.status !== 'golf').forEach((c) => cases.push([c.case_number, fmtDT(c.incident_at || c.created_at), c.paramedic_name || '', c.visa_type ? visaL(c.visa_type) : '', c.patient_name || '', c.chief_complaint || '', c.source || '', c.transport_team || '', c.status ? t('st_' + c.status) : '', c.arrived_at ? fmtDT(c.arrived_at) : '', c.status_updated_at ? fmtDT(c.status_updated_at) : '', c.closed_at ? fmtDT(c.closed_at) : '']));
+  const golf = [[t('f_case_number'), t('bk_golf_at'), t('bk_golf_team'), t('bk_golf_dest'), t('f_status')]];
+  snap.cases.filter((c) => c.golf).forEach((c) => golf.push([c.case_number, c.golf_at ? fmtDT(c.golf_at) : '', c.golf_name || '', c.golf_dest || '', c.status ? t('st_' + c.status) : '']));
+  const ofac = [[t('f_case_number'), t('f_created'), t('f_paramedic')]]; snap.cases.filter((c) => c.ofac).forEach((c) => ofac.push([c.case_number, fmtDT(c.created_at), c.paramedic_name || '']));
+  const st = [[t('c_name'), t('c_count'), t('c_pct')]]; Object.entries(snap.stats.byStatus).forEach(([s, n]) => st.push([t('st_' + s), n, P(n, T)]));
+  const grp = (title, list, nm) => { st.push(['', '', ''], [title, '', '']); list.forEach((g) => st.push([nm(g.name), g.total, P(g.total, T)])); };
+  grp(t('tb_visa'), snap.stats.visas, visaL); grp(t('tb_para'), snap.stats.paramedics, (x) => x);
+  const au = [[t('au_when'), t('au_user'), t('au_action'), t('au_case')]]; snap.audit.forEach((a) => au.push([fmtDT(a.ts), a.user_name || '', t('a_' + a.action) === 'a_' + a.action ? a.action : t('a_' + a.action), a.case_number || '']));
+  return [{ name: t('bk_sh_sum').slice(0, 28), rows: sum, widths: [28, 28] }, { name: t('sh_cases').slice(0, 28), rows: cases, widths: [16, 17, 22, 14, 22, 36, 14, 14, 18, 17, 17, 17] }, { name: t('bk_sh_golf').slice(0, 28), rows: golf, widths: [16, 17, 22, 16, 18] }, { name: t('bk_ofac').slice(0, 28), rows: ofac, widths: [16, 17, 22] }, { name: t('st_sheet').slice(0, 28), rows: st, widths: [34, 12, 12] }, { name: t('bk_sh_audit').slice(0, 28), rows: au, widths: [17, 22, 26, 16] }];
+}
+function bkPrint(b, snap) {
+  const k = snap.stats.counts, logo = typeof LOGO_URI !== 'undefined' ? LOGO_URI : '', rtl = S.lang === 'ar';
+  const row = (a, v) => `<tr><td>${esc(a)}</td><td>${esc(v)}</td></tr>`;
+  const casesRows = snap.cases.filter((c) => !c.ofac && (!c.golf || c.status !== 'golf')).map((c) => `<tr><td>${esc(c.case_number)}</td><td>${esc(fmtDT(c.incident_at || c.created_at))}</td><td>${esc(c.paramedic_name || '')}</td><td>${esc(c.chief_complaint || '')}</td><td>${esc(c.status ? t('st_' + c.status) : '')}</td></tr>`).join('');
+  const html = `<!doctype html><html lang="${S.lang}" dir="${rtl ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><title>${esc(t('bk_pdf_title'))} ${esc(snap.ym)}</title><style>body{font-family:Tahoma,Arial,sans-serif;color:#10243b;margin:24px}h1{color:#0b5cab;font-size:22px;margin:6px 0}h2{font-size:15px;color:#0b5cab;border-bottom:2px solid #0b5cab;padding-bottom:4px;margin-top:22px}table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid #c9d6e3;padding:5px 8px;text-align:start}th{background:#0b5cab;color:#fff}.hd{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:3px solid #0b5cab;padding-bottom:10px}.hd img{height:54px}.m{color:#55627a;font-size:12px}.sig{margin-top:34px;font-size:13px}@media print{h2{break-after:avoid}tr{break-inside:avoid}}</style></head><body><div class="hd"><div><h1>${esc(t('bk_pdf_title'))} — ${esc(xmName(snap.ym))}</h1><div class="m">${esc(t('bk_created'))}: ${esc(fmtDT(snap.created_at))} · ${esc(t('bk_by'))}: ${esc(snap.by.name)}</div></div>${logo ? `<img src="${logo}" alt="">` : ''}</div>
+  <h2>${esc(t('bk_sh_sum'))}</h2><table>${row(t('k_total'), k.total)}${row(t('k_received'), k.received)}${row(t('k_pending'), k.pending)}${row(t('k_discharged'), k.discharged)}${row(t('k_admitted'), k.admitted)}${row(t('k_icu'), k.icu)}${row(t('k_picu'), k.picu)}${row(t('k_cathlab'), k.cathlab)}${row(t('k_deceased'), k.deceased)}${row(t('xo_golf'), snap.counts.golf)}${row(t('bk_ofac'), snap.counts.ofac)}</table>
+  <h2>${esc(t('tb_visa'))}</h2><table>${snap.stats.visas.map((g) => row(visaL(g.name), g.total)).join('')}</table>
+  <h2>${esc(t('tb_para'))}</h2><table>${snap.stats.paramedics.map((g) => row(g.name, g.total)).join('')}</table>
+  <h2>${esc(t('sh_cases'))} (${snap.cases.filter((c) => !c.ofac && (!c.golf || c.status !== 'golf')).length})</h2><table><thead><tr><th>${esc(t('f_case_number'))}</th><th>${esc(t('f_created'))}</th><th>${esc(t('f_paramedic'))}</th><th>${esc(t('f_complaint'))}</th><th>${esc(t('f_status'))}</th></tr></thead><tbody>${casesRows}</tbody></table>
+  <div class="sig">${esc(t('bk_sig_name'))}<br>${esc(t('bk_sig_dept'))}<br>${esc(t('bk_sig_hosp'))}</div></body></html>`;
+  const fr = document.createElement('iframe'); fr.style.cssText = 'position:fixed;inset-inline-end:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(fr);
+  fr.contentDocument.open(); fr.contentDocument.write(html); fr.contentDocument.close();
+  setTimeout(() => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (_) {} setTimeout(() => fr.remove(), 60000); }, 400);
+}
+async function bkDownload(kind, id, btn) {
+  if (btn) btn.disabled = true;
+  try {
+    const r = await api('GET', '/api/backup/' + id), snap = r.snapshot, b = r.backup;
+    if (kind === 'pdf') { bkPrint(b, snap); return; }
+    const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; if (!dl) return toast(t('x_unavail'), 'err');
+    if (kind === 'xlsx') await dl.save({ filename: `EMS-backup-${snap.ym}.xlsx`, data: buildXlsx(bkSheets(b, snap)) });
+    else await dl.save({ filename: `EMS-backup-${snap.ym}.json`, data: new Blob([JSON.stringify(snap)], { type: 'application/json' }) });
+    toast(t('x_saved'), 'ok');
+  } catch (e) { if (e && e.code === 'declined') toast(t('x_declined')); else toast(e && e.status ? errText(e) : t('x_unavail'), 'err'); } finally { if (btn) btn.disabled = false; }
+}
+VIEWS.backup = async (main) => {
+  main.innerHTML = `<h1>${esc(t('nav_backup'))}</h1><div id="bk"></div>`;
+  let sel = null, selClose = null;
+  const load = async () => {
+    let M; try { M = await api('GET', '/api/monthly'); } catch (e) { $('#bk').innerHTML = `<div class="empty">${esc(errText(e))}</div>`; return; }
+    if (!$('#bk')) return;
+    const opts = M.months.map((m) => m.ym); if (!sel || !opts.includes(sel)) sel = M.cur; if (!selClose || !opts.includes(selClose)) selClose = (M.months.find((m) => !m.closed && m.ym < M.cur) || M.months.find((m) => !m.closed) || M.months[0]).ym;
+    const mo = (v) => opts.map((m) => `<option value="${m}" ${m === v ? 'selected' : ''}>${esc(xmName(m))}</option>`).join('');
+    const bkOf = (ym) => M.backups.filter((b) => b.ym === ym && b.verified)[0];
+    const cm = M.months.find((m) => m.ym === selClose), cb = bkOf(selClose);
+    const years = {}; M.backups.forEach((b) => { (years[b.ym.slice(0, 4)] = years[b.ym.slice(0, 4)] || []).push(b); });
+    const arch = Object.keys(years).sort().reverse().map((y) => `<details class="bk-year" open><summary>${esc(y)} <small>(${years[y].length})</small></summary><div class="tw"><table><thead><tr><th>${esc(t('bk_month'))}</th><th>${esc(t('bk_created'))}</th><th>${esc(t('bk_by'))}</th><th>${esc(t('bk_contents'))}</th><th>${esc(t('bk_status'))}</th><th></th></tr></thead><tbody>${years[y].sort((a, b) => (a.created_at < b.created_at ? 1 : -1)).map((b) => `<tr><td><b>${esc(xmName(b.ym))}</b></td><td>${esc(fmtDT(b.created_at))}</td><td>${esc(b.by_name)}</td><td>${nf(b.counts.cases)} ${esc(t('bk_cases'))} · ${nf(b.counts.golf)} ${esc(t('xo_golf'))} · ${nf(b.counts.audit)} ${esc(t('bk_audit'))} · ${Math.round(b.size / 1024)} KB</td><td>${b.verified ? `<span class="chip ok">${esc(t('bk_verified'))}</span>` : ''}${(M.months.find((m) => m.ym === b.ym) || {}).closed ? ` <span class="chip">${esc(t('xo_m_closed'))}</span>` : ''}</td><td class="bk-dl"><button class="btn sm" data-dl="xlsx" data-id="${b.id}">Excel</button><button class="btn sm sec" data-dl="pdf" data-id="${b.id}">PDF</button><button class="btn sm sec" data-dl="json" data-id="${b.id}">JSON</button></td></tr>`).join('')}</tbody></table></div></details>`).join('') || `<div class="empty">${esc(t('bk_none'))}</div>`;
+    $('#bk').innerHTML = `${M.meta_ok ? '' : `<div class="note" style="border-color:var(--bad)">${esc(t('bk_meta_err'))}</div>`}
+    <div class="bk-grid"><div class="card bk-card"><h2>① ${esc(t('bk_create_t'))}</h2><p class="muted">${esc(t('bk_create_d'))}</p><label>${esc(t('bk_month'))}</label><select id="bsel">${mo(sel)}</select><div class="row" style="margin-top:12px"><button class="btn big" id="bgo">🗄 ${esc(t('bk_create'))}</button></div><div id="bst" class="bk-st"></div></div>
+    <div class="card bk-card"><h2>② ${esc(t('bk_close_t'))}</h2><p class="muted">${esc(t('bk_close_d'))}</p><label>${esc(t('bk_month'))}</label><select id="csel">${mo(selClose)}</select>
+      <div class="bk-chk"><div class="${cb ? 'ok' : 'no'}">${cb ? '✔' : '✖'} ${esc(cb ? t('bk_chk_ok') + ': ' + fmtDT(cb.created_at) : t('bk_chk_no'))}</div><div class="${cm && cm.closed ? 'no' : 'ok'}">${cm && cm.closed ? '✖ ' + esc(t('bk_already') + ': ' + fmtDT(cm.closed.closed_at)) : '✔ ' + esc(t('xo_m_open'))}</div></div>
+      <div class="row" style="margin-top:12px"><button class="btn danger" id="cgo" ${cm && cm.closed ? 'disabled' : ''}>🔒 ${esc(t('bk_close'))}</button></div><div id="cst" class="bk-st"></div><p class="muted" style="font-size:13px">${esc(t('bk_close_note'))}</p></div>
+    <div class="card bk-card"><h2>③ ${esc(t('bk_full_t'))}</h2><p class="muted">${esc(t('bk_full_d'))}</p><div class="row"><button class="btn sec" id="fgo">⬇ ${esc(t('bk_full'))}</button></div></div></div>
+    <h2 style="margin-top:18px">${esc(t('bk_arch_t'))}</h2>${arch}`;
+    $('#bsel').onchange = (e) => { sel = e.target.value; }; $('#csel').onchange = (e) => { selClose = e.target.value; load(); };
+    $('#bgo').onclick = async (e) => { const bt = e.target; bt.disabled = true; $('#bst').textContent = t('bk_working'); try { const r = await api('POST', '/api/backup', { ym: sel }); toast(t('bk_done'), 'ok'); await load(); } catch (er) { $('#bst').innerHTML = `<span class="bad">✖ ${esc(errText(er))}</span>`; toast(errText(er), 'err'); bt.disabled = false; } };
+    $('#cgo').onclick = async (e) => { const bt = e.target; if (!(await askConfirm(t('bk_close_q').replace('{m}', xmName(selClose))))) return; bt.disabled = true; try { await api('POST', '/api/month/close', { ym: selClose }); toast(t('bk_closed'), 'ok'); await load(); } catch (er) { $('#cst').innerHTML = `<span class="bad">✖ ${esc(errText(er))}</span>`; toast(errText(er), 'err'); bt.disabled = false; } };
+    $('#fgo').onclick = async (e) => { e.target.disabled = true; try { const d = await api('GET', '/api/fullexport'); const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; if (!dl) toast(t('x_unavail'), 'err'); else { await dl.save({ filename: `EMS-FULL-${xmNow()}.json`, data: new Blob([JSON.stringify(d)], { type: 'application/json' }) }); toast(t('x_saved'), 'ok'); } } catch (er) { if (er && er.code === 'declined') toast(t('x_declined')); else toast(er && er.status ? errText(er) : t('x_unavail'), 'err'); } finally { e.target.disabled = false; } };
+    $$('[data-dl]', $('#bk')).forEach((b) => { b.onclick = () => bkDownload(b.dataset.dl, b.dataset.id, b); });
+  };
+  S.refresh = load; await load();
+};
+VIEWS.monthly = async (main) => {
+  main.innerHTML = `<h1>${esc(t('nav_monthly'))}</h1><div class="card" style="margin-bottom:14px"><label>${esc(t('mo_search'))}</label><div class="row"><input type="text" id="mq" placeholder="${esc(t('mo_search_ph'))}" style="flex:1;min-width:180px"><button class="btn" id="mgo">${esc(t('search'))}</button></div><div id="mres"></div></div><div id="mo"></div><div id="md"></div>`;
+  let M; try { M = await api('GET', '/api/monthly'); } catch (e) { $('#mo').innerHTML = `<div class="empty">${esc(errText(e))}</div>`; return; }
+  const draw = () => { $('#mo').innerHTML = `<div class="mo-grid">${M.months.map((m) => `<button class="mo-card ${m.ym === M.cur ? 'cur' : ''}" data-ym="${m.ym}"><span class="mo-n">${esc(xmName(m.ym))}</span><b>${nf(m.total)}</b><small>${esc(t('k_total'))}</small><small>${esc(t('xo_golf'))}: ${nf(m.golf)}</small>${m.ym === M.cur ? `<em class="chip">${esc(t('xo_cur_month'))}</em>` : m.closed ? `<em class="chip ok">${esc(t('xo_m_closed'))}</em>` : `<em class="chip">${esc(t('xo_m_open'))}</em>`}</button>`).join('')}</div>`; $$('.mo-card', $('#mo')).forEach((b) => { b.onclick = () => openMonth(b.dataset.ym); }); };
+  const openMonth = async (ym) => {
+    $('#md').innerHTML = `<div class="empty">…</div>`;
+    try {
+      const [d, cs, hist] = await Promise.all([api('GET', '/api/exec?ym=' + ym), api('GET', `/api/cases?from=${ym}-01&to=${ym}-${String(new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5), 0)).getUTCDate()).padStart(2, '0')}&limit=200`), Promise.resolve(null)]);
+      const c = d.cur;
+      $('#md').innerHTML = `<h2 style="margin-top:18px">${esc(xmName(ym))} ${d.closed ? `<span class="chip ok">${esc(t('xo_m_closed'))}</span>` : ''}</h2><div class="kpis"><div class="kpi"><b>${nf(c.total)}</b><span>${esc(t('k_total'))}</span></div><div class="kpi c-teal"><b>${nf(c.received)}</b><span>${esc(t('xo_received'))}</span></div><div class="kpi c-gray"><b>${nf(c.adm)}</b><span>${esc(t('xo_adm'))}</span></div><div class="kpi c-bad"><b>${nf(c.icu)}</b><span>${esc(t('xo_icu'))}</span></div><div class="kpi c-warn"><b>${nf(d.golf.cur)}</b><span>${esc(t('xo_golf'))}</span></div></div>${d.closed ? `<p class="muted">${esc(t('xo_m_closed'))}: ${esc(fmtDT(d.closed.closed_at))} · ${esc(d.closed.by_name)}</p>` : ''}<div class="card chart"><div class="xo-spark light">${xoSpark(d.daily)}</div></div><h2>${esc(t('f_case_number'))} (${cs.total}${cs.total > 200 ? ' — 200' : ''})</h2>${casesTable(cs.items)}`;
+      $('#md').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (e) { $('#md').innerHTML = `<div class="empty">${esc(errText(e))}</div>`; }
+  };
+  const find = async () => {
+    const q = $('#mq').value.trim(); if (!q) { $('#mres').innerHTML = ''; return; }
+    $('#mres').innerHTML = '<div class="empty">…</div>';
+    try { const [a, b] = await Promise.all([api('GET', '/api/cases?limit=50&q=' + encodeURIComponent(q)), api('GET', '/api/cases?limit=50&archived=1&q=' + encodeURIComponent(q))]); const seen = new Set(), items = [...a.items, ...b.items].filter((x) => (seen.has(x.id) ? false : seen.add(x.id))); $('#mres').innerHTML = `<div style="margin-top:12px">${casesTable(items)}</div>`; } catch (e) { $('#mres').innerHTML = `<div class="empty">${esc(errText(e))}</div>`; }
+  };
+  $('#mgo').onclick = find; $('#mq').onkeydown = (e) => { if (e.key === 'Enter') find(); };
+  draw();
+};
+
 function kpisHtml(k) {
   const K = (key, val, cls, hint) => `<div class="kpi ${cls}" ${hint ? `title="${esc(hint)}"` : ''}><b>${val}</b><span>${esc(t(key))}</span></div>`;
   return `<div class="kpis">${K('k_total', k.total, '')}${K('k_today', k.today, '')}${K('k_month', k.month, '')}${K('k_received', k.received, 'c-teal', t('k_received_hint'))}${K('k_pending', k.pending, 'c-warn', t('k_pending_hint'))}${K('k_in_er', k.in_er, 'c-teal')}${K('k_discharged', k.discharged, 'c-ok')}${K('k_admitted', k.admitted, 'c-gray')}${K('k_icu', k.icu, 'c-bad')}${K('k_picu', k.picu, 'c-bad')}${K('k_cathlab', k.cathlab, 'c-bad')}${K('k_deceased', k.deceased, 'c-gray')}</div>`;

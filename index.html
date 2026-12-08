@@ -891,6 +891,8 @@ Object.assign(I18N.ar,{nav_anns:'الإعلانات والتنبيهات الع�
 Object.assign(I18N.en,{nav_anns:'Announcements & Alerts',nav_myanns:'Announcements',err_ann_title_required:'Enter a title',err_ann_body_required:'Enter the message',err_ann_no_audience:'Choose who the announcement is for',err_ann_bad_dates:'Invalid dates (end must be after start)',err_ann_end_required:'Set an end date for a timed announcement',err_ann_bad_file:'Unsupported file (image or PDF only)',err_ann_too_big:'Attachments are too large; use a smaller image or file',err_ann_nobody_to_resend:'Nobody needs a resend',a_ann_publish:'Announcement published',a_ann_edit:'Announcement edited',a_ann_stop:'Announcement stopped',a_ann_resume:'Announcement resumed',a_ann_delete:'Announcement deleted',a_ann_restore:'Announcement restored',a_ann_resend:'Announcement resent'});
 Object.assign(I18N.ar,{nav_vis:'التحكم في ظهور الصفحات',vs_hid:'مخفية',vs_vis:'ظاهرة',vs_sec_admin:'صفحات الإدارة',vs_sec_er:'صفحات الاستقبال / الطوارئ',vs_sec_paramedic:'صفحات المسعفين',vs_sec_golf:'صفحات فرق القولف',vs_showall:'إظهار الكل',vs_saved:'تم الحفظ',vs_last:'لا يمكن إخفاء آخر صفحة ظاهرة لهذه الفئة',vs_adv:'التحكم المتقدم',vs_note:'الصفحة المخفية تبقى تعمل بكامل وظائفها وبياناتها وتقاريرها، وتختفي فقط من واجهة الفئة المحددة ولا يمكنها فتحها حتى بالرابط. صلاحيتك أنت لا تتأثر.'});
 Object.assign(I18N.en,{nav_vis:'Page Visibility Control',vs_hid:'Hidden',vs_vis:'Visible',vs_sec_admin:'Admin pages',vs_sec_er:'Reception / ER pages',vs_sec_paramedic:'Paramedic pages',vs_sec_golf:'Golf team pages',vs_showall:'Show all',vs_saved:'Saved',vs_last:'Cannot hide the last visible page for this group',vs_adv:'Advanced control',vs_note:'A hidden page keeps working with all its functions, data and reports; it only disappears from the selected group and cannot be opened even by direct link. Your own access is not affected.'});
+Object.assign(I18N.ar,{ocr_reading:'جارٍ قراءة الصورة تلقائياً… (قد تستغرق نصف دقيقة)',ocr_ok:'⚠ تمت القراءة تلقائياً — تأكد بنفسك من مطابقة الاسم والرقم ونوع الوثيقة للوثيقة الأصلية قبل الإرسال',ocr_none:'لم أستطع قراءة بيانات واضحة — صوّر الوثيقة بإضاءة أوضح أو اكتب البيانات يدوياً',ocr_fail:'تعذّرت القراءة التلقائية (تحتاج اتصالاً بالإنترنت) — اكتب البيانات يدوياً'});
+Object.assign(I18N.en,{ocr_reading:'Reading the image automatically… (may take up to 30s)',ocr_ok:'⚠ Read automatically — verify the name, number and document type against the original before sending',ocr_none:'Could not read clear data — retake the photo in better light or type it manually',ocr_fail:'Auto-read failed (internet required) — please type the data manually'});
 Object.assign(I18N.ar,{nav_home:'الرئيسية',gh_save:'حفظ',gh_saved:'تم حفظ المستهدف الشهري',gh_bad:'اكتب رقماً صحيحاً من 1 إلى 100000',gh_upd:'آخر تحديث',gh_wait:'بانتظار تحديث الإدارة',gh_edit:'المستهدف الشهري',a_goal_update:'تعديل المستهدف الشهري'});
 Object.assign(I18N.en,{nav_home:'Home',gh_save:'Save',gh_saved:'Monthly target saved',gh_bad:'Enter a valid number from 1 to 100000',gh_upd:'Last updated',gh_wait:'Waiting for admin update',gh_edit:'Monthly target',a_goal_update:'Monthly target updated'});
 
@@ -2829,7 +2831,7 @@ VIEWS.new = async (main) => {
   vsel.onchange = pidHint; pidHint(); wireSecond($('#nf')); wireTeams($('#nf')); LK.mount($('#nf'));
   { const inc = $('#inc'), nowL = () => lti(new Date().toISOString()), chk = () => { const day = (v) => String(v).slice(0, 10); $('#inch').textContent = t('f_incident_hint') + (inc.value && day(inc.value) !== day(nowL()) ? ' — ' + t('f_incident_other') + ' ' + day(inc.value) : ''); }; inc.value = nowL(); inc.max = nowL(); inc.onchange = chk; }
   if (GF) { const so = $('select[name=source]'), tt = $('select[name=transport_team]'), hv = $('input[name=handover_at]'), tk = $('input[name=takeover_at]'); if (tt && GF.golf_dest === 'clinic') tt.value = 'clinic'; if (hv && GF.golf_handed_at) hv.value = lti(GF.golf_handed_at); if (tk && GF.golf_recv_at) tk.value = lti(GF.golf_recv_at); if (so) { so.value = 'carts'; so.dispatchEvent(new Event('change')); } const ic = $('#inc'); if (ic && GF.golf_at) ic.value = lti(GF.golf_at); }
-  const file = $('#nfile');
+  const file = $('#nfile'); ocrWire($('#nf'), file);
   file.onchange = () => { $('#prev').innerHTML = [...file.files].map((f) => `<div class="th">${f.type.startsWith('image/') && !/heic/i.test(f.type) ? `<img alt="" src="${URL.createObjectURL(f)}">` : `<div class="file">${esc(f.name.slice(0, 18))}</div>`}</div>`).join(''); };
   $('#nf').onsubmit = async (e) => {
     e.preventDefault(); const err = $('#ne'); err.textContent = '';
@@ -5014,6 +5016,97 @@ const ANN = (() => {
 window.ANN = ANN;
 VIEWS.anns = ANN.adminView;
 VIEWS.myanns = ANN.myView;
+// ===== visa / passport photo -> auto-fill name, passport no., visa type (in-browser OCR) =====
+(function () {
+  const TV = 'https://cdn.jsdelivr.net/npm/tesseract.js@7/dist/tesseract.min.js';
+  const DATA = (l) => 'https://cdn.jsdelivr.net/npm/@tesseract.js-data/' + l + '/4.0.0_best_int';
+  const load = () => window.Tesseract ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = TV; s.onload = ok; s.onerror = () => no(new Error('load')); document.head.appendChild(s); });
+  const prep = (file, enh) => new Promise((ok, no) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 1800 / Math.max(im.width, im.height)), w = Math.round(im.width * k), h = Math.round(im.height * k);
+      const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(im, 0, 0, w, h);
+      if (!enh) { x.putImageData(x.getImageData(0, 0, w, h), 0, 0); URL.revokeObjectURL(url); return c.toBlob((b) => ok(b || file), 'image/jpeg', 0.92); }
+      const d = x.getImageData(0, 0, w, h), a = d.data; let lo = 255, hi = 0; const g = new Uint8Array(w * h);
+      for (let i = 0, j = 0; i < a.length; i += 4, j++) { const v = (a[i] * 0.3 + a[i + 1] * 0.59 + a[i + 2] * 0.11) | 0; g[j] = v; if (v < lo) lo = v; if (v > hi) hi = v; }
+      const sc = 255 / Math.max(1, hi - lo);
+      for (let i = 0, j = 0; i < a.length; i += 4, j++) { const v = Math.max(0, Math.min(255, ((g[j] - lo) * sc) | 0)); a[i] = a[i + 1] = a[i + 2] = v; }
+      x.putImageData(d, 0, 0); URL.revokeObjectURL(url); c.toBlob((b) => ok(b || file), 'image/png');
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); no(new Error('img')); };
+    im.src = url;
+  });
+  const fixDigits = (s) => s.replace(/[OQD]/g, '0').replace(/[IL]/g, '1').replace(/S/g, '5').replace(/B/g, '8');
+  const nd = (s) => String(s || '').replace(/[٠-٩]/g, (c) => c.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, (c) => c.charCodeAt(0) - 0x6F0);
+  const lunOk = (id) => { if (!/^[12]\d{9}$/.test(id)) return false; let s = 0; for (let i = 0; i < 10; i++) { let d = +id[i]; if (i % 2 === 0) { d *= 2; if (d > 9) d -= 9; } s += d; } return s % 10 === 0; };
+  const mrzOk = (f, c) => { const w = [7, 3, 1]; let s = 0; for (let i = 0; i < f.length; i++) { const ch = f[i], v = ch === '<' ? 0 : /\d/.test(ch) ? +ch : ch.charCodeAt(0) - 55; s += v * w[i % 3]; } return String(s % 10) === c; };
+  const STOPE = /KINGDOM|SAUDI|ARABIA|MINISTRY|INTERIOR|RESIDENT|IDENTITY|NATIONAL|PASSPORT|VISA|UMRAH|EMBASSY|DIGITAL|FULL NAME|NATIONALITY|BIRTH|DURATION|HASHEMITE|JORDAN|OPERATOR|AGENT|BORDER|PLACE|ISSUE|VALID|DAYS|TYPE|EXPIRY|DATE|SEX|AUTHORITY|SIGNATURE|HOLDER|COUNTRY|SURNAME|GIVEN|NAMES|TRAVEL|TRAVEL|ISSUING/;
+  function parse(eng, ara) {
+    const out = { passport: '', visa: '', name: '', nameEn: '', idnum: '' };
+    const E0 = nd(eng), A0 = nd(ara), e = E0;
+    // national / resident ID: 10 digits starting 1 or 2, accepted only with the Saudi checksum
+    const seen = (E0 + '\n' + A0).replace(/(\d)[\s-](?=\d)/g, '$1').match(/(?<!\d)[12]\d{9}(?!\d)/g) || [];
+    for (const c of seen) if (lunOk(c)) { out.idnum = c; break; }
+    // passport: MRZ line 2 (validated) or printed passport no. near the label
+    const mz = E0.toUpperCase().split('\n').map((l) => l.replace(/\s/g, '')).filter((l) => l.length >= 28 && /</.test(l));
+    for (const l of mz) { const m = l.match(/([A-Z0-9<]{9})(\d)[A-Z<]{3}/); if (m && mrzOk(m[1], m[2])) { out.passport = m[1].replace(/</g, ''); break; } }
+    if (!out.passport && !out.idnum) {
+      const toks = E0.toUpperCase().split(/[\s|:;,]+/).map((x) => x.replace(/[^A-Z0-9]/g, '')).filter(Boolean);
+      for (const tk of toks) { const m = tk.match(/^([A-Z]{1,2})([0-9OQDILSB]{7,8})$/); if (!m) continue; const n = fixDigits(m[2]); if (/^\d{7,8}$/.test(n)) { out.passport = m[1] + n; break; } }
+    }
+    if (/umra/i.test(e)) out.visa = 'Umrah'; else if (/touris/i.test(e)) out.visa = 'Tourist'; else if (/\bvisit/i.test(e)) out.visa = 'Visit';
+    if (out.idnum) out.visa = out.idnum[0] === '1' ? 'Saudi' : 'Resident';
+    // English name: an all-caps line of 2+ words
+    for (const l of E0.split('\n')) { const s = l.replace(/[^A-Za-z,'.\- ]/g, ' ').replace(/\s+/g, ' ').trim(); if (s.length < 8 || s !== s.toUpperCase()) continue; const w = s.replace(/,/g, '').split(' ').filter((x) => x.length > 1); if (w.length >= 2 && w.length <= 7 && !STOPE.test(s) && w.filter((x) => x.length >= 3).length >= 2 && !w.some((x) => x.length === 2)) { out.nameEn = s.replace(/\s*,\s*/g, ', '); break; } }
+    const lines = String(A0 || '').split(/\n/).map((l) => l.trim());
+    const ar = (l) => l.replace(/[ً-ٰٟ]/g, '').replace(/[^ء-ي\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    const LAB = ['الاسم', 'الإسم', 'اسم', 'سم', 'لاسم', 'الأسم', 'انسم'], STOP = /السفارة|السعودية|الرقمية|تأشيرة|التأشيرة|عمرة|مؤسسة|الوكيل|الخارجي|مكتب|الحدود|الجنسية|الميلاد|الإقامة|رقم|صالحة|مصدر|مضدر|اعتبارا|لغاية|المملكة|العربية|وزارة|الداخلية|الهوية|الوطنية|مقيم|هوية|المهنة|الديانة|الاصدار|الإصدار|مكان|الخدمات|الالكترونية|نسخة|الرقم|صاحب|العمل|الاسلام|الإسلام|تاريخ|الانتهاء/;
+    const clean = (l) => { let w = ar(l).split(' ').filter((x) => x.length > 1); if (w.length && LAB.includes(w[0])) w = w.slice(1); return w.join(' '); };
+    const good = (n) => n && n.split(' ').length >= 2 && n.split(' ').length <= 7 && !STOP.test(n) && n.split(' ').filter((x) => x.length >= 3).length >= 2;
+    for (const l of lines) { const i = l.indexOf('الاسم'); if (i >= 0) { const n = clean(l.slice(i)); if (good(n)) { out.name = n; break; } } }
+    if (!out.name) { const k0 = lines.findIndex((l) => /السفارة|Embassy/i.test(l)); for (let k = k0 + 1; k0 >= 0 && k < lines.length && k < k0 + 6; k++) { const n = clean(lines[k]); if (good(n) && n.split(' ').length >= 3) { out.name = n; break; } } }
+    return out;
+  }
+  const rot = (blob, deg) => new Promise((ok) => { const url = URL.createObjectURL(blob), im = new Image(); im.onload = () => { const r = deg * Math.PI / 180, w = im.width, h = im.height, W = Math.ceil(Math.abs(w * Math.cos(r)) + Math.abs(h * Math.sin(r))), H = Math.ceil(Math.abs(w * Math.sin(r)) + Math.abs(h * Math.cos(r))); const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.translate(W / 2, H / 2); x.rotate(r); x.drawImage(im, -w / 2, -h / 2); URL.revokeObjectURL(url); c.toBlob((b) => ok(b || blob), 'image/png'); }; im.onerror = () => ok(blob); im.src = url; });
+  const textOf = async (lang, blob, T, psm) => {
+    const w = await T.createWorker(lang, 1, { langPath: DATA(lang), gzip: true });
+    try { if (psm) await w.setParameters({ tessedit_pageseg_mode: String(psm) }); const r = await w.recognize(blob); return r.data.text || ''; } finally { try { await w.terminate(); } catch (_) {} }
+  };
+  const useful = (p) => !!(p.idnum || p.passport || p.name);
+  window.OCRV = { parse, run: async (file, say) => {
+    await load(); const T = window.Tesseract, blob = await prep(file, true), plain = await prep(file, false);
+    say(1); const eng = await textOf('eng', blob, T);
+    say(2); const ara = await textOf('ara', plain, T);
+    let r = parse(eng, ara); window.OCRV.last = { eng, ara };
+    if (!r.idnum && !r.passport) {
+      for (const deg of [-14, 14, -28, 28]) {
+        say(3); const t2 = await textOf('eng', await rot(blob, deg), T, 11); const r2 = parse(t2, '');
+        if (r2.idnum || r2.passport) { r.idnum = r2.idnum; r.passport = r2.passport; r.visa = r.visa || r2.visa; window.OCRV.last.rot = t2; break; }
+      }
+    }
+    r.nameEn = ''; if (!(r.idnum || r.passport || r.visa)) r.name = '';
+    return r;
+  } };
+  window.ocrWire = (form, input) => {
+    const box = document.createElement('div'); box.className = 'hint'; box.id = 'ocrs'; box.style.fontWeight = '600'; const prev = $('#prev', form); if (prev) prev.parentNode.insertBefore(box, prev);
+    let busy = false, done = false;
+    input.addEventListener('change', async () => {
+      const f = input.files && input.files[0]; if (!f || busy || done || !/^image\//.test(f.type) || /heic/i.test(f.type)) return;
+      busy = true; box.style.color = ''; box.textContent = t('ocr_reading');
+      try {
+        const r = await window.OCRV.run(f, (n) => { box.textContent = t('ocr_reading') + ' (' + n + ')'; });
+        const nm = $('[name=patient_name]', form), pid = $('[name=patient_id]', form), vs = $('select[name=visa_type]', form); let n = 0;
+        const full = [r.name, r.nameEn].filter(Boolean).join(' / ');
+        if (full && nm && !nm.value.trim()) { nm.value = full.slice(0, 100); n++; }
+        const num = r.idnum || r.passport; if (num && pid && !pid.value.trim()) { pid.value = num; n++; }
+        if (r.visa && vs && !vs.value) { vs.value = r.visa; vs.dispatchEvent(new Event('change')); n++; }
+        if (n) { done = true; box.style.color = '#1a7f45'; box.textContent = t('ocr_ok'); } else { box.style.color = '#b45309'; box.textContent = t('ocr_none'); }
+      } catch (_) { box.style.color = '#b45309'; box.textContent = t('ocr_fail'); }
+      busy = false;
+    });
+  };
+})();
+
 // ===== Super Admin: page visibility control =====
 S.vis = {}; S.sup = false;
 const VIS_ROLES = ['admin', 'er', 'paramedic', 'golf'];

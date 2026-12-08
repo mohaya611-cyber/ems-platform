@@ -684,6 +684,19 @@ html[data-mode] .rp-lg b,html[data-mode] .rp-dc b{color:#0b2d63 !important}
 .gh.adm .gh-x{flex:1 1 0}
 .gh.adm .gh-r{flex-wrap:wrap}.gh.adm .gh-ed{margin-top:6px}
 
+/* tablets / wide screens: indicator uses the full width */
+@media (min-width:700px){
+.gh,.gh.adm{max-width:none;margin:0 0 18px;padding-bottom:70px}
+.gh-bd{display:grid;grid-template-columns:1.1fr 1fr;grid-template-areas:"t t" "g r" "g r" "u u";gap:0 24px;align-items:center;padding:0 28px}
+.gh-t{grid-area:t}.gh-g{grid-area:g;width:100%;max-width:520px;justify-self:center}
+.gh-bd>.gh-r{grid-column:2;margin:0 0 16px}.gh-bd>.gh-upd{grid-area:u}
+.gh-r{padding:18px 22px}.gh-x b{font-size:22px}.gh-x small{font-size:14px}.gh-r strong{font-size:48px;min-width:120px}.gh-i{width:40px;height:40px}
+.gh-t b{font-size:28px}.gh-t small{font-size:15px}
+.gh-p{font-size:min(84px,9vw)}.gh-c b{font-size:20px}.gh-c small{font-size:14px}
+.gh-hero img{max-height:260px;width:100%;object-fit:cover}
+}
+@media (min-width:700px){.gh-x b{font-size:20px;white-space:nowrap}.gh-r strong{font-size:44px;min-width:100px}}
+
 
 .vs{max-width:640px;margin:0 auto;background:#1c1c1e;color:#f2f2f7;border:1px solid #2c2c2e;border-radius:22px;padding:6px 18px 12px}
 .vs *{letter-spacing:0}
@@ -893,8 +906,8 @@ Object.assign(I18N.ar,{nav_vis:'التحكم في ظهور الصفحات',vs_hi
 Object.assign(I18N.en,{nav_vis:'Page Visibility Control',vs_hid:'Hidden',vs_vis:'Visible',vs_sec_admin:'Admin pages',vs_sec_er:'Reception / ER pages',vs_sec_paramedic:'Paramedic pages',vs_sec_golf:'Golf team pages',vs_showall:'Show all',vs_saved:'Saved',vs_last:'Cannot hide the last visible page for this group',vs_adv:'Advanced control',vs_note:'A hidden page keeps working with all its functions, data and reports; it only disappears from the selected group and cannot be opened even by direct link. Your own access is not affected.'});
 Object.assign(I18N.ar,{ocr_reading:'جارٍ قراءة الصورة تلقائياً… (قد تستغرق نصف دقيقة)',ocr_ok:'⚠ تمت القراءة تلقائياً — تأكد بنفسك من مطابقة الاسم والرقم ونوع الوثيقة للوثيقة الأصلية قبل الإرسال',ocr_none:'لم أستطع قراءة بيانات واضحة — صوّر الوثيقة بإضاءة أوضح أو اكتب البيانات يدوياً',ocr_fail:'تعذّرت القراءة التلقائية (تحتاج اتصالاً بالإنترنت) — اكتب البيانات يدوياً'});
 Object.assign(I18N.en,{ocr_reading:'Reading the image automatically… (may take up to 30s)',ocr_ok:'⚠ Read automatically — verify the name, number and document type against the original before sending',ocr_none:'Could not read clear data — retake the photo in better light or type it manually',ocr_fail:'Auto-read failed (internet required) — please type the data manually'});
-Object.assign(I18N.ar,{nav_home:'الرئيسية',gh_save:'حفظ',gh_saved:'تم حفظ المستهدف الشهري',gh_bad:'اكتب رقماً صحيحاً من 1 إلى 100000',gh_upd:'آخر تحديث',gh_wait:'بانتظار تحديث الإدارة',gh_edit:'المستهدف الشهري',a_goal_update:'تعديل المستهدف الشهري'});
-Object.assign(I18N.en,{nav_home:'Home',gh_save:'Save',gh_saved:'Monthly target saved',gh_bad:'Enter a valid number from 1 to 100000',gh_upd:'Last updated',gh_wait:'Waiting for admin update',gh_edit:'Monthly target',a_goal_update:'Monthly target updated'});
+Object.assign(I18N.ar,{nav_home:'الرئيسية',gh_save:'حفظ',gh_saved:'تم حفظ المستهدف الشهري',gh_bad:'اكتب رقماً صحيحاً من 1 إلى 100000',gh_upd:'آخر تحديث',gh_wait:'بانتظار تحديث الإدارة',gh_edit:'المستهدف الشهري',a_goal_update:'تعديل المستهدف الشهري',gh_set_hint:'يظهر هذا الرقم في مؤشر الأداء الشهري لجميع الفئات، ويمكن تعديله في أي وقت.'});
+Object.assign(I18N.en,{nav_home:'Home',gh_save:'Save',gh_saved:'Monthly target saved',gh_bad:'Enter a valid number from 1 to 100000',gh_upd:'Last updated',gh_wait:'Waiting for admin update',gh_edit:'Monthly target',a_goal_update:'Monthly target updated',gh_set_hint:'This number appears in the monthly performance indicator for everyone and can be changed any time.'});
 
 </script>
 <script>
@@ -1056,7 +1069,7 @@ function runArchive(user, all) {
   return rows.length;
 }
 async function packImage(f) {
-  if (!/^image\/(jpeg|png|webp|gif)$/.test(f.type)) throw bad('bad_file_type');
+  if (f.type && !/^image\//.test(f.type) && f.type !== 'application/octet-stream') throw bad('bad_file_type');
   if (f.size > 10 * 1024 * 1024) throw E(413, 'file_too_large');
   const url = URL.createObjectURL(f);
   try {
@@ -5072,6 +5085,40 @@ VIEWS.myanns = ANN.myView;
     const w = await T.createWorker(lang, 1, { langPath: DATA(lang), gzip: true });
     try { if (psm) await w.setParameters({ tessedit_pageseg_mode: String(psm) }); const r = await w.recognize(blob); return r.data.text || ''; } finally { try { await w.terminate(); } catch (_) {} }
   };
+  const NM = 'محمد احمد علي حسن حسين عبدالله عبدالرحمن عبدالعزيز عبدالرحيم عبدالكريم عبدالمجيد عبدالحميد عبدالسلام عبدالقادر عبدالفتاح عبدالرازق عبدالحفيظ عبدالمنعم عبدالمحسن عبدالباسط خالد سعد سعيد سعود سلمان سليمان سالم صالح صلاح طارق عادل عامر عثمان عمر عمار عيسى غانم فهد فيصل فؤاد ماجد مبارك محمود مصطفى منصور مهدي موسى ناصر نايف نبيل هاني هشام وليد ياسر يوسف يحيى ابراهيم اسماعيل اسامه اسعد ايمن بدر بكر جابر جمال جميل حامد حمد حمزه حمدان حيدر رشيد رضا رمضان زياد زيد سامي سمير سيف شريف شعبان طلال عباس عبيد عدنان عرفات عطيه عوض غازي فتحي فرج فواز قاسم كمال لطفي مجدي محسن مروان مسعود معاذ مقبل منير مؤمن نادر نجم نصر نصير نواف هيثم وائل وسام يزيد يعقوب يونس شوقي صبري سيد ذياب سلطان مرزوق راشد ربيع رجب رياض زكريا زهير سراج سعدي سلامه شاكر شحاته صابر صادق ضاحي طه عاطف عاصم عبده عصام علاء عماد عوف فرحات فتح فوزي لؤي مأمون مجاهد محفوظ مختار مدحت مرسي مسلم معتز ممدوح منذر نزار نعمان هلال همام وجدي وحيد فاطمه عائشه عايشه خديجه مريم زينب نوره ساره هدى هند هيفاء امل امنه اسماء ايمان اميمه امينه انتصار بسمه بشرى تحيه تغريد ثريا جميعه جميله جواهر جهاد حليمه حنان حميده خلود دلال دعاء رانيا رحمه رزان رقيه ريم ريما زكيه زهره سميه سعديه سلمى سمر سناء سهام سوسن شيماء شريفه صفيه صالحه ضحى عاليه عبير عزه عفاف علياء غاده غاليه فوزيه كامله كوثر لطيفه لمياء ليلى مها منى منال ميسون ناديه نجلاء نجوى نهله نهى نوال هاله هبه هناء وفاء ياسمين يسرى سلوى سعاد شهد شروق رحاب رباب رشا روان روضه ريهام صفاء ضياء عزيزه فريده قمر كريمه ماجده مديحه مرفت مروه نبيله نعيمه هاجر هنادي وداد وردة'.split(' ');
+  const nz = (w) => w.replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي');
+  const SIM = ['عغقف', 'حخج', 'بتثني', 'دذ', 'رز', 'سش', 'صض', 'طظ', 'هة', 'كل', 'لا'];
+  const sc = (a, b) => a === b ? 0 : SIM.some((g) => g.includes(a) && g.includes(b)) ? 0.5 : 1;
+  const ed = (a, b) => { const m = a.length, n = b.length, d = []; for (let i = 0; i <= m; i++) { d[i] = [i]; } for (let j = 1; j <= n; j++) d[0][j] = j; for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + sc(a[i - 1], b[j - 1])); return d[m][n]; };
+  const NZ = NM.map(nz), NS = new Set(NZ);
+  const snapName = (s) => s.split(' ').map((w) => { const q = nz(w); if (q.length < 4 || NS.has(q)) return w; let best = 9, bi = -1, tie = false; NZ.forEach((x, i) => { if (Math.abs(x.length - q.length) > 1) return; const e = ed(q, x); if (e < best) { best = e; bi = i; tie = false; } else if (e === best) tie = true; }); return best <= 0.6 && !tie ? NM[bi] : w; }).join(' ');
+  const nscore = (s) => s.split(' ').filter((w) => NS.has(nz(w))).length;
+  const cropTo = (img, x, y, w, h, k) => { x = Math.max(0, Math.round(x)); y = Math.max(0, Math.round(y)); w = Math.min(img.width - x, Math.round(w)); h = Math.min(img.height - y, Math.round(h)); const c = document.createElement('canvas'); c.width = Math.max(1, w * k); c.height = Math.max(1, h * k); const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, x, y, w, h, 0, 0, c.width, c.height); const d = g.getImageData(0, 0, c.width, c.height), a = d.data; let lo = 255, hi = 0; for (let i = 0; i < a.length; i += 4) { const v = (a[i] * 0.3 + a[i + 1] * 0.59 + a[i + 2] * 0.11) | 0; a[i] = v; if (v < lo) lo = v; if (v > hi) hi = v; } const sc = 255 / Math.max(1, hi - lo); for (let i = 0; i < a.length; i += 4) { const v = Math.max(0, Math.min(255, ((a[i] - lo) * sc) | 0)); a[i] = a[i + 1] = a[i + 2] = v; } g.putImageData(d, 0, 0); return new Promise((ok) => c.toBlob(ok, 'image/png')); };
+  const loadImg = (blob) => new Promise((ok, no) => { const u = URL.createObjectURL(blob), im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = u; });
+  // Photo of the Red Crescent report page: find the labels, then read each value on its own line.
+  async function srcaPass(T, blob, say) {
+    const out = { idnum: '', caseNo: '', name: '' }; const img = await loadImg(blob);
+    const wa = await T.createWorker('ara', 1, { langPath: DATA('ara'), gzip: true });
+    let we = null;
+    try {
+      await wa.setParameters({ tessedit_pageseg_mode: '11' });
+      const r = await wa.recognize(blob, {}, { blocks: true }); const ws = [];
+      (r.data.blocks || []).forEach((b) => b.paragraphs.forEach((p) => p.lines.forEach((l) => l.words.forEach((x) => ws.push(x)))));
+      const find = (rx) => ws.filter((x) => rx.test(x.text.replace(/[^ء-ي*]/g, ''))).sort((a, b) => b.confidence - a.confidence)[0];
+      const idL = find(/هوي|الهوية/), caseL = find(/^ال?بلا[غع]/), nameL = find(/^ا?لا?سم\*?$/);
+      we = await T.createWorker('eng', 1, { langPath: DATA('eng'), gzip: true }); await we.setParameters({ tessedit_pageseg_mode: '7', tessedit_char_whitelist: '0123456789' });
+      const num = async (L, padL, padR, rows) => { for (const [a, b] of rows) { const cb = await cropTo(img, L.bbox.x0 - padL, L.bbox.y1 + (L.bbox.y1 - L.bbox.y0) * a, (L.bbox.x1 - L.bbox.x0) + padL + padR, (L.bbox.y1 - L.bbox.y0) * b, 3); const s = ((await we.recognize(cb)).data.text || '').replace(/\D/g, ''); yield_(s); if (s) { const m = s.match(/[12]\d{9}/); if (L === idL && m && lunOk(m[0])) return m[0]; if (L === caseL && /^\d{3,7}$/.test(s)) return s; } } return ''; };
+      const yield_ = () => {};
+      say(4);
+      if (idL) out.idnum = await num(idL, 170, 110, [[0.1, 1.9], [0, 2.4], [0.3, 1.7]]);
+      if (caseL) out.caseNo = await num(caseL, 60, 130, [[0.1, 1.9], [0, 2.4], [0.3, 1.7]]);
+      await wa.setParameters({ tessedit_pageseg_mode: '7' });
+      const L = nameL || idL, rowsN = nameL ? [[0.1, 1.9], [0, 2.4]] : idL ? [[8.0, 3.0], [8.6, 2.6], [7.4, 3.4]] : [];
+      const okName = (s) => { const w = s.split(' ').filter((x) => x.length > 1); return w.length >= 2 && w.length <= 6 && w.filter((x) => x.length >= 3).length >= 2 && !/تاريخ|الميلاد|الاسم|وزن|العمر|الحساسية|المريض|الهوية|معلوم|الرقم|ساعة|الإقامة|التقرير/.test(s); };
+      for (const [a, b] of rowsN) { const cands = []; for (const k of [3, 5]) { const cb = await cropTo(img, L.bbox.x0 - 330, L.bbox.y1 + (L.bbox.y1 - L.bbox.y0) * a, (L.bbox.x1 - L.bbox.x0) + 330 + (nameL ? 40 : 120), (L.bbox.y1 - L.bbox.y0) * b, k); const s = ((await wa.recognize(cb)).data.text || '').replace(/[\u064B-\u065F\u0670]/g, '').replace(/[^\u0621-\u064A\s]/g, ' ').replace(/\s+/g, ' ').trim().split(' ').filter((x) => x.length > 1).join(' '); if (okName(s)) cands.push(snapName(s)); } if (cands.length) { const junk = (s) => s.split(' ').filter((w) => w.length <= 3 && !NS.has(nz(w)) && !['بن', 'بنت', 'ابن', 'ابو', 'ال', 'عبد'].includes(w)).length; cands.sort((x, y) => nscore(y) - nscore(x) || junk(x) - junk(y) || y.length - x.length); out.name = cands[0]; break; } }
+    } finally { try { await wa.terminate(); } catch (_) {} if (we) try { await we.terminate(); } catch (_) {} }
+    return out;
+  }
   const useful = (p) => !!(p.idnum || p.passport || p.name);
   window.OCRV = { parse, run: async (file, say) => {
     await load(); const T = window.Tesseract, blob = await prep(file, true), plain = await prep(file, false);
@@ -5084,20 +5131,23 @@ VIEWS.myanns = ANN.myView;
         if (r2.idnum || r2.passport) { r.idnum = r2.idnum; r.passport = r2.passport; r.visa = r.visa || r2.visa; window.OCRV.last.rot = t2; break; }
       }
     }
-    r.nameEn = ''; if (!(r.idnum || r.passport || r.visa)) r.name = '';
+    if (!r.idnum && !r.passport && !r.visa) { try { const s = await srcaPass(T, plain, say); if (s.idnum) { r.idnum = s.idnum; r.visa = s.idnum[0] === '1' ? 'Saudi' : 'Resident'; } if (s.caseNo) r.caseNo = s.caseNo; if (s.name && (s.idnum || s.caseNo)) r.name = s.name; } catch (_) {} }
+    if (r.name) r.name = snapName(r.name);
+    r.nameEn = ''; if (!(r.idnum || r.passport || r.visa || r.caseNo)) r.name = '';
     return r;
   } };
   window.ocrWire = (form, input) => {
     const box = document.createElement('div'); box.className = 'hint'; box.id = 'ocrs'; box.style.fontWeight = '600'; const prev = $('#prev', form); if (prev) prev.parentNode.insertBefore(box, prev);
     let busy = false, done = false;
     input.addEventListener('change', async () => {
-      const f = input.files && input.files[0]; if (!f || busy || done || !/^image\//.test(f.type) || /heic/i.test(f.type)) return;
+      const f = input.files && input.files[0]; if (!f || busy || done || (f.type && !/^image\//.test(f.type)) || /heic|heif/i.test(f.type + f.name)) return;
       busy = true; box.style.color = ''; box.textContent = t('ocr_reading');
       try {
         const r = await window.OCRV.run(f, (n) => { box.textContent = t('ocr_reading') + ' (' + n + ')'; });
         const nm = $('[name=patient_name]', form), pid = $('[name=patient_id]', form), vs = $('select[name=visa_type]', form); let n = 0;
         const full = [r.name, r.nameEn].filter(Boolean).join(' / ');
         if (full && nm && !nm.value.trim()) { nm.value = full.slice(0, 100); n++; }
+        { const cn = $('[name=case_number]', form); if (r.caseNo && cn && !cn.value.trim()) { cn.value = r.caseNo; n++; } }
         const num = r.idnum || r.passport; if (num && pid && !pid.value.trim()) { pid.value = num; n++; }
         if (r.visa && vs && !vs.value) { vs.value = r.visa; vs.dispatchEvent(new Event('change')); n++; }
         if (n) { done = true; box.style.color = '#1a7f45'; box.textContent = t('ocr_ok'); } else { box.style.color = '#b45309'; box.textContent = t('ocr_none'); }
@@ -5178,15 +5228,13 @@ function ghCard(g, o) {
   const icT = '<svg viewBox="0 0 24 24" fill="none" stroke="#f1b4b8" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4.5"/><circle cx="11" cy="13" r="1"/><path d="M12 12l8-8M17 4h3v3"/></svg>';
   const icC = '<svg viewBox="0 0 24 24" fill="none" stroke="#f1b4b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M12 10v6M9 13h6"/></svg>';
   const upd = o.admin ? '' : `<div class="gh-upd">${g.at ? esc(t('gh_upd')) + ': ' + esc(fmtDT(g.at)) : esc(t('gh_wait'))}</div>`;
-  const tgtCell = o.admin
-    ? `<div class="gh-ed"><input id="ghTg" class="gh-in" type="number" inputmode="numeric" min="1" max="100000" value="${tgt}" aria-label="${esc(t('gh_edit'))}"><button type="button" class="gh-sv" id="ghSv">${esc(t('gh_save'))}</button></div>`
-    : `<strong>${ghN(tgt)}</strong>`;
-  return `<div class="gh${o.admin ? ' adm' : ''}">${o.photo ? `<div class="gh-hero"><img src="${GH_IMG}" alt=""><i></i></div>` : ''}
+  const tgtCell = `<strong>${ghN(tgt)}</strong>`;
+  return `<div class="gh${o.admin ? ' adm' : ''}">${o.photo ? `<div class="gh-hero"><img src="${GH_IMG}" alt=""><i></i></div>` : ''}<div class="gh-bd">
 <div class="gh-t">${ecg}<div><b>مؤشر الأداء الشهري</b><small>Monthly Performance Indicator</small></div>${ecg}</div>
 <div class="gh-g">${ghGauge(pct)}<div class="gh-c"><div class="gh-p">${pct}%</div><b>نسبة الإنجاز</b><small>Achievement Rate</small></div></div>
 <div class="gh-r"><span class="gh-i">${icT}</span><div class="gh-x"><b>المستهدف الشهري</b><small>Monthly Target</small></div>${tgtCell}</div>
 <div class="gh-r"><span class="gh-i">${icC}</span><div class="gh-x"><b>إجمالي الحالات</b><small>Total Cases</small></div><strong>${ghN(tot)}</strong></div>
-${upd}<svg class="gh-wv" viewBox="0 0 390 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C100 8 260 60 390 14" fill="none" stroke="#ff2a35" stroke-width="2.5"/><path d="M0 48 C120 20 250 66 390 28" fill="none" stroke="#2f6bff" stroke-width="2"/></svg></div>`;
+${upd}</div><svg class="gh-wv" viewBox="0 0 390 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C100 8 260 60 390 14" fill="none" stroke="#ff2a35" stroke-width="2.5"/><path d="M0 48 C120 20 250 66 390 28" fill="none" stroke="#2f6bff" stroke-width="2"/></svg></div>`;
 }
 async function ghDraw(el, o) {
   let g; try { g = await api('GET', '/api/goal'); } catch (e) { if (el) el.innerHTML = `<div class="empty">${esc(errText(e))}</div>`; return; }
@@ -5215,6 +5263,19 @@ VIEWS.home = async (main) => {
     const box = document.createElement('div'); box.id = 'goalbox'; main.prepend(box);
     const ref = S.refresh, d = () => ghDraw(box, { admin: true });
     await d(); S.refresh = async () => { if (ref) await ref(); await d(); };
+  };
+}
+
+{
+  const _st = VIEWS.settings;
+  VIEWS.settings = async (main) => {
+    await _st(main);
+    let g; try { g = await api('GET', '/api/goal'); } catch (_) { return; }
+    const grid = $('.grid', main) || main, c = document.createElement('div'); c.className = 'card'; c.id = 'gtc';
+    c.innerHTML = `<h2>${esc(t('gh_edit'))}</h2><label>${esc(t('gh_edit'))}</label><input id="gtv" type="number" inputmode="numeric" min="1" max="100000" value="${+g.target}"><div class="hint">${esc(t('gh_set_hint'))}</div><button type="button" class="btn" id="gts" style="margin-top:12px">${esc(t('gh_save'))}</button>`;
+    grid.appendChild(c);
+    const go = async () => { const v = $('#gtv', c).value.trim(), n = /^\d+$/.test(v) ? parseInt(v, 10) : 0; if (!(n >= 1 && n <= 100000)) return toast(t('gh_bad'), 'err'); try { await api('PUT', '/api/goal', { target: n }); toast(t('gh_saved'), 'ok'); } catch (e) { toast(errText(e), 'err'); } };
+    $('#gts', c).onclick = go; $('#gtv', c).onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); go(); } };
   };
 }
 

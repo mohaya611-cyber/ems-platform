@@ -1289,7 +1289,7 @@ const goalMonth = () => localDay(nowIso()).slice(0, 7);
 function goalLive() {
   const m = goalMonth(), seen = new Set();
   for (const c of DB.cases) {
-    if (c.deleted || c.ofac) continue; let d = '';
+    if (c.deleted || c.ofac) continue; if (c.golf && !c.chief_complaint) continue; let d = '';
     try { d = localDay(c.golf ? (c.golf_at || c.created_at) : cAt(c)); } catch (_) { continue; }
     if (d.slice(0, 7) === m) seen.add(masterOf(c));
   }

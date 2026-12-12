@@ -1024,7 +1024,16 @@ const getCase = (id) => DB.cases.find((c) => c.id === id);
 const attCount = (c) => DB.atts.filter((a) => a.case_id === c.id && !a.deleted).length;
 let _gc = null, _gl = -1;
 const groupN = (c) => { if (!_gc || _gl !== DB.cases.length) { _gc = {}; DB.cases.forEach((x) => { const k = x.report_no || x.case_number; _gc[k] = (_gc[k] || 0) + 1; }); _gl = DB.cases.length; } return _gc[c.report_no || c.case_number] || 1; };
-const out = (c) => ({ ...c, entered_at: c.created_at, created_at: c.incident_at || c.created_at, att_count: attCount(c), group_n: groupN(c) });
+const pNorm = (v) => String(v || '').toLowerCase().replace(/\s+/g, ' ').trim();
+function hasP(x) { return !!(x.patient_name || x.patient_id); }
+function samePat(a, b) { return !!((a.patient_id && b.patient_id && normId(a.patient_id) === normId(b.patient_id)) || (a.patient_name && b.patient_name && pNorm(a.patient_name) === pNorm(b.patient_name))); }
+function sameOrUnknown(a, b) { return !(hasP(a) && hasP(b)) || samePat(a, b); }
+function stillDup(c) {
+  if (!c.dup) return false;
+  const o = DB.cases.filter((x) => x.id !== c.id && x.case_number === c.case_number && !x.deleted);
+  return !o.length || o.some((x) => sameOrUnknown(x, c));
+}
+const out = (c) => ({ ...c, dup: stillDup(c) ? 1 : 0, entered_at: c.created_at, created_at: c.incident_at || c.created_at, att_count: attCount(c), group_n: groupN(c) });
 const rosterNow = () => DB.users.filter((u) => u.role === 'paramedic' && u.active && u.id).map((u) => ({ id: u.id, uid: u.uid, name: u.name })).sort((a, b) => String(a.name).localeCompare(String(b.name)));
 const settingsDoc = () => ({ ...DB.settings, goal_total: (DB.goalPub || {}).total || 0, goal_month: (DB.goalPub || {}).month || '', goal_at: (DB.goalPub || {}).at || '', roster: rosterNow(), golf_roster: DB.users.filter((u) => u.role === 'golf' && u.active && u.id).map((u) => ({ id: u.id, uid: u.uid, name: u.name })).sort((a, b) => String(a.name).localeCompare(String(b.name))) });
 function resolveSecond(user, ownId, sel, other) {
@@ -1171,7 +1180,7 @@ add('GET', '/api/dups', ['admin'], (c) => {
   live.filter((x) => (x.patient_seq || 1) <= 1).forEach((x) => { if (!by.has(x.case_number)) by.set(x.case_number, []); by.get(x.case_number).push(x); });
   const row = (x) => ({ id: x.id, created_at: x.created_at, who: x.paramedic_name || x.golf_name || null, status: x.status, archived: x.archived ? 1 : 0, golf: x.golf ? 1 : 0, ofac: x.ofac ? 1 : 0, dup: x.dup ? 1 : 0, patient_name: x.patient_name || null, chief_complaint: x.chief_complaint || '' });
   const groups = [];
-  by.forEach((arr, k) => { arr.sort((a, b) => new Date(a.created_at) - new Date(b.created_at)); if (arr.length > 1) groups.push({ case_number: k, orphan: false, items: arr.map(row) }); else if (arr[0].dup) groups.push({ case_number: k, orphan: true, items: [row(arr[0])] }); });
+  by.forEach((arr, k) => { arr.sort((a, b) => new Date(a.created_at) - new Date(b.created_at)); const rep = arr.filter((x) => arr.some((y) => y !== x && sameOrUnknown(x, y))); if (rep.length > 1) groups.push({ case_number: k, orphan: false, items: rep.map(row) }); else if (arr.length === 1 && stillDup(arr[0])) groups.push({ case_number: k, orphan: true, items: [row(arr[0])] }); });
   groups.sort((a, b) => new Date(b.items[b.items.length - 1].created_at) - new Date(a.items[a.items.length - 1].created_at));
   return { groups, total: groups.length };
 });
@@ -1199,9 +1208,11 @@ add('POST', '/api/cases', ['paramedic', 'admin'], async (c) => {
   const patient_name = clip(f.get('patient_name'), 100) || null, patient_id = normId(f.get('patient_id')) || null;
   const sec = resolveSecond(c.user, c.user.id, f.get('second_paramedic'), f.get('second_paramedic_other'));
   const files = await prepFiles(f);
-  const dupLocal = DB.cases.some((x) => x.case_number === case_number);
-  const lk = await lockNum(case_number); const isDup = dupLocal || lk === 'dup';
-  const cs = { id: uid(), case_number, locked: 1, ...(isDup ? { dup: 1, dup_at: nowIso() } : {}), created_at: nowIso(), incident_at: parseIncident(f.get('incident_at'), c.user, nowIso()), ...lkFields(c, f), paramedic_id: c.user.id, paramedic_uid: c.user.uid, paramedic_name: c.user.name, timeline: [{ at: nowIso(), status: 'new', by: c.user.name }], visa_type, chief_complaint: chief, notes: notes || null, patient_name, patient_id, source, ...tf, report_no: case_number, patient_seq: 1, ...sec, status: 'new', arrived_at: null, status_updated_at: null, status_updated_by: null, closed_at: null, archived: 0, archived_at: null, archived_by: null };
+  const sameNo = DB.cases.filter((x) => x.case_number === case_number && !x.deleted);
+  const lk = await lockNum(case_number);
+  const diffP = sameNo.length > 0 && hasP({ patient_name, patient_id }) && sameNo.every((x) => hasP(x) && !samePat(x, { patient_name, patient_id }));
+  const isDup = !diffP && (sameNo.length > 0 || lk === 'dup');
+  const cs = { id: uid(), case_number, locked: 1, ...(isDup ? { dup: 1, dup_at: nowIso() } : {}), created_at: nowIso(), incident_at: parseIncident(f.get('incident_at'), c.user, nowIso()), ...lkFields(c, f), paramedic_id: c.user.id, paramedic_uid: c.user.uid, paramedic_name: c.user.name, timeline: [{ at: nowIso(), status: 'new', by: c.user.name }], visa_type, chief_complaint: chief, notes: notes || null, patient_name, patient_id, source, ...tf, report_no: diffP ? (sameNo[0].report_no || case_number) : case_number, patient_seq: diffP ? Math.max(...sameNo.map((x) => x.patient_seq || 1)) + 1 : 1, ...sec, status: 'new', arrived_at: null, status_updated_at: null, status_updated_by: null, closed_at: null, archived: 0, archived_at: null, archived_by: null };
   DB.cases.push(cs); const ids = addAtts(cs, c.user, files);
   audit(c.user, 'case_create', cs, { visa_type, attachments: ids.length }); await commitCase(cs, true); broadcast('created', cs);
   return { case: out(cs) };
@@ -4394,12 +4405,20 @@ const LK = (() => {
 <div class="card"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px">${K(C.golf_handled, X().k_golf)}${K(C.golf_to_ambulance, X().k_amb)}${K(C.number_changed, X().k_chg)}${K(C.linked, X().k_lnk)}${K(C.suspected, X().k_sus, C.suspected ? '#d97706' : '')}${K(C.unlinked, X().k_unl, C.unlinked ? '#d97706' : '')}${K(C.ambulance_records, X().k_rec)}${K(C.double_avoided, X().k_dbl)}${K(C.actual_patients, X().k_pat, '#0f7b6c')}</div></div>
 <div class="card"><h2 style="margin-top:0">${esc(X().search)}</h2><div class="row" style="gap:8px"><input id="lkqq" dir="ltr" style="flex:1"><button class="btn" id="lkqs">${esc(X().go)}</button></div><div id="lkqr"></div></div>
 <div class="card"><h2 style="margin-top:0">⚠ ${esc(X().l_sus)} (${D.suspected.length})</h2>${tbl(D.suspected, D.suspected.map((s) => `<tr><td dir="ltr"><b>${esc(s.an)}</b> ⇄ <b>${esc(s.bn)}</b></td><td class="hint">${esc(why(s.why))}</td><td style="white-space:nowrap"><button class="btn sec sm lko" data-id="${s.a}">${esc(X().open)} ${esc(s.an)}</button> <button class="btn sec sm lko" data-id="${s.b}">${esc(X().open)} ${esc(s.bn)}</button> <button class="btn sm lkl" data-a="${s.a}" data-b="${s.b}">${esc(X().linkThem)}</button> <button class="btn sec sm lkd" data-a="${s.a}" data-b="${s.b}">${esc(X().dismiss)}</button></td></tr>`).join(''))}</div>
-<div class="card"><h2 style="margin-top:0">${esc(X().l_unl)} (${D.unlinked.length})</h2>${tbl(D.unlinked, D.unlinked.map((x) => `<tr><td dir="ltr"><b>${esc(x.case_number)}</b></td><td>${esc(x.golf_name || '')}</td><td class="nw">${esc(fmtDT(x.at))}</td><td><button class="btn sec sm lko" data-id="${x.id}">${esc(X().open)}</button></td></tr>`).join(''))}</div>
+<div class="card"><h2 style="margin-top:0">${esc(X().l_unl)} (${D.unlinked.length})</h2>${tbl(D.unlinked, D.unlinked.map((x) => `<tr><td dir="ltr"><b>${esc(x.case_number)}</b></td><td>${esc(x.golf_name || '')}</td><td class="nw">${esc(fmtDT(x.at))}</td><td style="white-space:nowrap"><button class="btn sm lkm" data-id="${x.id}" data-n="${esc(x.case_number)}">${S.lang === 'en' ? 'Link manually' : 'ربط يدوي'}</button> <button class="btn sec sm lko" data-id="${x.id}">${esc(X().open)}</button></td></tr>`).join(''))}</div>
 <div class="card"><h2 style="margin-top:0">${esc(X().l_chg)} (${D.changed.length})</h2>${tbl(D.changed, D.changed.map(row).join(''))}</div>
 <div class="card"><h2 style="margin-top:0">${esc(X().l_lnk)} (${D.linked.length})</h2>${tbl(D.linked, D.linked.map(row).join(''))}</div>`;
       $('#lkr').onclick = () => { st.from = $('#lkf').value || st.from; st.to = $('#lkt').value || st.to; draw(); };
       $$('.lkc', $('#lkv2')).forEach((b) => { b.onclick = () => showChain(b.dataset.m); });
       $$('.lko', $('#lkv2')).forEach((b) => { b.onclick = () => openCase(+b.dataset.id); });
+      $$('.lkm', $('#lkv2')).forEach((b) => { b.onclick = () => {
+        const m = openModal('🔗 #' + b.dataset.n); m.body.innerHTML = `<div class="hint" style="margin-bottom:6px">${S.lang === 'en' ? 'Search the ambulance report (number, patient name or ID) and link it to this golf report.' : 'ابحث عن بلاغ الإسعاف (الرقم أو اسم المريض أو الهوية) واربطه ببلاغ القولف هذا.'}</div><div id="lkmp"></div>`;
+        picker($('#lkmp', m.body), { exclude: +b.dataset.id, onPick: async (r) => {
+          if (r.kind === 'golf') return toast(S.lang === 'en' ? 'Pick an ambulance report, not a golf one' : 'اختر بلاغ إسعاف وليس بلاغ قولف', 'err');
+          if (!(await askConfirm(X().confirmLink + '\n#' + r.case_number + ' ⇄ #' + b.dataset.n))) return;
+          try { await api('POST', `/api/cases/${r.id}/link`, { target_id: +b.dataset.id }); toast(X().done, 'ok'); closeModal(); draw(); } catch (er) { toast(errText(er), 'err'); }
+        } });
+      }; });
       $$('.lkl', $('#lkv2')).forEach((b) => { b.onclick = async () => { if (!(await askConfirm(X().confirmLink))) return; try { await api('POST', `/api/cases/${b.dataset.b}/link`, { target_id: +b.dataset.a }); toast(X().done, 'ok'); draw(); } catch (er) { toast(errText(er), 'err'); } }; });
       $$('.lkd', $('#lkv2')).forEach((b) => { b.onclick = async () => { try { await api('POST', '/api/links/dismiss', { a: +b.dataset.a, b: +b.dataset.b }); draw(); } catch (er) { toast(errText(er), 'err'); } }; });
       const go = async () => { const q = $('#lkqq').value.trim(); if (q.length < 2) return; try { const r = await api('GET', '/api/link/search?' + qs({ q })); $('#lkqr').innerHTML = r.items.length ? r.items.map((x) => candHtml(x, `<button class="btn sm lks2" data-m="${esc(x.master)}">${esc(X().chain)}</button>`)).join('') : `<div class="hint">${esc(X().none)}</div>`; $$('.lks2', $('#lkqr')).forEach((b) => { b.onclick = () => showChain(b.dataset.m); }); } catch (er) { toast(errText(er), 'err'); } };

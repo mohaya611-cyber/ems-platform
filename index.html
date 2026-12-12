@@ -714,6 +714,7 @@ html[data-mode] .rp-lg b,html[data-mode] .rp-dc b{color:#0b2d63 !important}
 .vs-sw i{position:absolute;top:2px;inset-inline-start:2px;width:27px;height:27px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}
 .vs-sw.on{background:#34a05a}.vs-sw.on i{inset-inline-start:23px}
 
+.dupb{display:inline-block;background:rgba(220,38,38,.13);color:#dc2626;border:1px solid rgba(220,38,38,.45);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;margin-inline:6px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>(function(){var K='hayat_theme_v1',st={mode:'light',theme:'ocean'};try{var x=JSON.parse(localStorage.getItem(K)||'{}');if(x.mode)st.mode=x.mode;if(x.theme)st.theme=x.theme}catch(e){}var mq=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');function ap(){var d=st.mode==='dark'||(st.mode==='auto'&&mq&&mq.matches);var h=document.documentElement;h.setAttribute('data-mode',d?'dark':'light');h.setAttribute('data-theme',st.theme);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#0a1320':'#082a4d'}window.__themeState=function(){return{mode:st.mode,theme:st.theme}};window.__applyTheme=function(o){if(o.mode)st.mode=o.mode;if(o.theme)st.theme=o.theme;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}ap()};if(mq&&mq.addEventListener)mq.addEventListener('change',ap);ap()})();</script>
@@ -906,6 +907,10 @@ Object.assign(I18N.ar,{nav_vis:'التحكم في ظهور الصفحات',vs_hi
 Object.assign(I18N.en,{nav_vis:'Page Visibility Control',vs_hid:'Hidden',vs_vis:'Visible',vs_sec_admin:'Admin pages',vs_sec_er:'Reception / ER pages',vs_sec_paramedic:'Paramedic pages',vs_sec_golf:'Golf team pages',vs_showall:'Show all',vs_saved:'Saved',vs_last:'Cannot hide the last visible page for this group',vs_adv:'Advanced control',vs_note:'A hidden page keeps working with all its functions, data and reports; it only disappears from the selected group and cannot be opened even by direct link. Your own access is not affected.'});
 Object.assign(I18N.ar,{ocr_reading:'جارٍ قراءة الصورة تلقائياً… (قد تستغرق نصف دقيقة)',ocr_ok:'⚠ تمت القراءة تلقائياً — تأكد بنفسك من مطابقة الاسم والرقم ونوع الوثيقة للوثيقة الأصلية قبل الإرسال',ocr_none:'لم أستطع قراءة بيانات واضحة — صوّر الوثيقة بإضاءة أوضح أو اكتب البيانات يدوياً',ocr_fail:'تعذّرت القراءة التلقائية (تحتاج اتصالاً بالإنترنت) — اكتب البيانات يدوياً'});
 Object.assign(I18N.en,{ocr_reading:'Reading the image automatically… (may take up to 30s)',ocr_ok:'⚠ Read automatically — verify the name, number and document type against the original before sending',ocr_none:'Could not read clear data — retake the photo in better light or type it manually',ocr_fail:'Auto-read failed (internet required) — please type the data manually'});
+Object.assign(I18N.ar,{dup_badge:'بلاغ مكرر',dup_saved:'تم حفظ البلاغ – لكن رقمه مكرر (مسجّل مسبقاً)',nav_dups:'البلاغات المكررة',dup_hint:'كل رقم بلاغ سُجّل أكثر من مرة. يُحفظ المكرر ويظهر عليه «بلاغ مكرر» بالأحمر.',dup_none:'لا توجد بلاغات مكررة',dup_orphan:'مكرر – الأصل غير ظاهر',dup_times:'{n} مرات',dup_orig:'الأول',dup_open:'فتح',dup_clear:'ليس مكرراً',dup_cleared:'تمت إزالة الوسم',dup_golf:'قولف',dup_ofac:'منشأة أخرى',dup_arch:'مؤرشف'});
+Object.assign(I18N.en,{dup_badge:'Duplicate report',dup_saved:'Saved – but this report number is a duplicate',nav_dups:'Duplicate Reports',dup_hint:'Every report number registered more than once. Duplicates are saved and marked in red.',dup_none:'No duplicate reports',dup_orphan:'Duplicate – original not visible',dup_times:'{n} times',dup_orig:'First',dup_open:'Open',dup_clear:'Not a duplicate',dup_cleared:'Mark removed',dup_golf:'Golf',dup_ofac:'Other facility',dup_arch:'Archived'});
+Object.assign(I18N.ar,{gclr_btn:'تصفير الواردة من الجولف',gclr_none:'لا توجد بلاغات واردة معلّقة',gclr_ask:'سيتم اعتبار {n} بلاغ واردة من الجولف «مستلمة» وتختفي من صفحة المسعفين. متابعة؟',gclr_done:'تم تصفير {n} بلاغ'});
+Object.assign(I18N.en,{gclr_btn:'Clear incoming golf',gclr_none:'No pending incoming reports',gclr_ask:'{n} incoming golf reports will be marked as received and disappear from the paramedics page. Continue?',gclr_done:'{n} reports cleared'});
 Object.assign(I18N.ar,{nav_golflead:'إدارة القولف',nav_golfrep:'سنسس القولف',u_golf_lead:'مسؤول القولف (صفحة إدارة القولف)'});
 Object.assign(I18N.en,{nav_golflead:'Golf Management',nav_golfrep:'Golf Census',u_golf_lead:'Golf lead (golf management page)'});
 Object.assign(I18N.ar,{nav_home:'الرئيسية',gh_save:'حفظ',gh_saved:'تم حفظ المستهدف الشهري',gh_bad:'اكتب رقماً صحيحاً من 1 إلى 100000',gh_upd:'آخر تحديث',gh_wait:'بانتظار تحديث الإدارة',gh_edit:'المستهدف الشهري',a_goal_update:'تعديل المستهدف الشهري',gh_set_hint:'يظهر هذا الرقم في مؤشر الأداء الشهري لجميع الفئات، ويمكن تعديله في أي وقت.'});
@@ -1161,6 +1166,19 @@ add('POST', '/api/login', null, async (c) => {
 add('POST', '/api/logout', ALL, async (c) => { audit(c.user, 'logout'); await flushNow(); try { await FB.signOut(); } catch (_) {} detach(); });
 add('GET', '/api/me', ALL, (c) => ({ user: pub(c.user) }));
 add('GET', '/api/meta', ALL, (c) => ({ visa_types: VISA, statuses: STATUSES, closed: CLOSED, tz_offset_min: TZ, now: nowIso(), settings: c.user.role === 'admin' ? { ...DB.settings } : undefined }));
+add('GET', '/api/dups', ['admin'], (c) => {
+  const live = DB.cases.filter((x) => !x.deleted), by = new Map();
+  live.filter((x) => (x.patient_seq || 1) <= 1).forEach((x) => { if (!by.has(x.case_number)) by.set(x.case_number, []); by.get(x.case_number).push(x); });
+  const row = (x) => ({ id: x.id, created_at: x.created_at, who: x.paramedic_name || x.golf_name || null, status: x.status, archived: x.archived ? 1 : 0, golf: x.golf ? 1 : 0, ofac: x.ofac ? 1 : 0, dup: x.dup ? 1 : 0, patient_name: x.patient_name || null, chief_complaint: x.chief_complaint || '' });
+  const groups = [];
+  by.forEach((arr, k) => { arr.sort((a, b) => new Date(a.created_at) - new Date(b.created_at)); if (arr.length > 1) groups.push({ case_number: k, orphan: false, items: arr.map(row) }); else if (arr[0].dup) groups.push({ case_number: k, orphan: true, items: [row(arr[0])] }); });
+  groups.sort((a, b) => new Date(b.items[b.items.length - 1].created_at) - new Date(a.items[a.items.length - 1].created_at));
+  return { groups, total: groups.length };
+});
+add('POST', '/api/cases/:id/undup', ['admin'], async (c) => {
+  const cs = getCase(intId(c.params.id)); if (!cs) throw E(404, 'not_found');
+  cs.dup = 0; audit(c.user, 'dup_clear', cs, {}); await commitCase(cs, false); return { ok: true };
+});
 add('GET', '/api/cases', ALL, (c) => {
   const q = c.query; let archived = false;
   if (q.archived === '1') { if (c.user.role !== 'admin') throw E(403, 'forbidden'); archived = true; }
@@ -1181,9 +1199,9 @@ add('POST', '/api/cases', ['paramedic', 'admin'], async (c) => {
   const patient_name = clip(f.get('patient_name'), 100) || null, patient_id = normId(f.get('patient_id')) || null;
   const sec = resolveSecond(c.user, c.user.id, f.get('second_paramedic'), f.get('second_paramedic_other'));
   const files = await prepFiles(f);
-  if (DB.cases.some((x) => x.case_number === case_number)) throw E(409, DB.cases.some((x) => x.case_number === case_number && GST.includes(x.status)) ? 'golf_case_exists' : 'duplicate_case_number');
-  await lockNum(case_number);
-  const cs = { id: uid(), case_number, locked: 1, created_at: nowIso(), incident_at: parseIncident(f.get('incident_at'), c.user, nowIso()), ...lkFields(c, f), paramedic_id: c.user.id, paramedic_uid: c.user.uid, paramedic_name: c.user.name, timeline: [{ at: nowIso(), status: 'new', by: c.user.name }], visa_type, chief_complaint: chief, notes: notes || null, patient_name, patient_id, source, ...tf, report_no: case_number, patient_seq: 1, ...sec, status: 'new', arrived_at: null, status_updated_at: null, status_updated_by: null, closed_at: null, archived: 0, archived_at: null, archived_by: null };
+  const dupLocal = DB.cases.some((x) => x.case_number === case_number);
+  const lk = await lockNum(case_number); const isDup = dupLocal || lk === 'dup';
+  const cs = { id: uid(), case_number, locked: 1, ...(isDup ? { dup: 1, dup_at: nowIso() } : {}), created_at: nowIso(), incident_at: parseIncident(f.get('incident_at'), c.user, nowIso()), ...lkFields(c, f), paramedic_id: c.user.id, paramedic_uid: c.user.uid, paramedic_name: c.user.name, timeline: [{ at: nowIso(), status: 'new', by: c.user.name }], visa_type, chief_complaint: chief, notes: notes || null, patient_name, patient_id, source, ...tf, report_no: case_number, patient_seq: 1, ...sec, status: 'new', arrived_at: null, status_updated_at: null, status_updated_by: null, closed_at: null, archived: 0, archived_at: null, archived_by: null };
   DB.cases.push(cs); const ids = addAtts(cs, c.user, files);
   audit(c.user, 'case_create', cs, { visa_type, attachments: ids.length }); await commitCase(cs, true); broadcast('created', cs);
   return { case: out(cs) };
@@ -1235,7 +1253,7 @@ add('PATCH', '/api/cases/:id', ['paramedic', 'admin'], (c) => {
   if (b.patient_id !== undefined) upd.patient_id = normId(b.patient_id) || null;
   if (b.incident_at !== undefined && b.incident_at !== '') { const iv = parseIncident(b.incident_at, c.user, null); if (iv && Math.abs(new Date(iv) - new Date(cs.incident_at || cs.created_at)) > 60000) upd.incident_at = iv; }
   if (b.second_paramedic !== undefined) Object.assign(upd, resolveSecond(c.user, cs.paramedic_id, b.second_paramedic, b.second_paramedic_other));
-  if (b.case_number !== undefined && c.user.role === 'admin') { const v = clip(b.case_number, 30); if (!caseRx.test(v)) throw bad('invalid_case_number'); if (v !== cs.case_number && DB.cases.some((x) => x.case_number === v)) throw E(409, 'duplicate_case_number'); upd.case_number = v; if (!(cs.patient_seq > 1) && DB.cases.filter((x) => (x.report_no || x.case_number) === (cs.report_no || cs.case_number)).length === 1) upd.report_no = v; }
+  if (b.case_number !== undefined && c.user.role === 'admin') { const v = clip(b.case_number, 30); if (!caseRx.test(v)) throw bad('invalid_case_number'); upd.case_number = v; if (v !== cs.case_number) { const nd = DB.cases.some((x) => x.id !== cs.id && x.case_number === v) ? 1 : 0; if ((cs.dup ? 1 : 0) !== nd) upd.dup = nd; } if (!(cs.patient_seq > 1) && DB.cases.filter((x) => (x.report_no || x.case_number) === (cs.report_no || cs.case_number)).length === 1) upd.report_no = v; }
   const changes = {}; for (const [k, v] of Object.entries(upd)) if ((cs[k] ?? null) !== v) changes[k] = { from: k === 'incident_at' ? (cs.incident_at || cs.created_at) : (cs[k] ?? null), to: v };
   if (!Object.keys(changes).length) return { case: out(cs) };
   Object.entries(changes).forEach(([k, v]) => { cs[k] = v.to; }); if (changes.second_uid) DB.atts.filter((a) => a.case_id === cs.id).forEach((a) => { a.second_uid = cs.second_uid || null; }); audit(c.user, 'case_update', cs, { changes }); broadcast('updated', cs);
@@ -1416,14 +1434,14 @@ add('POST', '/api/hist/names/merge', ['admin'], (c) => {
 });
 
 // ===================== reports to other facilities (statistics only) =====================
-const ofOut = (x) => ({ id: x.id, case_number: x.case_number, created_at: x.created_at, paramedic_name: x.paramedic_name });
+const ofOut = (x) => ({ dup: x.dup ? 1 : 0, id: x.id, case_number: x.case_number, created_at: x.created_at, paramedic_name: x.paramedic_name });
 add('POST', '/api/ofac', ['paramedic', 'admin'], async (c) => {
   const case_number = clip(c.body.case_number, 30);
   if (!caseRx.test(case_number)) throw bad('invalid_case_number');
-  if (DB.cases.some((x) => x.case_number === case_number)) throw E(409, 'duplicate_case_number');
-  await lockNum(case_number);
+  const dupLocal = DB.cases.some((x) => x.case_number === case_number);
+  const lk = await lockNum(case_number);
   const u = c.user, t0 = nowIso();
-  const cs = { id: uid(), case_number, locked: 1, ofac: 1, created_at: t0, paramedic_id: u.id, paramedic_uid: u.uid, paramedic_name: u.name, second_paramedic_id: null, second_uid: null, second_paramedic_name: null, second_paramedic_other: 0,
+  const cs = { id: uid(), case_number, locked: 1, ofac: 1, ...(dupLocal || lk === 'dup' ? { dup: 1, dup_at: t0 } : {}), created_at: t0, paramedic_id: u.id, paramedic_uid: u.uid, paramedic_name: u.name, second_paramedic_id: null, second_uid: null, second_paramedic_name: null, second_paramedic_other: 0,
     visa_type: null, chief_complaint: '', notes: null, patient_name: null, patient_id: null, source: null, transport_team: null, receiving_team: null, handover_at: null, takeover_at: null, report_no: case_number, patient_seq: 1,
     timeline: [{ at: t0, status: 'new', by: u.name }], status: 'new', arrived_at: null, status_updated_at: null, status_updated_by: null, closed_at: null, archived: 0, archived_at: null, archived_by: null };
   DB.cases.push(cs); audit(u, 'ofac_create', cs, {});
@@ -2079,7 +2097,7 @@ async function lockNum(num) {
   const id = encodeURIComponent(num);
   try { await Promise.race([FB.set('casenums', id, { case_number: num, at: nowIso(), by: authUid }), sleep(8000)]); return true; }
   catch (e) {
-    if (e && e.code === 'permission-denied') { let d = null; try { d = await FB.get('casenums', id); } catch (_) { return false; } if (d) { if (d.by === authUid && !(await ownCaseExists(num))) return true; throw E(409, 'duplicate_case_number'); } }
+    if (e && e.code === 'permission-denied') { let d = null; try { d = await FB.get('casenums', id); } catch (_) { return false; } if (d) { if (d.by === authUid && !(await ownCaseExists(num))) return true; return 'dup'; } }
     return false;
   }
 }
@@ -2089,7 +2107,7 @@ async function backfillLocks() {
   try { await pool(jobs, 4); } catch (_) {}
   flush();
 }
-const gOut = (c) => ({ id: c.id, case_number: c.case_number, status: c.status, golf_id: c.golf_id, golf_name: c.golf_name, golf_at: c.golf_at, golf_dest: c.golf_dest, golf_facility: c.golf_facility || null, golf_handed_at: c.golf_handed_at || null, golf_recv_at: c.golf_recv_at || null, golf_recv_by: c.golf_recv_by || null, golf_team: c.golf_team || null, golf_hosp: c.golf_hosp || null, second_golf_id: c.second_golf_id || null, second_golf_name: c.second_golf_name || null, second_golf_other: c.second_golf_other || 0, paramedic_name: c.paramedic_name || null, created_at: c.created_at, arrived_at: c.arrived_at || null, status_updated_at: c.status_updated_at || null, closed_at: c.closed_at || null, archived: c.archived || 0, patient_name: c.patient_name || null });
+const gOut = (c) => ({ dup: c.dup ? 1 : 0, id: c.id, case_number: c.case_number, status: c.status, golf_id: c.golf_id, golf_name: c.golf_name, golf_at: c.golf_at, golf_dest: c.golf_dest, golf_facility: c.golf_facility || null, golf_handed_at: c.golf_handed_at || null, golf_recv_at: c.golf_recv_at || null, golf_recv_by: c.golf_recv_by || null, golf_team: c.golf_team || null, golf_hosp: c.golf_hosp || null, second_golf_id: c.second_golf_id || null, second_golf_name: c.second_golf_name || null, second_golf_other: c.second_golf_other || 0, paramedic_name: c.paramedic_name || null, created_at: c.created_at, arrived_at: c.arrived_at || null, status_updated_at: c.status_updated_at || null, closed_at: c.closed_at || null, archived: c.archived || 0, patient_name: c.patient_name || null });
 const gReached = (c) => !!c.arrived_at || ['received', 'discharged', 'admitted', 'icu', 'picu', 'cathlab', 'deceased'].includes(c.status);
 async function completeGolf(c, f) {
   const cs = getCase(intId(String(f.get('golf_id')))); if (!cs || !cs.golf || cs.archived) throw E(404, 'not_found');
@@ -2112,14 +2130,14 @@ add('POST', '/api/golf', ['golf', 'admin'], async (c) => {
   const b = c.body, case_number = clip(b.case_number, 30), dest = clip(b.dest, 12), facility = clip(b.facility, 120) || null;
   if (!caseRx.test(case_number)) throw bad('invalid_case_number');
   if (!GDEST.includes(dest)) throw bad('golf_dest_required');
-  if (DB.cases.some((x) => x.case_number === case_number)) throw E(409, 'duplicate_case_number');
   const team = clip(b.team, 4), hosp = clip(b.hosp, 8);
   if (!GTEAMS.includes(team)) throw bad('golf_team_required');
   if (!NOHOSP.includes(dest) && !GHOSP.includes(hosp)) throw bad('golf_hosp_required');
   const sg = resolveGolfSecond(c.user, b.second, b.second_other);
-  await lockNum(case_number);
+  const dupLocal = DB.cases.some((x) => x.case_number === case_number);
+  const lk = await lockNum(case_number);
   const u = c.user, t0 = nowIso();
-  const cs = { id: uid(), case_number, locked: 1, golf: 1, master_id: newMaster(), golf_uid: u.uid, golf_id: u.id, golf_name: u.name, golf_at: t0, golf_dest: dest, golf_facility: dest === 'other' ? facility : null, golf_team: team, golf_hosp: NOHOSP.includes(dest) ? null : hosp, golf_handed_at: null, golf_recv_at: null, golf_recv_by: null, ...sg,
+  const cs = { id: uid(), case_number, locked: 1, golf: 1, ...(dupLocal || lk === 'dup' ? { dup: 1, dup_at: t0 } : {}), master_id: newMaster(), golf_uid: u.uid, golf_id: u.id, golf_name: u.name, golf_at: t0, golf_dest: dest, golf_facility: dest === 'other' ? facility : null, golf_team: team, golf_hosp: NOHOSP.includes(dest) ? null : hosp, golf_handed_at: null, golf_recv_at: null, golf_recv_by: null, ...sg,
     created_at: t0, paramedic_id: null, paramedic_uid: null, paramedic_name: null, second_paramedic_id: null, second_uid: null, second_paramedic_name: null, second_paramedic_other: 0, visa_type: null, chief_complaint: '', notes: null, patient_name: null, patient_id: null, source: null,
     timeline: [{ at: t0, status: 'golf', by: u.name }], status: 'golf', arrived_at: null, status_updated_at: null, status_updated_by: null, closed_at: null, archived: 0, archived_at: null, archived_by: null };
   DB.cases.push(cs); audit(u, 'golf_create', cs, { dest, team, hosp: cs.golf_hosp }); broadcast('created', cs);
@@ -2139,7 +2157,16 @@ add('POST', '/api/golf/:id/handover', ['golf', 'admin'], (c) => {
   audit(c.user, 'golf_handover', cs, from !== dest ? { dest, from } : { dest }); broadcast('status', cs);
   return { case: gOut(cs) };
 });
-add('GET', '/api/golf/incoming', ['paramedic', 'admin'], (c) => ({ items: DB.cases.filter((x) => x.golf && !x.archived && (x.status === 'golf_handed' || (x.status === 'golf_recv' && x.paramedic_id === c.user.id))).sort((a, b) => (a.golf_handed_at < b.golf_handed_at ? -1 : 1)).map(gOut) }));
+add('POST', '/api/golf/clear-incoming', ['admin'], (c) => {
+  const t0 = nowIso(); let n = 0;
+  DB.cases.filter((x) => x.golf && !x.archived && !x.deleted && x.status === 'golf_handed').forEach((cs) => {
+    Object.assign(cs, { golf_recv_at: cs.golf_handed_at || t0, golf_recv_by: 'تسوية الإدارة', status: 'golf_recv' });
+    (cs.timeline = cs.timeline || []).push({ at: t0, status: 'golf_recv', by: c.user.name });
+    audit(c.user, 'golf_receive', cs, { bulk_clear: true }); broadcast('status', cs); n++;
+  });
+  return { cleared: n };
+});
+add('GET', '/api/golf/incoming', ['paramedic', 'admin'], (c) => ({ items: DB.cases.filter((x) => x.golf && !x.archived && (x.status === 'golf_handed' || (x.status === 'golf_recv' && x.paramedic_id === c.user.id))).sort((a, b) => (a.golf_handed_at < b.golf_handed_at ? 1 : -1)).map(gOut) }));
 add('POST', '/api/cases/:id/receive', ['paramedic', 'admin'], (c) => {
   const cs = getCase(intId(c.params.id)); if (!cs || !cs.golf || cs.archived) throw E(404, 'not_found');
   if (cs.status === 'golf_recv' && cs.paramedic_id === c.user.id) return { case: gOut(cs) };
@@ -2578,7 +2605,7 @@ async function dataCheck() {
 const srcL = (v) => v ? t('src_' + v) : '—';
 const VIS = ['Umrah', 'Tourist', 'Visit', 'Resident', 'Saudi', 'Unknown', 'Other'];
 const STS = ['new', 'received', 'discharged', 'admitted', 'icu', 'picu', 'cathlab', 'deceased'];
-const NAV = { paramedic: ['home', 'new', 'ofac', 'golfin', 'mine', 'status', 'myanns'], er: ['home', 'incoming', 'tracking', 'update', 'census', 'myanns'], admin: ['overview', 'cases', 'stats', 'saudit', 'links', 'anns', 'perf', 'deleted', 'annual', 'histarch', 'ofacadm', 'golf', 'reports', 'users', 'archive', 'audit', 'settings', 'backup', 'monthly'], golf: ['home', 'golfnew', 'golfmine', 'myanns'] };
+const NAV = { paramedic: ['home', 'new', 'ofac', 'golfin', 'mine', 'status', 'myanns'], er: ['home', 'incoming', 'tracking', 'update', 'census', 'myanns'], admin: ['overview', 'cases', 'stats', 'saudit', 'links', 'anns', 'perf', 'deleted', 'annual', 'histarch', 'ofacadm', 'golf', 'reports', 'users', 'archive', 'audit', 'settings', 'backup', 'monthly', 'dups'], golf: ['home', 'golfnew', 'golfmine', 'myanns'] };
 NAV.golflead = ['home', 'golflead', 'golfrep', 'golfnew', 'myanns'];
 const t = (k) => D[S.lang][k] ?? D.en[k] ?? k;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2707,10 +2734,10 @@ function initThemePicker() {
 function renderShell() {
   applyLang();
   const u = S.user, nav = navFor(u);
-  const GR = { paramedic: [['g_home', ['home']], ['g_reg', ['new', 'ofac']], ['g_my', ['mine', 'status', 'golfin']], ['g_comm', ['myanns']]], er: [['g_home', ['home']], ['g_work', ['incoming', 'tracking', 'update']], ['g_rep', ['census']], ['g_comm', ['myanns']]], admin: [['g_home', ['overview']], ['g_ops', ['cases', 'golf', 'links', 'ofacadm', 'archive']], ['g_stats', ['stats', 'annual', 'histarch', 'monthly', 'reports', 'saudit']], ['g_quality', ['perf', 'deleted', 'audit']], ['g_admin', ['anns', 'users', 'settings', 'vis', 'backup']]], golf: [['g_home', ['home']], ['g_golf', ['golfnew', 'golfmine']], ['g_comm', ['myanns']]], golflead: [['g_home', ['home']], ['g_golf', ['golflead', 'golfrep', 'golfnew']], ['g_comm', ['myanns']]] }[u.role === 'golf' && u.golf_lead ? 'golflead' : u.role] || [];
+  const GR = { paramedic: [['g_home', ['home']], ['g_reg', ['new', 'ofac']], ['g_my', ['mine', 'status', 'golfin']], ['g_comm', ['myanns']]], er: [['g_home', ['home']], ['g_work', ['incoming', 'tracking', 'update']], ['g_rep', ['census']], ['g_comm', ['myanns']]], admin: [['g_home', ['overview']], ['g_ops', ['cases', 'golf', 'links', 'ofacadm', 'archive']], ['g_stats', ['stats', 'annual', 'histarch', 'monthly', 'reports', 'saudit']], ['g_quality', ['perf', 'deleted', 'dups', 'audit']], ['g_admin', ['anns', 'users', 'settings', 'vis', 'backup']]], golf: [['g_home', ['home']], ['g_golf', ['golfnew', 'golfmine']], ['g_comm', ['myanns']]], golflead: [['g_home', ['home']], ['g_golf', ['golflead', 'golfrep', 'golfnew']], ['g_comm', ['myanns']]] }[u.role === 'golf' && u.golf_lead ? 'golflead' : u.role] || [];
   const seen = new Set(); GR.forEach((g) => g[1].forEach((n) => seen.add(n)));
   const rest = nav.filter((n) => !seen.has(n)); const groups = GR.map((g) => [g[0], g[1].filter((n) => nav.includes(n))]).filter((g) => g[1].length); if (rest.length) groups.push(['g_more', rest]);
-  const IC = { golflead: 'M5 21V4M5 4h11l-2 4 2 4H5', golfrep: 'M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6', vis: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5', home: 'M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6', new: 'M12 5v14M5 12h14', ofac: 'M4 3h16v18H4zM9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4', golfin: 'M5 21V4M5 4h11l-2 4 2 4H5', mine: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6', status: 'M3 12h4l3-8 4 16 3-8h4', myanns: 'M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4', incoming: 'M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4', tracking: 'M3 12h4l3-8 4 16 3-8h4', update: 'M5 12l4.5 4.5L19 7', census: 'M3 3v18h18M7 15v3M12 9v9M17 5v13', overview: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z', cases: 'M3 17V7a2 2 0 0 1 2-2h8v12M13 9h4l4 4v4h-2M9 17h4M8 8v4M6 10h4', stats: 'M3 3v18h18M7 15v3M12 9v9M17 5v13', saudit: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4', links: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1', anns: 'M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12', perf: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z', deleted: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6', annual: 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4', histarch: 'M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4', ofacadm: 'M4 3h16v18H4zM9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4', golf: 'M5 21V4M5 4h11l-2 4 2 4H5', reports: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6', users: 'M9 11a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 12a2.5 2.5 0 1 0 0-5M17 14c2.5 0 4 1.8 4 4.5', archive: 'M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4', audit: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', backup: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6', monthly: 'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4M8 14h3M13 14h3', settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1', golfnew: 'M12 5v14M5 12h14', golfmine: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6' };
+  const IC = { dups: 'M8 7h10v12H8zM6 17V5h10', golflead: 'M5 21V4M5 4h11l-2 4 2 4H5', golfrep: 'M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6', vis: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5', home: 'M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6', new: 'M12 5v14M5 12h14', ofac: 'M4 3h16v18H4zM9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4', golfin: 'M5 21V4M5 4h11l-2 4 2 4H5', mine: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6', status: 'M3 12h4l3-8 4 16 3-8h4', myanns: 'M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4', incoming: 'M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4', tracking: 'M3 12h4l3-8 4 16 3-8h4', update: 'M5 12l4.5 4.5L19 7', census: 'M3 3v18h18M7 15v3M12 9v9M17 5v13', overview: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z', cases: 'M3 17V7a2 2 0 0 1 2-2h8v12M13 9h4l4 4v4h-2M9 17h4M8 8v4M6 10h4', stats: 'M3 3v18h18M7 15v3M12 9v9M17 5v13', saudit: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4', links: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1', anns: 'M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12', perf: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z', deleted: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6', annual: 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4', histarch: 'M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4', ofacadm: 'M4 3h16v18H4zM9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4', golf: 'M5 21V4M5 4h11l-2 4 2 4H5', reports: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6', users: 'M9 11a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 12a2.5 2.5 0 1 0 0-5M17 14c2.5 0 4 1.8 4 4.5', archive: 'M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4', audit: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', backup: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6', monthly: 'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4M8 14h3M13 14h3', settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1', golfnew: 'M12 5v14M5 12h14', golfmine: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6' };
   const svg = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n] || IC.mine}"/></svg>`;
   const badge = (n, suf) => (n === 'incoming' ? `<span class="badge-n" id="inb${suf}" hidden>0</span>` : n === 'golfin' ? `<span class="badge-n" id="gib${suf}" hidden>0</span>` : '');
   const link = (n) => `<a href="#${n}" data-nav="${n}">${svg(n)}<span>${esc(t('nav_' + n))}</span>${badge(n, '')}</a>`;
@@ -2791,8 +2818,9 @@ function pagerHtml(key, total, off, lim) {
   if (total <= lim) return `<div class="pager">${esc(t('total'))}: ${total}</div>`;
   return `<div class="pager"><button class="btn sec sm" data-pg="${key}:-1" ${off <= 0 ? 'disabled' : ''}>${esc(t('prev'))}</button><span>${off + 1}–${Math.min(off + lim, total)} ${esc(t('of'))} ${total}</span><button class="btn sec sm" data-pg="${key}:1" ${off + lim >= total ? 'disabled' : ''}>${esc(t('next'))}</button></div>`;
 }
+const dupB = (c) => (c && c.dup ? `<span class="dupb">${esc(t('dup_badge'))}</span>` : '');
 function caseCard(c, extra = '') {
-  return `<div class="case s-${c.status}" data-open="${c.id}"><div class="case-h"><b>#${esc(cnum(c))}</b>${stB(c.status)}</div><p>${esc(c.chief_complaint)}</p>
+  return `<div class="case s-${c.status}" data-open="${c.id}"><div class="case-h"><b>#${esc(cnum(c))}</b>${dupB(c)}${stB(c.status)}</div><p>${esc(c.chief_complaint)}</p>
   <div class="meta">${c.golf ? `<span class="gpill">${esc(t('g_badge'))}</span>` : ''}${c.patient_name ? `<span>👤 ${esc(c.patient_name)}</span>` : ''}<span>${esc(visaL(c.visa_type))}</span>${c.source ? `<span>📍 ${esc(srcL(c.source))}</span>` : ''}${c.transport_team ? `<span>🚑 ${esc(trL(c.transport_team))}</span>` : ''}<span>${esc(c.paramedic_name)}${c.second_paramedic_name ? ' + ' + esc(c.second_paramedic_name) : ''}</span><span>${esc(fmtDT(c.created_at))}</span>${c.att_count ? `<span>📎 ${c.att_count}</span>` : ''}</div>${extra}</div>`;
 }
 function steps(c) {
@@ -2805,7 +2833,7 @@ function quickButtons(c) {
 }
 function casesTable(items, o = {}) {
   if (!items.length) return `<div class="empty">${esc(t('none'))}</div>`;
-  return `<div class="tw"><table><thead><tr><th>${esc(t('f_case_number'))}</th><th>${esc(t('f_created'))}</th><th>${esc(t('f_paramedic'))}</th><th>${esc(t('f_visa'))}</th><th>${esc(t('f_pname'))}</th><th>${esc(t('f_complaint'))}</th><th>${esc(t('f_status'))}</th><th>${esc(t('f_updated'))}</th>${o.archive ? `<th>${esc(t('f_archived_at'))}</th>` : ''}<th>📎</th></tr></thead><tbody>${items.map((c) => `<tr class="click" data-open="${c.id}"><td class="nw"><b>#${esc(c.case_number)}</b>${c.golf ? ' ⛳' : ''}</td><td class="nw">${esc(fmtDT(c.created_at))}</td><td>${esc(c.paramedic_name)}${c.second_paramedic_name ? '<br><small>+ ' + esc(c.second_paramedic_name) + '</small>' : ''}</td><td>${esc(visaL(c.visa_type))}</td><td>${esc(c.patient_name || '')}</td><td>${esc(c.chief_complaint)}</td><td>${stB(c.status)}</td><td class="nw">${esc(fmtDT(c.status_updated_at))}${c.status_updated_by ? `<br><small>${esc(c.status_updated_by)}</small>` : ''}</td>${o.archive ? `<td class="nw">${esc(fmtDT(c.archived_at))}<br><small>${esc(c.archived_by || '')}</small></td>` : ''}<td>${c.att_count || ''}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="tw"><table><thead><tr><th>${esc(t('f_case_number'))}</th><th>${esc(t('f_created'))}</th><th>${esc(t('f_paramedic'))}</th><th>${esc(t('f_visa'))}</th><th>${esc(t('f_pname'))}</th><th>${esc(t('f_complaint'))}</th><th>${esc(t('f_status'))}</th><th>${esc(t('f_updated'))}</th>${o.archive ? `<th>${esc(t('f_archived_at'))}</th>` : ''}<th>📎</th></tr></thead><tbody>${items.map((c) => `<tr class="click" data-open="${c.id}"><td class="nw"><b>#${esc(c.case_number)}</b>${c.golf ? ' ⛳' : ''}${dupB(c)}</td><td class="nw">${esc(fmtDT(c.created_at))}</td><td>${esc(c.paramedic_name)}${c.second_paramedic_name ? '<br><small>+ ' + esc(c.second_paramedic_name) + '</small>' : ''}</td><td>${esc(visaL(c.visa_type))}</td><td>${esc(c.patient_name || '')}</td><td>${esc(c.chief_complaint)}</td><td>${stB(c.status)}</td><td class="nw">${esc(fmtDT(c.status_updated_at))}${c.status_updated_by ? `<br><small>${esc(c.status_updated_by)}</small>` : ''}</td>${o.archive ? `<td class="nw">${esc(fmtDT(c.archived_at))}<br><small>${esc(c.archived_by || '')}</small></td>` : ''}<td>${c.att_count || ''}</td></tr>`).join('')}</tbody></table></div>`;
 }
 // generic cases list page
 function casesView(key, cfg) {
@@ -2858,7 +2886,7 @@ VIEWS.new = async (main) => {
     for (const f of file.files) if (f.size > 10 * 1024 * 1024) return (err.textContent = t('err_file_too_large'));
     const fd = new FormData(e.target); fd.delete('files'); for (const f of file.files) fd.append('files', f, f.name);
     const b = $('#nb'); b.disabled = true;
-    try { const rr = await api('POST', '/api/cases', fd); toast(t('case_sent'), 'ok'); S.view0 = 'mine'; route(); if (rr && rr.case) shareDialog(rr.case); }
+    try { const rr = await api('POST', '/api/cases', fd); if (rr && rr.case && rr.case.dup) toast(t('dup_saved'), 'err'); else toast(t('case_sent'), 'ok'); S.view0 = 'mine'; route(); if (rr && rr.case) shareDialog(rr.case); }
     catch (er) { err.textContent = errText(er); b.disabled = false; }
   };
 };
@@ -3280,7 +3308,7 @@ function renderCase(st, load, draw) {
   const canStatus = (u.role === 'er' || u.role === 'admin') && !c.archived;
   const canEdit = !c.archived && (u.role === 'admin' || (u.role === 'paramedic' && c.status === 'new'));
   const reload = async () => { if (await load()) draw(); if (S.refresh) S.refresh(); refreshBadge(); };
-  m.title.innerHTML = `#${esc(cnum(c))} ${stB(c.status)}`;
+  m.title.innerHTML = `#${esc(cnum(c))} ${stB(c.status)} ${dupB(c)}`;
   const imgs = d.attachments.filter((a) => a.mime.startsWith('image/') && a.mime !== 'image/heic');
   const atts = d.attachments.map((a) => {
     const img = a.mime.startsWith('image/') && a.mime !== 'image/heic';
@@ -3363,7 +3391,7 @@ VIEWS.golfnew = async (main) => {
   f.second.onchange = () => { const on = f.second.value === 'other'; $('#gsec2').hidden = !on; f.second_other.required = on; };
   f.onsubmit = async (e) => {
     e.preventDefault(); $('#ge').textContent = ''; const b = $('#gb'); b.disabled = true;
-    try { await api('POST', '/api/golf', { case_number: f.case_number.value.trim(), dest: f.dest.value, facility: f.facility.value, team: f.team.value, hosp: G15.hospVal(f, 'hosp'), second: f.second.value, second_other: f.second_other.value }); toast(t('g_created'), 'ok'); S.view0 = 'golfmine'; route(); }
+    try { const gr = await api('POST', '/api/golf', { case_number: f.case_number.value.trim(), dest: f.dest.value, facility: f.facility.value, team: f.team.value, hosp: G15.hospVal(f, 'hosp'), second: f.second.value, second_other: f.second_other.value }); if (gr && gr.case && gr.case.dup) toast(t('dup_saved'), 'err'); else toast(t('g_created'), 'ok'); S.view0 = 'golfmine'; route(); }
     catch (er) { $('#ge').textContent = errText(er); b.disabled = false; }
   };
 };
@@ -3412,7 +3440,7 @@ function golfSheets(d) {
 VIEWS.golf = async (main) => {
   const f0 = S.f.golf || {};
   main.innerHTML = `<h1>⛳ ${esc(t('nav_golf'))}</h1><form class="card filters" id="ff-golf"><div><label>${esc(t('f_from'))}</label><input type="date" name="from" value="${esc(f0.from || '')}"></div><div><label>${esc(t('f_to'))}</label><input type="date" name="to" value="${esc(f0.to || '')}"></div><div><label>${esc(t('g_staff'))}</label><select name="golfer" id="ggs"><option value="">${esc(t('f_all'))}</option></select></div><div><label>${esc(t('g_dest'))}</label><select name="dest"><option value="">${esc(t('f_all'))}</option>${opts(GDS, gDestL, f0.dest)}</select></div><div class="btns"><button class="btn">${esc(t('apply'))}</button><button type="button" class="btn sec" data-reset="golf">${esc(t('reset'))}</button></div></form>
-  <div class="row" style="margin-bottom:12px"><button class="btn sec" id="gx">⬇ ${esc(t('x_excel'))}</button></div><div id="gs"><div class="empty">${esc(t('loading'))}</div></div>`;
+  <div class="row" style="margin-bottom:12px"><button class="btn sec" id="gx">⬇ ${esc(t('x_excel'))}</button>${S.user && S.user.role === 'admin' ? `<button class="btn warn" id="gclr">${esc(t('gclr_btn'))}</button>` : ''}</div><div id="gs"><div class="empty">${esc(t('loading'))}</div></div>`;
   let last = null;
   const load = async () => {
     const d = await api('GET', '/api/golf/cases?' + qs(S.f.golf || {})); last = d; const el = $('#gs'); if (!el) return;
@@ -3427,6 +3455,9 @@ VIEWS.golf = async (main) => {
       + `<h2>${esc(t('g_cases'))} (${d.items.length})</h2>${d.items.length ? `<div class="tw"><table><thead><tr><th>${esc(t('f_case_number'))}</th><th>${esc(t('g_staff'))}</th><th>${esc(t('g_dest'))}</th><th>${esc(t('g_at'))}</th><th>${esc(t('g_handed_at'))}</th><th>${esc(t('g_recv_by'))}</th><th>${esc(t('g_stage'))}</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<div class="empty">${esc(t('none'))}</div>`}`;
   };
   wireFilters('golf', load); S.refresh = load;
+  if ($('#gclr')) $('#gclr').onclick = async () => {
+      try { const d0 = await api('GET', '/api/golf/incoming'); const n0 = d0.items.filter((x) => x.status === 'golf_handed').length; if (!n0) return toast(t('gclr_none'), 'ok'); if (!(await askConfirm(t('gclr_ask').replace('{n}', n0)))) return; const r = await api('POST', '/api/golf/clear-incoming', {}); toast(t('gclr_done').replace('{n}', r.cleared), 'ok'); load(); } catch (e) { toast(errText(e), 'err'); }
+    };
   $('#gx').onclick = async () => {
     try {
       const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; if (!dl) return toast(t('x_unavail'), 'err');
@@ -4541,7 +4572,7 @@ const G15 = (() => {
       + `<div><label>${esc(t('g_dest'))}</label><select name="dest"><option value="">${esc(t('f_all'))}</option>${opts(GDS, gDestL, f0.dest)}</select></div>`
       + `<div><label>${esc(X('جهة نقل الحالة', 'Transfer destination'))}</label><select name="hosp"><option value="">${esc(t('f_all'))}</option><option value="private" ${f0.hosp === 'private' ? 'selected' : ''}>🟢 ${esc(hs('private'))}</option><option value="gov" ${f0.hosp === 'gov' ? 'selected' : ''}>🔴 ${esc(hs('gov'))}</option></select></div>`
       + `<div class="btns"><button class="btn">${esc(t('apply'))}</button><button type="button" class="btn sec" data-reset="golf">${esc(t('reset'))}</button></div></form>`
-      + `<div class="row" style="margin-bottom:12px"><button class="btn sec" id="gqt">${esc(X('اليوم', 'Today'))}</button><button class="btn sec" id="gqm">${esc(X('هذا الشهر', 'This month'))}</button><button class="btn sec" id="gqa">${esc(X('الكل', 'All'))}</button><button class="btn sec" id="gx">⬇ ${esc(t('x_excel'))}</button></div><div id="gs"><div class="empty">${esc(t('loading'))}</div></div>`;
+      + `<div class="row" style="margin-bottom:12px"><button class="btn sec" id="gqt">${esc(X('اليوم', 'Today'))}</button><button class="btn sec" id="gqm">${esc(X('هذا الشهر', 'This month'))}</button><button class="btn sec" id="gqa">${esc(X('الكل', 'All'))}</button><button class="btn sec" id="gx">⬇ ${esc(t('x_excel'))}</button>${S.user && S.user.role === 'admin' ? `<button class="btn warn" id="gclr">${esc(t('gclr_btn'))}</button>` : ''}</div><div id="gs"><div class="empty">${esc(t('loading'))}</div></div>`;
     let last = null;
     const load = async () => {
       const d = await api('GET', '/api/golf/cases?' + qs(S.f.golf || {})); last = d; const el = $('#gs'); if (!el) return;
@@ -4585,6 +4616,9 @@ const G15 = (() => {
     $('#gqt').onclick = () => setRange(today(), today());
     $('#gqm').onclick = () => setRange(today().slice(0, 8) + '01', today());
     $('#gqa').onclick = () => setRange('', '');
+    if ($('#gclr')) $('#gclr').onclick = async () => {
+      try { const d0 = await api('GET', '/api/golf/incoming'); const n0 = d0.items.filter((x) => x.status === 'golf_handed').length; if (!n0) return toast(t('gclr_none'), 'ok'); if (!(await askConfirm(t('gclr_ask').replace('{n}', n0)))) return; const r = await api('POST', '/api/golf/clear-incoming', {}); toast(t('gclr_done').replace('{n}', r.cleared), 'ok'); load(); } catch (e) { toast(errText(e), 'err'); }
+    };
     $('#gx').onclick = async () => {
       try {
         const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; if (!dl) return toast(t('x_unavail'), 'err');
@@ -5036,6 +5070,17 @@ const ANN = (() => {
 window.ANN = ANN;
 VIEWS.anns = ANN.adminView;
 VIEWS.myanns = ANN.myView;
+VIEWS.dups = async (main) => {
+  const GSU = ['golf', 'golf_handed', 'golf_recv', 'golf_done'], sl = (s) => { const v = t('st_' + s); return v === 'st_' + s ? s : v; };
+  main.innerHTML = `<h1>${esc(t('nav_dups'))}</h1><div class="card"><div class="hint">${esc(t('dup_hint'))}</div></div><div id="dpl"><div class="empty">${esc(t('loading'))}</div></div>`;
+  const load = async () => {
+    let D; try { D = await api('GET', '/api/dups'); } catch (e) { $('#dpl').innerHTML = `<div class="err-msg">${esc(errText(e))}</div>`; return; }
+    $('#dpl').innerHTML = D.groups.length ? D.groups.map((g) => `<div class="card"><div class="row" style="justify-content:space-between;gap:8px;align-items:center"><b dir="ltr">#${esc(g.case_number)}</b><span class="dupb">${esc(g.orphan ? t('dup_orphan') : t('dup_times').replace('{n}', g.items.length))}</span></div>${g.items.map((x, i) => `<div class="row" style="gap:8px;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid rgba(128,128,128,.25)"><div><div>${i === 0 && !g.orphan ? `<b>${esc(t('dup_orig'))}</b> · ` : ''}${esc(fmtDT(x.created_at))} · ${esc(x.who || '—')}</div><div class="hint">${esc(sl(x.status))}${x.golf ? ' · ⛳ ' + esc(t('dup_golf')) : ''}${x.ofac ? ' · ' + esc(t('dup_ofac')) : ''}${x.archived ? ' · ' + esc(t('dup_arch')) : ''}${x.patient_name ? ' · ' + esc(x.patient_name) : ''}${x.dup ? ' · <span class="dupb">' + esc(t('dup_badge')) + '</span>' : ''}</div></div><div class="row" style="gap:6px">${x.ofac || GSU.includes(x.status) ? '' : `<button class="btn sm sec dpo" data-id="${x.id}">${esc(t('dup_open'))}</button>`}${x.dup ? `<button class="btn sm dpc" data-id="${x.id}">${esc(t('dup_clear'))}</button>` : ''}</div></div>`).join('')}</div>`).join('') : `<div class="empty">${esc(t('dup_none'))}</div>`;
+    $$('.dpo', $('#dpl')).forEach((b) => { b.onclick = () => openCase(+b.dataset.id); });
+    $$('.dpc', $('#dpl')).forEach((b) => { b.onclick = async () => { try { await api('POST', `/api/cases/${b.dataset.id}/undup`, {}); toast(t('dup_cleared'), 'ok'); load(); } catch (e) { toast(errText(e), 'err'); } }; });
+  };
+  S.refresh = load; await load();
+};
 VIEWS.golflead = (main) => G15.view(main);
 VIEWS.golfrep = async (main) => {
   main.innerHTML = `<h1>${esc(t('nav_golfrep'))}</h1>` + G15.card();

@@ -911,6 +911,8 @@ Object.assign(I18N.ar,{dup_badge:'بلاغ مكرر',dup_saved:'تم حفظ ال
 Object.assign(I18N.en,{dup_badge:'Duplicate report',dup_saved:'Saved – but this report number is a duplicate',nav_dups:'Duplicate Reports',dup_hint:'Every report number registered more than once. Duplicates are saved and marked in red.',dup_none:'No duplicate reports',dup_orphan:'Duplicate – original not visible',dup_times:'{n} times',dup_orig:'First',dup_open:'Open',dup_clear:'Not a duplicate',dup_cleared:'Mark removed',dup_golf:'Golf',dup_ofac:'Other facility',dup_arch:'Archived'});
 Object.assign(I18N.ar,{gclr_btn:'تصفير الواردة من الجولف',gclr_none:'لا توجد بلاغات واردة معلّقة',gclr_ask:'سيتم اعتبار {n} بلاغ واردة من الجولف «مستلمة» وتختفي من صفحة المسعفين. متابعة؟',gclr_done:'تم تصفير {n} بلاغ'});
 Object.assign(I18N.en,{gclr_btn:'Clear incoming golf',gclr_none:'No pending incoming reports',gclr_ask:'{n} incoming golf reports will be marked as received and disappear from the paramedics page. Continue?',gclr_done:'{n} reports cleared'});
+Object.assign(I18N.ar,{nav_staffst:'الموظفين'});
+Object.assign(I18N.en,{nav_staffst:'Staff'});
 Object.assign(I18N.ar,{nav_golflead:'إدارة القولف',nav_golfrep:'سنسس القولف',u_golf_lead:'مسؤول القولف (صفحة إدارة القولف)'});
 Object.assign(I18N.en,{nav_golflead:'Golf Management',nav_golfrep:'Golf Census',u_golf_lead:'Golf lead (golf management page)'});
 Object.assign(I18N.ar,{nav_home:'الرئيسية',gh_save:'حفظ',gh_saved:'تم حفظ المستهدف الشهري',gh_bad:'اكتب رقماً صحيحاً من 1 إلى 100000',gh_upd:'آخر تحديث',gh_wait:'بانتظار تحديث الإدارة',gh_edit:'المستهدف الشهري',a_goal_update:'تعديل المستهدف الشهري',gh_set_hint:'يظهر هذا الرقم في مؤشر الأداء الشهري لجميع الفئات، ويمكن تعديله في أي وقت.'});
@@ -1175,6 +1177,30 @@ add('POST', '/api/login', null, async (c) => {
 add('POST', '/api/logout', ALL, async (c) => { audit(c.user, 'logout'); await flushNow(); try { await FB.signOut(); } catch (_) {} detach(); });
 add('GET', '/api/me', ALL, (c) => ({ user: pub(c.user) }));
 add('GET', '/api/meta', ALL, (c) => ({ visa_types: VISA, statuses: STATUSES, closed: CLOSED, tz_offset_min: TZ, now: nowIso(), settings: c.user.role === 'admin' ? { ...DB.settings } : undefined }));
+add('GET', '/api/staffstats', ['admin'], (c) => {
+  const q = c.query || {}, SG = ['haram', 'quba', 'clinic', 'carts', 'other'], sg = SG.includes(q.sgroup) ? q.sgroup : '';
+  const rows = DB.cases.filter(filt({ from: q.from, to: q.to, sgroup: sg || undefined }, c.user));
+  const inR = (x) => { const d = localDay(x.incident_at || x.golf_at || x.created_at); return !(isDate(q.from) && d < q.from) && !(isDate(q.to) && d > q.to); };
+  const ids = new Set(rows.map((x) => x.id)), masters = new Set(rows.map((x) => masterOf(x)));
+  const extra = DB.cases.filter((x) => x.golf && !x.deleted && !x.ofac && !ids.has(x.id) && inR(x) && (!sg || gOf(x.source || 'carts') === sg));
+  const total = rows.length + extra.filter((x) => !masters.has(masterOf(x))).length;
+  const P = new Map();
+  DB.users.filter((u) => (u.role === 'paramedic' || u.role === 'golf') && u.id).forEach((u) => P.set(u.id, { id: u.id, name: u.name, role: u.role, active: u.active ? 1 : 0, total: 0, visa: {}, st: {} }));
+  const credit = (x, uids) => {
+    new Set(uids.filter(Boolean)).forEach((id) => {
+      const p = P.get(id); if (!p) return;
+      p.total++; const v = x.visa_type || 'Unknown'; p.visa[v] = (p.visa[v] || 0) + 1;
+      const b = GST.includes(x.status) ? 'pending' : x.status; p.st[b] = (p.st[b] || 0) + 1;
+    });
+  };
+  rows.forEach((x) => credit(x, [x.paramedic_id, x.second_paramedic_id].concat(x.golf ? [x.golf_id, x.second_golf_id] : [])));
+  extra.forEach((x) => credit(x, [x.golf_id, x.second_golf_id]));
+  const people = [...P.values()].filter((p) => p.total > 0 || p.active).map((p) => {
+    const s2 = p.st, adm = (s2.admitted || 0) + (s2.icu || 0) + (s2.picu || 0) + (s2.cathlab || 0);
+    return { ...p, share: total ? Math.round((p.total / total) * 1000) / 10 : 0, adm, ward: s2.admitted || 0, icu: (s2.icu || 0) + (s2.picu || 0), cath: s2.cathlab || 0, disch: s2.discharged || 0, dead: s2.deceased || 0, open: (s2.new || 0) + (s2.received || 0) + (s2.pending || 0), admRate: p.total ? Math.round((adm / p.total) * 1000) / 10 : 0 };
+  }).sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+  return { total, people };
+});
 add('GET', '/api/dups', ['admin'], (c) => {
   const live = DB.cases.filter((x) => !x.deleted), by = new Map();
   live.filter((x) => (x.patient_seq || 1) <= 1).forEach((x) => { if (!by.has(x.case_number)) by.set(x.case_number, []); by.get(x.case_number).push(x); });
@@ -2616,8 +2642,8 @@ async function dataCheck() {
 const srcL = (v) => v ? t('src_' + v) : '—';
 const VIS = ['Umrah', 'Tourist', 'Visit', 'Resident', 'Saudi', 'Unknown', 'Other'];
 const STS = ['new', 'received', 'discharged', 'admitted', 'icu', 'picu', 'cathlab', 'deceased'];
-const NAV = { paramedic: ['home', 'new', 'ofac', 'golfin', 'mine', 'status', 'myanns'], er: ['home', 'incoming', 'tracking', 'update', 'census', 'myanns'], admin: ['overview', 'cases', 'stats', 'saudit', 'links', 'anns', 'perf', 'deleted', 'annual', 'histarch', 'ofacadm', 'golf', 'reports', 'users', 'archive', 'audit', 'settings', 'backup', 'monthly', 'dups'], golf: ['home', 'golfnew', 'golfmine', 'myanns'] };
-NAV.golflead = ['home', 'golflead', 'golfrep', 'golfnew', 'myanns'];
+const NAV = { paramedic: ['home', 'new', 'ofac', 'golfin', 'mine', 'status', 'myanns'], er: ['home', 'incoming', 'tracking', 'update', 'census', 'myanns'], admin: ['overview', 'cases', 'stats', 'saudit', 'links', 'anns', 'perf', 'deleted', 'annual', 'histarch', 'ofacadm', 'golf', 'reports', 'users', 'archive', 'audit', 'settings', 'backup', 'monthly', 'dups', 'staffst'], golf: ['home', 'golfnew', 'golfmine', 'myanns'] };
+NAV.golflead = ['home', 'golflead', 'golfrep', 'golfnew', 'golfmine', 'myanns'];
 const t = (k) => D[S.lang][k] ?? D.en[k] ?? k;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = (s, r = document) => r.querySelector(s);
@@ -2745,14 +2771,14 @@ function initThemePicker() {
 function renderShell() {
   applyLang();
   const u = S.user, nav = navFor(u);
-  const GR = { paramedic: [['g_home', ['home']], ['g_reg', ['new', 'ofac']], ['g_my', ['mine', 'status', 'golfin']], ['g_comm', ['myanns']]], er: [['g_home', ['home']], ['g_work', ['incoming', 'tracking', 'update']], ['g_rep', ['census']], ['g_comm', ['myanns']]], admin: [['g_home', ['overview']], ['g_ops', ['cases', 'golf', 'links', 'ofacadm', 'archive']], ['g_stats', ['stats', 'annual', 'histarch', 'monthly', 'reports', 'saudit']], ['g_quality', ['perf', 'deleted', 'dups', 'audit']], ['g_admin', ['anns', 'users', 'settings', 'vis', 'backup']]], golf: [['g_home', ['home']], ['g_golf', ['golfnew', 'golfmine']], ['g_comm', ['myanns']]], golflead: [['g_home', ['home']], ['g_golf', ['golflead', 'golfrep', 'golfnew']], ['g_comm', ['myanns']]] }[u.role === 'golf' && u.golf_lead ? 'golflead' : u.role] || [];
+  const GR = { paramedic: [['g_home', ['home']], ['g_reg', ['new', 'ofac']], ['g_my', ['mine', 'status', 'golfin']], ['g_comm', ['myanns']]], er: [['g_home', ['home']], ['g_work', ['incoming', 'tracking', 'update']], ['g_rep', ['census']], ['g_comm', ['myanns']]], admin: [['g_home', ['overview']], ['g_ops', ['cases', 'golf', 'links', 'ofacadm', 'archive']], ['g_stats', ['stats', 'staffst', 'annual', 'histarch', 'monthly', 'reports', 'saudit']], ['g_quality', ['perf', 'deleted', 'dups', 'audit']], ['g_admin', ['anns', 'users', 'settings', 'vis', 'backup']]], golf: [['g_home', ['home']], ['g_golf', ['golfnew', 'golfmine']], ['g_comm', ['myanns']]], golflead: [['g_home', ['home']], ['g_golf', ['golflead', 'golfrep', 'golfnew', 'golfmine']], ['g_comm', ['myanns']]] }[u.role === 'golf' && u.golf_lead ? 'golflead' : u.role] || [];
   const seen = new Set(); GR.forEach((g) => g[1].forEach((n) => seen.add(n)));
   const rest = nav.filter((n) => !seen.has(n)); const groups = GR.map((g) => [g[0], g[1].filter((n) => nav.includes(n))]).filter((g) => g[1].length); if (rest.length) groups.push(['g_more', rest]);
-  const IC = { dups: 'M8 7h10v12H8zM6 17V5h10', golflead: 'M5 21V4M5 4h11l-2 4 2 4H5', golfrep: 'M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6', vis: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5', home: 'M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6', new: 'M12 5v14M5 12h14', ofac: 'M4 3h16v18H4zM9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4', golfin: 'M5 21V4M5 4h11l-2 4 2 4H5', mine: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6', status: 'M3 12h4l3-8 4 16 3-8h4', myanns: 'M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4', incoming: 'M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4', tracking: 'M3 12h4l3-8 4 16 3-8h4', update: 'M5 12l4.5 4.5L19 7', census: 'M3 3v18h18M7 15v3M12 9v9M17 5v13', overview: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z', cases: 'M3 17V7a2 2 0 0 1 2-2h8v12M13 9h4l4 4v4h-2M9 17h4M8 8v4M6 10h4', stats: 'M3 3v18h18M7 15v3M12 9v9M17 5v13', saudit: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4', links: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1', anns: 'M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12', perf: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z', deleted: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6', annual: 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4', histarch: 'M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4', ofacadm: 'M4 3h16v18H4zM9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4', golf: 'M5 21V4M5 4h11l-2 4 2 4H5', reports: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6', users: 'M9 11a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 12a2.5 2.5 0 1 0 0-5M17 14c2.5 0 4 1.8 4 4.5', archive: 'M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4', audit: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', backup: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6', monthly: 'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4M8 14h3M13 14h3', settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1', golfnew: 'M12 5v14M5 12h14', golfmine: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6' };
+  const IC = { staffst: 'M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 11a2.5 2.5 0 100-5M18 14c2 .5 3.5 2.5 3.5 5', dups: 'M8 7h10v12H8zM6 17V5h10', golflead: 'M5 21V4M5 4h11l-2 4 2 4H5', golfrep: 'M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6', vis: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5', home: 'M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6', new: 'M12 5v14M5 12h14', ofac: 'M4 3h16v18H4zM9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4', golfin: 'M5 21V4M5 4h11l-2 4 2 4H5', mine: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6', status: 'M3 12h4l3-8 4 16 3-8h4', myanns: 'M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4', incoming: 'M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4', tracking: 'M3 12h4l3-8 4 16 3-8h4', update: 'M5 12l4.5 4.5L19 7', census: 'M3 3v18h18M7 15v3M12 9v9M17 5v13', overview: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z', cases: 'M3 17V7a2 2 0 0 1 2-2h8v12M13 9h4l4 4v4h-2M9 17h4M8 8v4M6 10h4', stats: 'M3 3v18h18M7 15v3M12 9v9M17 5v13', saudit: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4', links: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1', anns: 'M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12', perf: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z', deleted: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6', annual: 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4', histarch: 'M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4', ofacadm: 'M4 3h16v18H4zM9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4', golf: 'M5 21V4M5 4h11l-2 4 2 4H5', reports: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6', users: 'M9 11a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 12a2.5 2.5 0 1 0 0-5M17 14c2.5 0 4 1.8 4 4.5', archive: 'M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4', audit: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', backup: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6', monthly: 'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4M8 14h3M13 14h3', settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1', golfnew: 'M12 5v14M5 12h14', golfmine: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6' };
   const svg = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n] || IC.mine}"/></svg>`;
   const badge = (n, suf) => (n === 'incoming' ? `<span class="badge-n" id="inb${suf}" hidden>0</span>` : n === 'golfin' ? `<span class="badge-n" id="gib${suf}" hidden>0</span>` : '');
   const link = (n) => `<a href="#${n}" data-nav="${n}">${svg(n)}<span>${esc(t('nav_' + n))}</span>${badge(n, '')}</a>`;
-  const BN = { paramedic: ['home', 'new', 'ofac', 'mine', 'golfin'], er: ['home', 'incoming', 'tracking', 'update', 'census'], admin: ['overview', 'cases', 'stats', 'anns'], golf: ['home', 'golfnew', 'golfmine', 'myanns'], golflead: ['home', 'golflead', 'golfrep', 'golfnew'] }[u.role === 'golf' && u.golf_lead ? 'golflead' : u.role].filter((n) => nav.includes(n));
+  const BN = { paramedic: ['home', 'new', 'ofac', 'mine', 'golfin'], er: ['home', 'incoming', 'tracking', 'update', 'census'], admin: ['overview', 'cases', 'stats', 'anns'], golf: ['home', 'golfnew', 'golfmine', 'myanns'], golflead: ['home', 'golflead', 'golfnew', 'golfmine', 'golfrep'] }[u.role === 'golf' && u.golf_lead ? 'golflead' : u.role].filter((n) => nav.includes(n));
   $('#app').className = 'shell';
   $('#app').innerHTML = `<aside class="sidebar" id="sidebar"><div class="sb-hero"><img class="blogo" src="${LOGO_W}" alt="${esc(t('hospital'))}"><div class="bems">EMS</div></div>
     <nav class="nav">${groups.map((g) => `<div class="ng"><div class="ngt">${esc(t('ui_' + g[0]))}</div>${g[1].map(link).join('')}</div>`).join('')}</nav><div class="sb-foot">${esc(t('hospital_sub'))}</div></aside><div class="sbscrim" id="sbscrim"></div>
@@ -2792,7 +2818,15 @@ function connectEvents() {
   };
 }
 function stopEvents() { if (S.es) { S.es.close(); S.es = null; } }
-const liveRefresh = debounce(() => { if (S.refresh) Promise.resolve(S.refresh()).catch(() => {}); }, 350);
+let _lastAct = 0;
+['touchstart', 'touchmove', 'touchend', 'wheel', 'scroll'].forEach((ev) => window.addEventListener(ev, () => { _lastAct = Date.now(); }, { passive: true, capture: true }));
+const _scrollEls = () => [document.scrollingElement, ...['main', '#main', '.main', '.content', '.view'].map((q) => document.querySelector(q))].filter(Boolean);
+const liveRefresh = debounce(function runRefresh() {
+  if (!S.refresh) return;
+  if (Date.now() - _lastAct < 1500) { setTimeout(runRefresh, 700); return; }
+  const els = _scrollEls(), pos = els.map((e) => e.scrollTop);
+  Promise.resolve(S.refresh()).catch(() => {}).then(() => { els.forEach((e, i) => { if (Math.abs(e.scrollTop - pos[i]) > 2) e.scrollTop = pos[i]; }); });
+}, 350);
 async function refreshBadge() {
   if (S.user && S.user.role === 'paramedic') { try { const r = await api('GET', '/api/golf/incoming'); const n = r.items.filter((x) => x.status === 'golf_handed').length, b = $('#gib'); if (b) { b.textContent = n; b.hidden = !n; } } catch (_) {} return; }
   if (!S.user || S.user.role !== 'er') return;
@@ -5089,6 +5123,69 @@ const ANN = (() => {
 window.ANN = ANN;
 VIEWS.anns = ANN.adminView;
 VIEWS.myanns = ANN.myView;
+VIEWS.staffst = async (main) => {
+  const L = (a, e) => (S.lang === 'en' ? e : a), ld = (d) => new Date(d.getTime() + (S.meta ? S.meta.tz_offset_min : 180) * 60000).toISOString().slice(0, 10);
+  const VC = { Umrah: '#1d8fe1', Tourist: '#f59e0b', Visit: '#10b981', Resident: '#8b5cf6', Saudi: '#0f7b6c', Unknown: '#94a3b8', Other: '#ef4444' };
+  const st = { preset: 'month', from: '', to: '', sg: '', role: '', q: '', sel: new Set() };
+  const setPreset = (p) => {
+    const now = new Date(), td = ld(now); st.preset = p;
+    if (p === 'today') { st.from = td; st.to = td; } else if (p === 'month') { st.from = td.slice(0, 8) + '01'; st.to = td; } else if (p === 'year') { st.from = td.slice(0, 5) + '01-01'; st.to = td; } else if (p === 'all') { st.from = ''; st.to = ''; }
+  };
+  setPreset('month');
+  let D = { total: 0, people: [] };
+  const ring = (v, max, label, sz = 40, col = '#1d8fe1') => { const r = sz / 2 - 4, c = 2 * Math.PI * r, f = max ? Math.min(1, v / max) : 0; return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" style="flex:none"><circle cx="${sz / 2}" cy="${sz / 2}" r="${r}" fill="none" stroke="rgba(128,128,128,.25)" stroke-width="4"/><circle cx="${sz / 2}" cy="${sz / 2}" r="${r}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(c * f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${sz / 2} ${sz / 2})"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="${sz > 60 ? 18 : 12}" font-weight="700" fill="currentColor">${esc(label)}</text></svg>`; };
+  const donut = (parts, center, sz = 130) => { const tot = parts.reduce((a, p) => a + p.v, 0), r = sz / 2 - 10, c = 2 * Math.PI * r; let off = 0; const arcs = tot ? parts.filter((p) => p.v > 0).map((p) => { const len = (p.v / tot) * c, a = `<circle cx="${sz / 2}" cy="${sz / 2}" r="${r}" fill="none" stroke="${p.col}" stroke-width="16" stroke-dasharray="${len.toFixed(1)} ${(c - len).toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}" transform="rotate(-90 ${sz / 2} ${sz / 2})"/>`; off += len; return a; }).join('') : ''; return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" style="flex:none"><circle cx="${sz / 2}" cy="${sz / 2}" r="${r}" fill="none" stroke="rgba(128,128,128,.2)" stroke-width="16"/>${arcs}<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="800" fill="currentColor">${esc(center)}</text></svg>`; };
+  const pct = (a, b) => (b ? Math.round((a / b) * 1000) / 10 : 0);
+  const roleL = (r) => (r === 'golf' ? L('قولف', 'Golf') : L('إسعاف', 'EMS'));
+  const medal = (i) => ['🥇', '🥈', '🥉'][i] || '';
+  const view = () => D.people.filter((p) => (!st.role || p.role === st.role) && (!st.q || p.name.toLowerCase().includes(st.q.toLowerCase())));
+  const panel = (p, rank, n) => {
+    const m = openModal('👤 ' + p.name); const vs = Object.entries(p.visa).sort((a, b) => b[1] - a[1]), top = vs[0];
+    const tile = (n2, l, col) => `<div class="kpi" style="border-color:${col}"><b>${n2}</b><span>${esc(l)}</span></div>`;
+    m.body.innerHTML = `<div class="hint">${esc(roleL(p.role))} · ${esc(stLabel())}</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:10px 0">${tile(p.total, L('إجمالي الحالات', 'Total cases'), '#1d8fe1')}${tile('<span dir="ltr">#' + rank + ' / ' + n + '</span>', L('الترتيب', 'Rank'), '#c9a45c')}${tile(p.share + '%', L('نسبة المساهمة', 'Share'), '#0f7b6c')}</div>
+<h3 style="margin:14px 0 6px">${esc(L('توزيع الحالات حسب الهوية / التأشيرة', 'By ID / visa type'))}</h3>
+<div class="row" style="gap:14px;align-items:center;flex-wrap:wrap">${donut(vs.map(([k, v]) => ({ v, col: VC[k] || '#94a3b8' })), String(p.total))}<div style="flex:1;min-width:180px">${vs.length ? vs.map(([k, v], i) => `<div class="row" style="justify-content:space-between;gap:8px;padding:3px 0"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${VC[k] || '#94a3b8'};margin-inline-end:6px"></i>${esc(visaL(k))}${i === 0 ? ' ⭐' : ''}</span><b>${v} <small class="hint">(${pct(v, p.total)}%)</small></b></div>`).join('') : `<div class="hint">${esc(L('لا توجد حالات', 'No cases'))}</div>`}${top ? `<div class="hint" style="margin-top:6px">⭐ ${esc(L('الأكثر تسجيلاً: ', 'Most recorded: '))}${esc(visaL(top[0]))} (${pct(top[1], p.total)}%)</div>` : ''}</div></div>
+<h3 style="margin:16px 0 6px">${esc(L('نتائج الحالات داخل المستشفى', 'Hospital outcomes'))}</h3>
+<div class="row" style="gap:14px;align-items:center;flex-wrap:wrap">${ring(p.admRate, 100, p.admRate + '%', 96, '#ef4444')}<div style="flex:1;min-width:200px"><div class="hint" style="margin-bottom:6px">${esc(L('نسبة التنويم من إجمالي حالاته', 'Admission rate of his cases'))}</div><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">${tile(p.adm, L('إجمالي التنويم (Admission)', 'Admissions'), '#ef4444')}${tile(p.icu, 'ICU', '#8b5cf6')}${tile(p.ward, 'Ward', '#f59e0b')}${tile(p.disch, L('خروج (Discharged)', 'Discharged'), '#10b981')}</div></div></div>
+<div class="hint" style="margin-top:8px">${esc(L('التنويم = Ward + ICU + القسطرة. حالات بدون نتيجة بعد: ', 'Admissions = Ward + ICU + Cath lab. Cases without an outcome yet: '))}${p.open}</div>`;
+  };
+  const stLabel = () => ({ today: L('اليوم', 'Today'), month: L('هذا الشهر', 'This month'), year: L('هذه السنة', 'This year'), all: L('كل الفترات', 'All time'), custom: `${st.from || '…'} → ${st.to || '…'}` })[st.preset];
+  const compare = () => {
+    const sel = D.people.filter((p) => st.sel.has(p.id)); if (sel.length < 2) return toast(L('اختر موظفين اثنين على الأقل للمقارنة', 'Pick at least two staff'), 'err');
+    const cols = ['#1d8fe1', '#f59e0b', '#10b981', '#8b5cf6', '#ef4444', '#0f7b6c'], m = openModal('⚖ ' + L('مقارنة الموظفين', 'Compare staff'));
+    const metric = (lbl, f, suf = '') => { const mx = Math.max(1, ...sel.map(f)); return `<div style="margin:10px 0"><b>${esc(lbl)}</b>${sel.map((p, i) => `<div class="row" style="gap:8px;align-items:center;margin-top:4px"><span style="width:86px;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name)}</span><div style="flex:1;background:rgba(128,128,128,.18);border-radius:8px;height:14px"><i style="display:block;height:100%;width:${(f(p) / mx) * 100}%;background:${cols[i % 6]};border-radius:8px"></i></div><b style="min-width:52px;text-align:end">${f(p)}${suf}</b></div>`).join('')}</div>`; };
+    m.body.innerHTML = `<div class="hint">${esc(stLabel())}</div>${metric(L('إجمالي الحالات', 'Total cases'), (p) => p.total)}${metric(L('نسبة المساهمة', 'Share'), (p) => p.share, '%')}${metric(L('إجمالي التنويم', 'Admissions'), (p) => p.adm)}${metric(L('نسبة التنويم', 'Admission rate'), (p) => p.admRate, '%')}${metric('ICU', (p) => p.icu)}${metric('Ward', (p) => p.ward)}${metric(L('خروج (Discharged)', 'Discharged'), (p) => p.disch)}`;
+  };
+  const draw = () => {
+    const V = view(), mx = V.length ? V[0].total : 0, act = V.filter((p) => p.total > 0).length, sum = V.reduce((a, p) => a + p.total, 0);
+    const B = (k, l) => `<button class="btn sm ${st.preset === k ? '' : 'sec'} stp" data-p="${k}">${esc(l)}</button>`;
+    $('#stf').innerHTML = `<div class="card"><div class="row" style="gap:6px;flex-wrap:wrap">${B('today', L('اليوم', 'Today'))}${B('month', L('الشهر', 'Month'))}${B('year', L('السنة', 'Year'))}${B('all', L('الكل', 'All'))}</div>
+<div class="row" style="gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:8px"><div><label>${esc(L('من', 'From'))}</label><input type="date" id="stfr" value="${st.from}"></div><div><label>${esc(L('إلى', 'To'))}</label><input type="date" id="stto" value="${st.to}"></div>
+<div><label>${esc(L('القطاع', 'Sector'))}</label><select id="stsg"><option value="">${esc(L('كل القطاعات', 'All sectors'))}</option>${['haram', 'quba', 'clinic', 'carts', 'other'].map((g) => `<option value="${g}"${st.sg === g ? ' selected' : ''}>${esc(t('grp_' + g))}</option>`).join('')}</select></div>
+<div><label>${esc(L('الفئة', 'Group'))}</label><select id="strl"><option value="">${esc(L('كل الموظفين', 'All staff'))}</option><option value="paramedic"${st.role === 'paramedic' ? ' selected' : ''}>${esc(L('الفرق الإسعافية', 'Ambulance teams'))}</option><option value="golf"${st.role === 'golf' ? ' selected' : ''}>${esc(L('فرق القولف', 'Golf teams'))}</option></select></div>
+<div style="flex:1;min-width:140px"><label>${esc(L('بحث', 'Search'))}</label><input id="stq" value="${esc(st.q)}" placeholder="${esc(L('اسم الموظف', 'Staff name'))}"></div></div></div>
+<div class="card"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px"><div class="kpi"><b>${D.total}</b><span>${esc(L('إجمالي الحالات (مرة واحدة)', 'Total cases (counted once)'))}</span></div><div class="kpi"><b>${act}</b><span>${esc(L('موظفون لديهم حالات', 'Staff with cases'))}</span></div><div class="kpi"><b>${act ? Math.round((sum / act) * 10) / 10 : 0}</b><span>${esc(L('متوسط الحالات للموظف', 'Avg per staff'))}</span></div><div class="kpi"><b>${V[0] && V[0].total ? esc(V[0].name) : '—'}</b><span>${esc(L('الأكثر نشاطاً', 'Most active'))}</span></div></div></div>
+<div class="card"><div class="row" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin:0">🏆 ${esc(L('لوحة الترتيب', 'Leaderboard'))} <small class="hint">${esc(stLabel())}</small></h2><button class="btn sm" id="stcmp">⚖ ${esc(L('مقارنة المحدَّدين', 'Compare selected'))} (${st.sel.size})</button></div>
+${V.length ? V.map((p, i) => `<div class="row" style="gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(128,128,128,.22)"><span style="width:30px;text-align:center;font-weight:700">${medal(i) || i + 1}</span><input type="checkbox" class="stcb" data-id="${p.id}"${st.sel.has(p.id) ? ' checked' : ''}>${ring(p.total, mx, String(p.total), 44, i === 0 ? '#c9a45c' : '#1d8fe1')}<div style="flex:1;min-width:0"><button class="btn sec sm stnm" data-id="${p.id}" style="font-weight:700">${esc(p.name)}</button> <span class="gpill">${esc(roleL(p.role))}</span><div style="background:rgba(128,128,128,.18);border-radius:8px;height:10px;margin-top:6px"><i style="display:block;height:100%;width:${mx ? (p.total / mx) * 100 : 0}%;background:${p.role === 'golf' ? '#0f7b6c' : '#1d8fe1'};border-radius:8px"></i></div></div><div style="text-align:end;min-width:74px"><b>${p.total}</b> <small class="hint">${esc(L('حالة', 'cases'))}</small><div class="hint">${p.share}%</div></div></div>`).join('') : `<div class="empty">${esc(L('لا توجد بيانات', 'No data'))}</div>`}
+<div class="hint" style="margin-top:10px">${esc(L('الحالة تُحتسب للموظف وزميله بالتساوي، وتُحتسب مرة واحدة في الإحصائيات العامة. عدد البلاغات مؤشر للنشاط وليس المعيار الوحيد لجودة الأداء.', 'A case counts equally for the employee and his partner, and once in overall statistics. Case count indicates activity, not the only measure of performance quality.'))}</div></div>`;
+    $$('.stp', $('#stf')).forEach((b) => { b.onclick = () => { setPreset(b.dataset.p); load(); }; });
+    const dt = () => { st.preset = 'custom'; st.from = $('#stfr').value; st.to = $('#stto').value; load(); };
+    $('#stfr').onchange = dt; $('#stto').onchange = dt;
+    $('#stsg').onchange = (e) => { st.sg = e.target.value; load(); };
+    $('#strl').onchange = (e) => { st.role = e.target.value; draw(); };
+    $('#stq').oninput = (e) => { st.q = e.target.value; const pos = e.target.selectionStart; draw(); const el = $('#stq'); el.focus(); el.setSelectionRange(pos, pos); };
+    $$('.stcb', $('#stf')).forEach((b) => { b.onchange = () => { const id = +b.dataset.id; if (b.checked) { if (st.sel.size >= 6) { b.checked = false; return toast(L('الحد الأقصى 6 موظفين', 'Max 6'), 'err'); } st.sel.add(id); } else st.sel.delete(id); $('#stcmp').textContent = '⚖ ' + L('مقارنة المحدَّدين', 'Compare selected') + ' (' + st.sel.size + ')'; }; });
+    $$('.stnm', $('#stf')).forEach((b) => { b.onclick = () => { const p = V.find((x) => x.id === +b.dataset.id), rk = V.indexOf(p) + 1; panel(p, rk, V.length); }; });
+    $('#stcmp').onclick = compare;
+  };
+  const load = async () => {
+    try { D = await api('GET', '/api/staffstats?' + qs({ from: st.from, to: st.to, sgroup: st.sg })); } catch (e) { $('#stf').innerHTML = `<div class="err-msg">${esc(errText(e))}</div>`; return; }
+    if (!$('#stf')) return; const f = document.activeElement; if (f && f.id === 'stq') return; draw();
+  };
+  main.innerHTML = `<h1>${esc(t('nav_staffst'))}</h1><div id="stf"><div class="empty">…</div></div>`;
+  S.refresh = load; await load();
+};
 VIEWS.dups = async (main) => {
   const GSU = ['golf', 'golf_handed', 'golf_recv', 'golf_done'], sl = (s) => { const v = t('st_' + s); return v === 'st_' + s ? s : v; };
   main.innerHTML = `<h1>${esc(t('nav_dups'))}</h1><div class="card"><div class="hint">${esc(t('dup_hint'))}</div></div><div id="dpl"><div class="empty">${esc(t('loading'))}</div></div>`;
